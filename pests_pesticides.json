@@ -1,0 +1,279 @@
+{
+    "Rice": {
+        "pests": [
+            "Rice Stem Borer",
+            "Rice Leaf Folder",
+            "Brown Plant Hopper",
+            "Green Leafhopper"
+        ],
+        "pesticides": [
+            "Systemic insecticides",
+            "Foliar sprays",
+            "Soil-applied granules"
+        ]
+    },
+    "Maize": {
+        "pests": [
+            "Maize Stem Borer",
+            "Fall Armyworm",
+            "Corn Leaf Aphid"
+        ],
+        "pesticides": [
+            "Systemic insecticides",
+            "Soil-applied insecticides",
+            "Pyrethroids",
+            "Spinosyns"
+        ]
+    },
+    "Sorghum": {
+        "pests": [
+            "Sorghum Shoot Fly",
+            "Stem Borer",
+            "Aphids"
+        ],
+        "pesticides": [
+            "Systemic insecticides",
+            "Soil-applied insecticides"
+        ]
+    },
+    "Pearl_millet": {
+        "pests": [
+            "Shoot Fly",
+            "Stem Borers",
+            "White Grubs"
+        ],
+        "pesticides": [
+            "Soil-applied insecticides (Fipronil, Chlorpyrifos)",
+            "Systemic insecticides",
+            "Foliar sprays"
+        ]
+    },
+    "Hybrid_grasses": {
+        "pests": [
+            "Stem Borers",
+            "Grasshoppers",
+            "Armyworms"
+        ],
+        "pesticides": [
+            "Foliar insecticides"
+        ]
+    },
+    "Moong": {
+        "pests": [
+            "Mungbean Yellow Mosaic Virus (via Whiteflies)",
+            "Aphids",
+            "Jassids",
+            "Pod Borers"
+        ],
+        "pesticides": [
+            "Systemic insecticides",
+            "Sucking-pest specific insecticides",
+            "Targeted insecticides"
+        ]
+    },
+    "Urad": {
+        "pests": [
+            "Mungbean Yellow Mosaic Virus (via Whiteflies)",
+            "Aphids",
+            "Pod Borers"
+        ],
+        "pesticides": [
+            "Systemic insecticides",
+            "Sucking-pest specific insecticides"
+        ]
+    },
+    "Arhar": {
+        "pests": [
+            "Pod Borer",
+            "Plume Moth"
+        ],
+        "pesticides": [
+            "Targeted insecticides (Pyrethroids, Carbamates, Bio-insecticides)"
+        ]
+    },
+    "Cotton": {
+        "pests": [
+            "Pink Bollworm",
+            "American Bollworm",
+            "Whiteflies",
+            "Jassids"
+        ],
+        "pesticides": [
+            "Indoxacarb",
+            "Spinosad",
+            "Thiodicarb",
+            "Emamectin Benzoate"
+        ]
+    },
+    "Groundnut": {
+        "pests": [
+            "Aphids",
+            "Leafhopper",
+            "Termites",
+            "White Grubs"
+        ],
+        "pesticides": [
+            "Systemic insecticides",
+            "Soil-applied insecticides"
+        ]
+    },
+    "Sesame": {
+        "pests": [
+            "Leaf Roller",
+            "Capsule Borer",
+            "Jassids"
+        ],
+        "pesticides": [
+            "Systemic insecticides",
+            "Targeted insecticides"
+        ]
+    },
+    "Brinjal": {
+        "pests": [
+            "Shoot and Fruit Borer"
+        ],
+        "pesticides": [
+            "Foliar insecticides"
+        ]
+    },
+    "Okra": {
+        "pests": [
+            "Fruit and Shoot Borer"
+        ],
+        "pesticides": [
+            "Foliar insecticides"
+        ]
+    },
+    "Tomato": {
+        "pests": [
+            "Fruit Borer"
+        ],
+        "pesticides": [
+            "Targeted foliar sprays"
+        ]
+    },
+    "Pumpkin": {
+        "pests": [
+            "Fruit Flies"
+        ],
+        "pesticides": [
+            "Insecticide sprays",
+            "Bait traps"
+        ]
+    },
+    "Bitter_gourd": {
+        "pests": [
+            "Fruit Flies"
+        ],
+        "pesticides": [
+            "Insecticide sprays",
+            "Bait traps"
+        ]
+    },
+    "Sugarcane": {
+        "pests": [
+            "Pyrilla",
+            "Sugarcane Leafhopper",
+            "Termites",
+            "White Grubs"
+        ],
+        "pesticides": [
+            "Systemic insecticides",
+            "Soil-applied insecticides"
+        ]
+    },
+    "Kinnow": {
+        "pests": [
+            "Citrus Leaf Miner",
+            "Fruit Fly"
+        ],
+        "pesticides": [
+            "Systemic insecticides",
+            "Foliar insecticides"
+        ]
+    },
+    "Other_Citrus": {
+        "pests": [
+            "Citrus Leaf Miner",
+            "Fruit Fly"
+        ],
+        "pesticides": [
+            "Systemic insecticides",
+            "Foliar insecticides"
+        ]
+    },
+    "Wheat": {
+        "pests": [
+            "Wheat Aphid"
+        ],
+        "pesticides": [
+            "Systemic insecticides"
+        ]
+    },
+    "Barley": {
+        "pests": [
+            "Aphids",
+            "Armyworm",
+            "Leaf Beetles"
+        ],
+        "pesticides": [
+            "Contact insecticides",
+            "Systemic insecticides"
+        ]
+    },
+    "Gram": {
+        "pests": [
+            "Gram Pod Borer"
+        ],
+        "pesticides": [
+            "Targeted insecticides"
+        ]
+    },
+    "Lentil": {
+        "pests": [
+            "Pod Borer",
+            "Aphids"
+        ],
+        "pesticides": [
+            "Targeted insecticides",
+            "Systemic insecticides"
+        ]
+    },
+    "Mustard": {
+        "pests": [
+            "Mustard Aphid"
+        ],
+        "pesticides": [
+            "Systemic insecticides"
+        ]
+    },
+    "Rapeseed": {
+        "pests": [
+            "Mustard Aphid"
+        ],
+        "pesticides": [
+            "Systemic insecticides"
+        ]
+    },
+    "Berseem": {
+        "pests": [
+            "Aphids",
+            "Cutworms"
+        ],
+        "pesticides": [
+            "Systemic insecticides",
+            "Foliar insecticides"
+        ]
+    },
+    "Lucerne": {
+        "pests": [
+            "Leafhoppers",
+            "Aphids",
+            "Weevils"
+        ],
+        "pesticides": [
+            "Systemic insecticides",
+            "Foliar insecticides"
+        ]
+    }
+}

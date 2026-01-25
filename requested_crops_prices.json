@@ -1,0 +1,152 @@
+{
+  "Arhar (Pigeon Pea)": {
+    "Punjab_Avg_Price_INR": "6176",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "Punjab avg from commodityonline/kisandeals"
+  },
+  "Barley": {
+    "Punjab_Avg_Price_INR": "2292",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "Punjab avg from commodityonline/napanta"
+  },
+  "Berseem (seed/fodder)": {
+    "Unit": "₹/kg or ₹/quintal varies",
+    "Source_Note": "No clear mandi district price found; seed wholesale ~₹200-400/kg (Justdial listings)"
+  },
+  "Bitter_gourd": {
+    "Ludhiana_Price_INR": "2000",
+    "Punjab_Avg_Price_INR": "2000",
+    "Unit": "₹/quintal (100 kg) / ₹20/kg",
+    "Source_Note": "Ludhiana ₹20/kg (commodityonline/kisandeals); Punjab agg"
+  },
+  "Brinjal": {
+    "Ludhiana_Price_INR": "2000",
+    "Jalandhar_Price_INR": "1800",
+    "Punjab_Avg_Price_INR": "2484",
+    "Unit": "₹/quintal / ₹kg",
+    "Source_Note": "Ludhiana & Jalandhar examples from napanta/commodityonline; Punjab avg ~₹24.84/kg"
+  },
+  "Cotton": {
+    "Punjab_Avg_Price_INR": "7300",
+    "Unit": "₹/quintal (approx)",
+    "Source_Note": "Punjab avg cotton value ~₹72-73/kg from commodityonline (note: different for seed vs lint)"
+  },
+  "Cucumber": {
+    "Ludhiana_Price_INR": "1300",
+    "Jalandhar_Price_INR": "1700",
+    "Punjab_Avg_Price_INR": "1500",
+    "Unit": "₹/quintal / ₹kg",
+    "Source_Note": "Ludhiana ₹13/kg, Jalandhar ₹17/kg (kisandeals); Punjab avg ~₹15/kg"
+  },
+  "Gram (Chana)": {
+    "Punjab_Avg_Price_INR": "3500",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "Punjab avg from commodityonline"
+  },
+  "Groundnut": {
+    "Punjab_Avg_Price_INR": "5400",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "Punjab avg from earlier compilation (commodity sources)"
+  },
+  "Hybrid_grasses": {
+    "Unit": "tonne/quintal",
+    "Source_Note": "No reliable mandi price found; usually negotiated farm/ranch sales"
+  },
+  "Kinnow": {
+    "Punjab_Avg_Price_INR": "3710",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "Punjab avg from commoditymarketlive"
+  },
+  "Lentil (Masoor)": {
+    "Punjab_Avg_Price_INR": "6500",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "Punjab avg from earlier sources (commodityonline)"
+  },
+  "Lucerne (alfalfa)": {
+    "Unit": "tonne",
+    "Source_Note": "Fodder — mandi prices not consistently reported; leave blank"
+  },
+  "Maize": {
+    "Ludhiana_Price_INR": "2025",
+    "Jalandhar_Price_INR": "2070",
+    "Punjab_Avg_Price_INR": "2050",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "District examples & Punjab avg (napanta/commodityonline)"
+  },
+  "Moong (Green Gram)": {
+    "Punjab_Avg_Price_INR": "7000",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "Punjab avg (commodity sources)"
+  },
+  "Mustard (Rapeseed)": {
+    "Punjab_Avg_Price_INR": "5600",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "Punjab avg (commodity sources)"
+  },
+  "Okra (Bhindi)": {
+    "Punjab_Avg_Price_INR": "1600",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "Limited district data; approximate from Punjab vegetable averages"
+  },
+  "Other_Citrus": {
+    "Unit": "₹/quintal",
+    "Source_Note": "Use Kinnow as representative; specific citrus varies"
+  },
+  "Pearl_millet (Bajra)": {
+    "Punjab_Avg_Price_INR": "1850",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "Punjab avg (napanta/commodityonline)"
+  },
+  "Pumpkin": {
+    "Unit": "₹/quintal or ₹/kg",
+    "Source_Note": "No consistent mandi district listing found"
+  },
+  "Rapeseed": {
+    "Punjab_Avg_Price_INR": "5600",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "Same as Mustard / Rapeseed Punjab avg"
+  },
+  "Rice": {
+    "Ludhiana_Price_INR": "2180",
+    "Jalandhar_Price_INR": "2210",
+    "Punjab_Avg_Price_INR": "2203",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "District examples and Punjab avg (napanta/commodityonline)"
+  },
+  "Sesame (Til)": {
+    "Punjab_Avg_Price_INR": "5200",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "Punjab avg (commodity sources)"
+  },
+  "Sorghum (Jowar)": {
+    "Punjab_Avg_Price_INR": "1850",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "Punjab avg (commodity sources)"
+  },
+  "Sugarcane": {
+    "Ludhiana_Price_INR": "350",
+    "Jalandhar_Price_INR": "340",
+    "Punjab_Avg_Price_INR": "350",
+    "Unit": "₹/quintal (100 kg) / ₹/kg ~₹3.5",
+    "Source_Note": "Punjab avg (napanta/commodityonline)"
+  },
+  "Tomato": {
+    "Ludhiana_Price_INR": "1280",
+    "Jalandhar_Price_INR": "1320",
+    "Punjab_Avg_Price_INR": "1300",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "District & Punjab avg (napanta/commodityonline)"
+  },
+  "Urad (Black Gram)": {
+    "Punjab_Avg_Price_INR": "7200",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "Punjab avg (commodity sources)"
+  },
+  "Wheat": {
+    "Ludhiana_Price_INR": "2425",
+    "Jalandhar_Price_INR": "2450",
+    "Punjab_Avg_Price_INR": "2550",
+    "Unit": "₹/quintal (100 kg)",
+    "Source_Note": "District examples and Punjab avg (napanta/commodityonline)"
+  }
+}

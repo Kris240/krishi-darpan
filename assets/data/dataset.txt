@@ -1,0 +1,15 @@
+{"crop":"Wheat","msp":2125,"region":"Punjab"}
+{"crop":"Rice","msp":2183,"region":"Punjab"}
+{"crop":"Cotton","msp":"6500-6200","region":"Punjab"}
+{"crop":"Sugarcane","msp":340,"region":"Punjab"}
+{"crop":"Maize","msp":1870,"region":"Punjab"}
+{"crop":"Barley","msp":1735,"region":"Punjab"}
+{"crop":"Bajra","msp":2500,"region":"Rajasthan"}
+{"crop":"Jowar","msp":3180,"region":"Maharashtra"}
+{"crop":"Tur","msp":7000,"region":"Karnataka"}
+{"crop":"Moong","msp":8558,"region":"Rajasthan"}
+{"crop":"Urad","msp":6600,"region":"Madhya Pradesh"}
+{"crop":"Groundnut","msp":5850,"region":"Gujarat"}
+{"crop":"Sunflower","msp":6760,"region":"Karnataka"}
+{"crop":"Soybean","msp":4892,"region":"Madhya Pradesh"}
+{"crop":"Sesamum","msp":7830,"region":"Rajasthan"}

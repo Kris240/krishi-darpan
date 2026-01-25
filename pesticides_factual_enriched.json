@@ -1,0 +1,4072 @@
+{
+  "Adristyrannus": {
+    "General": [
+      {
+        "pesticide": "Acephate, Malathion, Permethrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Acephate, Malathion, Permethrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Aleurocanthus spiniferus": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Acetamiprid, Chlorpyrifos",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Acetamiprid, Chlorpyrifos",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "alfalfa plant bug": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Lambda-cyhalothrin, Chlorpyrifos",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Lambda-cyhalothrin, Chlorpyrifos",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "alfalfa seed chalcid": {
+    "General": [
+      {
+        "pesticide": "Azadirachtin, Imidacloprid, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Azadirachtin, Imidacloprid, Spinosad",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "alfalfa weevil": {
+    "General": [
+      {
+        "pesticide": "Chlorpyrifos, Cyfluthrin, Carbaryl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Cyfluthrin, Carbaryl",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Ampelophaga": {
+    "General": [
+      {
+        "pesticide": "Chlorpyrifos, Methoxyfenozide, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Methoxyfenozide, Spinosad",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "aphids": {
+    "Vegetables": [
+      {
+        "pesticide": "Imidacloprid, Acetamiprid, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Acetamiprid, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Aphids suck plant sap and cause stunted growth. They reproduce rapidly in warm conditions."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Imidacloprid, Acetamiprid, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Acetamiprid, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Aphids suck plant sap and cause stunted growth. They reproduce rapidly in warm conditions."
+      }
+    ],
+    "Fruits": [
+      {
+        "pesticide": "Imidacloprid, Acetamiprid, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Acetamiprid, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Aphids suck plant sap and cause stunted growth. They reproduce rapidly in warm conditions."
+      }
+    ],
+    "Oilseeds": [
+      {
+        "pesticide": "Imidacloprid, Acetamiprid, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Acetamiprid, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Aphids suck plant sap and cause stunted growth. They reproduce rapidly in warm conditions."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Vegetables",
+        "Wheat",
+        "Fruits",
+        "Oilseeds"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Aphis citricola Vander Goot": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Thiacloprid, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiacloprid, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Resistant crop varieties can help reduce damage from this pest."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Apolygus lucorum": {
+    "General": [
+      {
+        "pesticide": "Lambda-cyhalothrin, Chlorpyrifos, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Lambda-cyhalothrin, Chlorpyrifos, Imidacloprid",
+        "source": "Original CSV",
+        "note": "Resistant crop varieties can help reduce damage from this pest."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "army worm": {
+    "Maize": [
+      {
+        "pesticide": "Chlorpyrifos, Lambda-cyhalothrin, Bifenthrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Lambda-cyhalothrin, Bifenthrin",
+        "source": "Original CSV",
+        "note": "Armyworms feed on leaves in large numbers, leading to rapid crop defoliation."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Chlorpyrifos, Lambda-cyhalothrin, Bifenthrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Lambda-cyhalothrin, Bifenthrin",
+        "source": "Original CSV",
+        "note": "Armyworms feed on leaves in large numbers, leading to rapid crop defoliation."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Chlorpyrifos, Lambda-cyhalothrin, Bifenthrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Lambda-cyhalothrin, Bifenthrin",
+        "source": "Original CSV",
+        "note": "Armyworms feed on leaves in large numbers, leading to rapid crop defoliation."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Maize",
+        "Wheat",
+        "Rice"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "asiatic rice borer": {
+    "Cotton": [
+      {
+        "pesticide": "Emamectin benzoate, Fipronil, Chlorantraniliprole",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Fipronil, Chlorantraniliprole",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Maize": [
+      {
+        "pesticide": "Emamectin benzoate, Fipronil, Chlorantraniliprole",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Fipronil, Chlorantraniliprole",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Emamectin benzoate, Fipronil, Chlorantraniliprole",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Fipronil, Chlorantraniliprole",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Sugarcane": [
+      {
+        "pesticide": "Emamectin benzoate, Fipronil, Chlorantraniliprole",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Fipronil, Chlorantraniliprole",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Vegetables": [
+      {
+        "pesticide": "Emamectin benzoate, Fipronil, Chlorantraniliprole",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Fipronil, Chlorantraniliprole",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Cotton",
+        "Maize",
+        "Rice",
+        "Sugarcane",
+        "Vegetables"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Bactrocera tsuneonis": {
+    "General": [
+      {
+        "pesticide": "Spinosad, Malathion, Dimethoate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Spinosad, Malathion, Dimethoate",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "beet army worm": {
+    "Maize": [
+      {
+        "pesticide": "Bacillus thuringiensis, Methoxyfenozide, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Methoxyfenozide, Spinosad",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Bacillus thuringiensis, Methoxyfenozide, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Methoxyfenozide, Spinosad",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Bacillus thuringiensis, Methoxyfenozide, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Methoxyfenozide, Spinosad",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Maize",
+        "Wheat",
+        "Rice"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "beet fly": {
+    "General": [
+      {
+        "pesticide": "Carbaryl, Methomyl, Dimethoate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Methomyl, Dimethoate",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Beet spot flies": {
+    "General": [
+      {
+        "pesticide": "Dimethoate, Chlorpyrifos, Carbaryl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Dimethoate, Chlorpyrifos, Carbaryl",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "beet weevil": {
+    "General": [
+      {
+        "pesticide": "Chlorpyrifos, Carbaryl, Diazinon",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Carbaryl, Diazinon",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "beetle": {
+    "Oilseeds": [
+      {
+        "pesticide": "Imidacloprid, Carbaryl, Malathion, Cypermethrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Carbaryl, Malathion, Cypermethrin",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Oilseeds"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "bird cherry-oataphid": {
+    "Vegetables": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Dinotefuran, Acetamiprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Dinotefuran, Acetamiprid",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Dinotefuran, Acetamiprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Dinotefuran, Acetamiprid",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "Fruits": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Dinotefuran, Acetamiprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Dinotefuran, Acetamiprid",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "Oilseeds": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Dinotefuran, Acetamiprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Dinotefuran, Acetamiprid",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Vegetables",
+        "Wheat",
+        "Fruits",
+        "Oilseeds"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "black cutworm": {
+    "Maize": [
+      {
+        "pesticide": "Chlorantraniliprole, Flubendiamide, Emamectin benzoate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Flubendiamide, Emamectin benzoate",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Chlorantraniliprole, Flubendiamide, Emamectin benzoate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Flubendiamide, Emamectin benzoate",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      },
+      {
+        "pesticide": "Chlorantraniliprole, Flubendiamide, Emamectin benzoate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Flubendiamide, Emamectin benzoate",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      },
+      {
+        "pesticide": "Chlorantraniliprole, Flubendiamide, Emamectin benzoate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Flubendiamide, Emamectin benzoate",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      },
+      {
+        "pesticide": "Chlorantraniliprole, Flubendiamide, Emamectin benzoate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Flubendiamide, Emamectin benzoate",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "Vegetables": [
+      {
+        "pesticide": "Chlorantraniliprole, Flubendiamide, Emamectin benzoate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Flubendiamide, Emamectin benzoate",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Maize",
+        "Wheat",
+        "Vegetables"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Black hairy": {
+    "General": [
+      {
+        "pesticide": "Carbaryl, Malathion, Permethrin, Cyfluthrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Malathion, Permethrin, Cyfluthrin",
+        "source": "Original CSV",
+        "note": "Resistant crop varieties can help reduce damage from this pest."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "blister beetle": {
+    "Oilseeds": [
+      {
+        "pesticide": "Carbaryl, Malathion, Pyrethrin, Permethrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Malathion, Pyrethrin, Permethrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Oilseeds"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "bollworm": {
+    "Cotton": [
+      {
+        "pesticide": "Chlorantraniliprole, Emamectin benzoate, Spinosad, Indoxacarb",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Emamectin benzoate, Spinosad, Indoxacarb",
+        "source": "Original CSV",
+        "note": "Bollworms attack cotton and other crops, damaging bolls and reducing yield."
+      }
+    ],
+    "Tomato": [
+      {
+        "pesticide": "Chlorantraniliprole, Emamectin benzoate, Spinosad, Indoxacarb",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Emamectin benzoate, Spinosad, Indoxacarb",
+        "source": "Original CSV",
+        "note": "Bollworms attack cotton and other crops, damaging bolls and reducing yield."
+      },
+      {
+        "pesticide": "Chlorantraniliprole, Emamectin benzoate, Spinosad, Indoxacarb",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Emamectin benzoate, Spinosad, Indoxacarb",
+        "source": "Original CSV",
+        "note": "Bollworms attack cotton and other crops, damaging bolls and reducing yield."
+      },
+      {
+        "pesticide": "Chlorantraniliprole, Emamectin benzoate, Spinosad, Indoxacarb",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Emamectin benzoate, Spinosad, Indoxacarb",
+        "source": "Original CSV",
+        "note": "Bollworms attack cotton and other crops, damaging bolls and reducing yield."
+      },
+      {
+        "pesticide": "Chlorantraniliprole, Emamectin benzoate, Spinosad, Indoxacarb",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Emamectin benzoate, Spinosad, Indoxacarb",
+        "source": "Original CSV",
+        "note": "Bollworms attack cotton and other crops, damaging bolls and reducing yield."
+      },
+      {
+        "pesticide": "Chlorantraniliprole, Emamectin benzoate, Spinosad, Indoxacarb",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Emamectin benzoate, Spinosad, Indoxacarb",
+        "source": "Original CSV",
+        "note": "Bollworms attack cotton and other crops, damaging bolls and reducing yield."
+      }
+    ],
+    "Maize": [
+      {
+        "pesticide": "Chlorantraniliprole, Emamectin benzoate, Spinosad, Indoxacarb",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Emamectin benzoate, Spinosad, Indoxacarb",
+        "source": "Original CSV",
+        "note": "Bollworms attack cotton and other crops, damaging bolls and reducing yield."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Cotton",
+        "Tomato",
+        "Maize"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Brevipoalpus lewisi McGregor": {
+    "General": [
+      {
+        "pesticide": "Abamectin, Bifenazate, Fenpyroximate, Spiromesifen",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Abamectin, Bifenazate, Fenpyroximate, Spiromesifen",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "brown plant hopper": {
+    "Rice": [
+      {
+        "pesticide": "Imidacloprid, Chlorpyrifos, Buprofezin, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Chlorpyrifos, Buprofezin, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Rice"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "cabbage army worm": {
+    "Maize": [
+      {
+        "pesticide": "Bacillus thuringiensis, Spinosad, Methomyl, Chlorantraniliprole",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Spinosad, Methomyl, Chlorantraniliprole",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Bacillus thuringiensis, Spinosad, Methomyl, Chlorantraniliprole",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Spinosad, Methomyl, Chlorantraniliprole",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Bacillus thuringiensis, Spinosad, Methomyl, Chlorantraniliprole",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Spinosad, Methomyl, Chlorantraniliprole",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Maize",
+        "Wheat",
+        "Rice"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "cerodonta denticornis": {
+    "Maize": [
+      {
+        "pesticide": "Imidacloprid, Thiacloprid, Thiamethoxam, Dinotefuran",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiacloprid, Thiamethoxam, Dinotefuran",
+        "source": "Original CSV",
+        "note": "Resistant crop varieties can help reduce damage from this pest."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Maize"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Ceroplastes rubens": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Acetamiprid, Buprofezin, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Acetamiprid, Buprofezin, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Chlumetia transversa": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Chlorpyrifos, Cypermethrin, Acetamiprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Chlorpyrifos, Cypermethrin, Acetamiprid",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Chrysomphalus aonidum": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Abamectin, Acetamiprid, Buprofezin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Abamectin, Acetamiprid, Buprofezin",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Cicadella viridis": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Thiacloprid, Dinotefuran, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiacloprid, Dinotefuran, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Cicadellidae": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Thiacloprid, Dinotefuran, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiacloprid, Dinotefuran, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Resistant crop varieties can help reduce damage from this pest."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Colomerus vitis": {
+    "General": [
+      {
+        "pesticide": "Bifenazate, Fenpyroximate, Abamectin, Hexythiazox",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bifenazate, Fenpyroximate, Abamectin, Hexythiazox",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "corn borer": {
+    "Maize": [
+      {
+        "pesticide": "Chlorpyrifos, Emamectin benzoate, Lambda-cyhalothrin, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Emamectin benzoate, Lambda-cyhalothrin, Spinosad",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Maize"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "corn earworm": {
+    "Cotton": [
+      {
+        "pesticide": "Bacillus thuringiensis, Carbaryl, Cypermethrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Carbaryl, Cypermethrin",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "Maize": [
+      {
+        "pesticide": "Bacillus thuringiensis, Carbaryl, Cypermethrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Carbaryl, Cypermethrin",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Bacillus thuringiensis, Carbaryl, Cypermethrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Carbaryl, Cypermethrin",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "Vegetables": [
+      {
+        "pesticide": "Bacillus thuringiensis, Carbaryl, Cypermethrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Carbaryl, Cypermethrin",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Cotton",
+        "Maize",
+        "Rice",
+        "Vegetables"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "cutworm": {
+    "Maize": [
+      {
+        "pesticide": "Chlorpyrifos, Diazinon, Methomyl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Diazinon, Methomyl",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Chlorpyrifos, Diazinon, Methomyl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Diazinon, Methomyl",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      },
+      {
+        "pesticide": "Chlorpyrifos, Diazinon, Methomyl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Diazinon, Methomyl",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      },
+      {
+        "pesticide": "Chlorpyrifos, Diazinon, Methomyl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Diazinon, Methomyl",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      },
+      {
+        "pesticide": "Chlorpyrifos, Diazinon, Methomyl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Diazinon, Methomyl",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "Vegetables": [
+      {
+        "pesticide": "Chlorpyrifos, Diazinon, Methomyl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Diazinon, Methomyl",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Maize",
+        "Wheat",
+        "Vegetables"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Dacus dorsalis(Hendel)": {
+    "General": [
+      {
+        "pesticide": "Malathion, Diazinon, Fenthion",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Malathion, Diazinon, Fenthion",
+        "source": "Original CSV",
+        "note": "Resistant crop varieties can help reduce damage from this pest."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Dasineura sp": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Acephate, Chlorpyrifos",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Acephate, Chlorpyrifos",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Deporaus marginatus Pascoe": {
+    "General": [
+      {
+        "pesticide": "Carbaryl, Chlorpyrifos, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Chlorpyrifos, Imidacloprid",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "english grain aphid": {
+    "Vegetables": [
+      {
+        "pesticide": "Imidacloprid, Lambda-cyhalothrin, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Lambda-cyhalothrin, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Imidacloprid, Lambda-cyhalothrin, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Lambda-cyhalothrin, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "Fruits": [
+      {
+        "pesticide": "Imidacloprid, Lambda-cyhalothrin, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Lambda-cyhalothrin, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "Oilseeds": [
+      {
+        "pesticide": "Imidacloprid, Lambda-cyhalothrin, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Lambda-cyhalothrin, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Vegetables",
+        "Wheat",
+        "Fruits",
+        "Oilseeds"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Erythroneura apicalis": {
+    "General": [
+      {
+        "pesticide": "Carbaryl, Diazinon, Malathion",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Diazinon, Malathion",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "fall armyworm": {
+    "Maize": [
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "source": "Original CSV",
+        "note": "Fall armyworm is a migratory pest known for attacking maize and other cereals."
+      }
+    ],
+    "Sorghum": [
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "source": "Original CSV",
+        "note": "Fall armyworm is a migratory pest known for attacking maize and other cereals."
+      },
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "source": "Original CSV",
+        "note": "Fall armyworm is a migratory pest known for attacking maize and other cereals."
+      },
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "source": "Original CSV",
+        "note": "Fall armyworm is a migratory pest known for attacking maize and other cereals."
+      },
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "source": "Original CSV",
+        "note": "Fall armyworm is a migratory pest known for attacking maize and other cereals."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "source": "Original CSV",
+        "note": "Fall armyworm is a migratory pest known for attacking maize and other cereals."
+      }
+    ],
+    "Cotton": [
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "source": "Original CSV",
+        "note": "Fall armyworm is a migratory pest known for attacking maize and other cereals."
+      }
+    ],
+    "Vegetables": [
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorantraniliprole, Spinosad",
+        "source": "Original CSV",
+        "note": "Fall armyworm is a migratory pest known for attacking maize and other cereals."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Maize",
+        "Sorghum",
+        "Rice",
+        "Cotton",
+        "Vegetables"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Field Cricket": {
+    "General": [
+      {
+        "pesticide": "Carbaryl, Permethrin, Cyfluthrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Permethrin, Cyfluthrin",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "flax budworm": {
+    "General": [
+      {
+        "pesticide": "Chlorpyrifos, Methomyl, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Methomyl, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "flea beetle": {
+    "Oilseeds": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Oilseeds"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Fruit piercing moth": {
+    "Fruits": [
+      {
+        "pesticide": "Carbaryl, Malathion, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Malathion, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Oilseeds": [
+      {
+        "pesticide": "Carbaryl, Malathion, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Malathion, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Fruits",
+        "Oilseeds"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Gall fly": {
+    "General": [
+      {
+        "pesticide": "Chlorpyrifos, Malathion, Methomyl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Malathion, Methomyl",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "grain spreader thrips": {
+    "Vegetables": [
+      {
+        "pesticide": "Acephate, Imidacloprid, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Acephate, Imidacloprid, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "Fruits": [
+      {
+        "pesticide": "Acephate, Imidacloprid, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Acephate, Imidacloprid, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "Cotton": [
+      {
+        "pesticide": "Acephate, Imidacloprid, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Acephate, Imidacloprid, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Vegetables",
+        "Fruits",
+        "Cotton"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "grasshopper": {
+    "General": [
+      {
+        "pesticide": "Carbaryl, Malathion, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Malathion, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "Maize": [
+      {
+        "pesticide": "Carbaryl, Malathion, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Malathion, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Carbaryl, Malathion, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Malathion, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Carbaryl, Malathion, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Malathion, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General",
+        "Maize",
+        "Rice",
+        "Wheat"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "green bug": {
+    "General": [
+      {
+        "pesticide": "Carbaryl, Malathion, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Malathion, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "grub": {
+    "General": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Icerya purchasi Maskell": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Dinotefuran, Acetamiprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Dinotefuran, Acetamiprid",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Indigo caterpillar": {
+    "Cotton": [
+      {
+        "pesticide": "Carbaryl, Imidacloprid, Acephate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Imidacloprid, Acephate",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "Maize": [
+      {
+        "pesticide": "Carbaryl, Imidacloprid, Acephate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Imidacloprid, Acephate",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Carbaryl, Imidacloprid, Acephate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Imidacloprid, Acephate",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "Vegetables": [
+      {
+        "pesticide": "Carbaryl, Imidacloprid, Acephate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Imidacloprid, Acephate",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Cotton",
+        "Maize",
+        "Rice",
+        "Vegetables"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Jute aphid": {
+    "Vegetables": [
+      {
+        "pesticide": "Thiamethoxam, Imidacloprid, Clothianidin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Thiamethoxam, Imidacloprid, Clothianidin",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Thiamethoxam, Imidacloprid, Clothianidin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Thiamethoxam, Imidacloprid, Clothianidin",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "Fruits": [
+      {
+        "pesticide": "Thiamethoxam, Imidacloprid, Clothianidin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Thiamethoxam, Imidacloprid, Clothianidin",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "Oilseeds": [
+      {
+        "pesticide": "Thiamethoxam, Imidacloprid, Clothianidin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Thiamethoxam, Imidacloprid, Clothianidin",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Vegetables",
+        "Wheat",
+        "Fruits",
+        "Oilseeds"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Jute hairy": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Chlorpyrifos, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Chlorpyrifos, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Jute red mite": {
+    "General": [
+      {
+        "pesticide": "Bifenthrin, Spiromesifen, Fenpropathrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bifenthrin, Spiromesifen, Fenpropathrin",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Jute semilooper": {
+    "General": [
+      {
+        "pesticide": "Chlorpyrifos, Emamectin benzoate, Indoxacarb",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Emamectin benzoate, Indoxacarb",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Jute stem girdler": {
+    "General": [
+      {
+        "pesticide": "Chlorpyrifos, Carbofuran, Phorate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Carbofuran, Phorate",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Jute Stem Weevil": {
+    "General": [
+      {
+        "pesticide": "Carbaryl, Chlorpyrifos, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Chlorpyrifos, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Jute stick insect": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "large cutworm": {
+    "Maize": [
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      },
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      },
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      },
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Vegetables": [
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Maize",
+        "Wheat",
+        "Vegetables"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Lawana imitata Melichar": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Buprofezin, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Buprofezin, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Leaf beetle": {
+    "Oilseeds": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Acephate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Acephate",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Oilseeds"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "legume blister beetle": {
+    "Oilseeds": [
+      {
+        "pesticide": "Carbaryl, Chlorpyrifos, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Chlorpyrifos, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Oilseeds"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Limacodidae": {
+    "General": [
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorpyrifos, Carbaryl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorpyrifos, Carbaryl",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Locust": {
+    "General": [
+      {
+        "pesticide": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "Maize": [
+      {
+        "pesticide": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General",
+        "Maize",
+        "Rice",
+        "Wheat"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Locustoidea": {
+    "General": [
+      {
+        "pesticide": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "Maize": [
+      {
+        "pesticide": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Deltamethrin, Fenitrothion",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General",
+        "Maize",
+        "Rice",
+        "Wheat"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "longlegged spider mite": {
+    "General": [
+      {
+        "pesticide": "Abamectin, Bifenazate, Chlorfenapyr",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Abamectin, Bifenazate, Chlorfenapyr",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Lycorma delicatula": {
+    "General": [
+      {
+        "pesticide": "Dinotefuran, Imidacloprid, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Dinotefuran, Imidacloprid, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "lytta polita": {
+    "General": [
+      {
+        "pesticide": "Carbaryl, Diazinon, Malathion",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbaryl, Diazinon, Malathion",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Mango flat beak leafhopper": {
+    "Cotton": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Dinotefuran",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Dinotefuran",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Fruits": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Dinotefuran",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Dinotefuran",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Dinotefuran",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Dinotefuran",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Vegetables": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Dinotefuran",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Dinotefuran",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Dinotefuran",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Dinotefuran",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Cotton",
+        "Fruits",
+        "Rice",
+        "Vegetables",
+        "Wheat"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "meadow moth": {
+    "Fruits": [
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "Oilseeds": [
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorpyrifos, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Fruits",
+        "Oilseeds"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Mealybug": {
+    "Fruits": [
+      {
+        "pesticide": "Imidacloprid, Clothianidin, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Clothianidin, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "Vegetables": [
+      {
+        "pesticide": "Imidacloprid, Clothianidin, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Clothianidin, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Fruits",
+        "Vegetables"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Miridae": {
+    "General": [
+      {
+        "pesticide": "Buprofezin, Clothianidin, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Buprofezin, Clothianidin, Imidacloprid",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "mites": {
+    "General": [
+      {
+        "pesticide": "Abamectin, Bifenazate, Chlorfenapyr",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Abamectin, Bifenazate, Chlorfenapyr",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "mole cricket": {
+    "General": [
+      {
+        "pesticide": "Bifenthrin, Carbaryl, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bifenthrin, Carbaryl, Imidacloprid",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Nipaecoccus vastalor": {
+    "General": [
+      {
+        "pesticide": "Acetamiprid, Imidacloprid, Dinotefuran",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Acetamiprid, Imidacloprid, Dinotefuran",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "odontothrips loti": {
+    "Vegetables": [
+      {
+        "pesticide": "Abamectin, Emamectin benzoate, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Abamectin, Emamectin benzoate, Spinosad",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "Fruits": [
+      {
+        "pesticide": "Abamectin, Emamectin benzoate, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Abamectin, Emamectin benzoate, Spinosad",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "Cotton": [
+      {
+        "pesticide": "Abamectin, Emamectin benzoate, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Abamectin, Emamectin benzoate, Spinosad",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Vegetables",
+        "Fruits",
+        "Cotton"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "oides decempunctata": {
+    "General": [
+      {
+        "pesticide": "Abamectin, Chlorfenapyr, Pyridaben",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Abamectin, Chlorfenapyr, Pyridaben",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "paddy stem maggot": {
+    "Rice": [
+      {
+        "pesticide": "Carbofuran, Chlorpyrifos, Diazinon",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbofuran, Chlorpyrifos, Diazinon",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Rice"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Panonchus citri McGregor": {
+    "General": [
+      {
+        "pesticide": "Bifenazate, Spirodiclofen, Pyridaben",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bifenazate, Spirodiclofen, Pyridaben",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Papilio xuthus": {
+    "General": [
+      {
+        "pesticide": "Bacillus thuringiensis, Spinosad, Methomyl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Spinosad, Methomyl",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "parathrene regalis": {
+    "General": [
+      {
+        "pesticide": "Bacillus thuringiensis, Chlorpyrifos, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Chlorpyrifos, Imidacloprid",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Parlatoria zizyphus Lucus": {
+    "General": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Spirotetramat",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Spirotetramat",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "peach borer": {
+    "Cotton": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Maize": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Sugarcane": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Vegetables": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Cotton",
+        "Maize",
+        "Rice",
+        "Sugarcane",
+        "Vegetables"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "penthaleus major": {
+    "General": [
+      {
+        "pesticide": "Chlorpyrifos, Fenpropathrin, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Fenpropathrin, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Phyllocnistis citrella Stainton": {
+    "General": [
+      {
+        "pesticide": "Abamectin, Emamectin benzoate, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Abamectin, Emamectin benzoate, Spinosad",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Phyllocoptes oleiverus ashmead": {
+    "General": [
+      {
+        "pesticide": "Bifenazate, Abamectin, Spiromesifen",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bifenazate, Abamectin, Spiromesifen",
+        "source": "Original CSV",
+        "note": "Resistant crop varieties can help reduce damage from this pest."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Pieris canidia": {
+    "General": [
+      {
+        "pesticide": "Bacillus thuringiensis, Cypermethrin, Neem oil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Cypermethrin, Neem oil",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Pod borer": {
+    "Pulses": [
+      {
+        "pesticide": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "Groundnut": [
+      {
+        "pesticide": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      },
+      {
+        "pesticide": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      },
+      {
+        "pesticide": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      },
+      {
+        "pesticide": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      },
+      {
+        "pesticide": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      },
+      {
+        "pesticide": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "Soybean": [
+      {
+        "pesticide": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      },
+      {
+        "pesticide": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      },
+      {
+        "pesticide": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      },
+      {
+        "pesticide": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      },
+      {
+        "pesticide": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      },
+      {
+        "pesticide": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Emamectin benzoate, Indoxacarb, Spinosad",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Pulses",
+        "Groundnut",
+        "Soybean"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Polyphagotars onemus latus": {
+    "General": [
+      {
+        "pesticide": "Acetamiprid, Bifenazate, Spiromesifen",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Acetamiprid, Bifenazate, Spiromesifen",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Potosiabre vitarsis": {
+    "General": [
+      {
+        "pesticide": "Chlorantraniliprole, Emamectin benzoate, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Emamectin benzoate, Spinosad",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Prodenia litura": {
+    "General": [
+      {
+        "pesticide": "Chlorantraniliprole, Emamectin benzoate, Spinosad",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Emamectin benzoate, Spinosad",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Pseudococcus comstocki Kuwana": {
+    "General": [
+      {
+        "pesticide": "Acetamiprid, Bifenthrin, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Acetamiprid, Bifenthrin, Imidacloprid",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "red spider": {
+    "General": [
+      {
+        "pesticide": "Abamectin, Bifenazate, Spiromesifen",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Abamectin, Bifenazate, Spiromesifen",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Rhytidodera bowrinii white": {
+    "General": [
+      {
+        "pesticide": "Acephate, Imidacloprid, Methomyl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Acephate, Imidacloprid, Methomyl",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "rice gall midge": {
+    "Rice": [
+      {
+        "pesticide": "Cartap hydrochloride, Chlorpyrifos, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Cartap hydrochloride, Chlorpyrifos, Fipronil",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Cartap hydrochloride, Chlorpyrifos, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Cartap hydrochloride, Chlorpyrifos, Fipronil",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Rice",
+        "Wheat"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "rice leaf caterpillar": {
+    "Cotton": [
+      {
+        "pesticide": "Cartap hydrochloride, Chlorantraniliprole, Emamectin benzoate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Cartap hydrochloride, Chlorantraniliprole, Emamectin benzoate",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "Maize": [
+      {
+        "pesticide": "Cartap hydrochloride, Chlorantraniliprole, Emamectin benzoate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Cartap hydrochloride, Chlorantraniliprole, Emamectin benzoate",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Cartap hydrochloride, Chlorantraniliprole, Emamectin benzoate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Cartap hydrochloride, Chlorantraniliprole, Emamectin benzoate",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "Vegetables": [
+      {
+        "pesticide": "Cartap hydrochloride, Chlorantraniliprole, Emamectin benzoate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Cartap hydrochloride, Chlorantraniliprole, Emamectin benzoate",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Cotton",
+        "Maize",
+        "Rice",
+        "Vegetables"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "rice leaf roller": {
+    "Rice": [
+      {
+        "pesticide": "Chlorpyrifos, Cypermethrin, Indoxacarb",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Cypermethrin, Indoxacarb",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Rice"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "rice leafhopper": {
+    "Rice": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Rice"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "rice shell pest": {
+    "Oilseeds": [
+      {
+        "pesticide": "Cartap, Methomyl, Carbaryl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Cartap, Methomyl, Carbaryl",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Cartap, Methomyl, Carbaryl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Cartap, Methomyl, Carbaryl",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Oilseeds",
+        "Rice"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Rice Stemfly": {
+    "Rice": [
+      {
+        "pesticide": "Neonicotinoids, Fipronil, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Neonicotinoids, Fipronil, Imidacloprid",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Rice"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "rice water weevil": {
+    "Rice": [
+      {
+        "pesticide": "Carbofuran, Chlorpyrifos, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Carbofuran, Chlorpyrifos, Imidacloprid",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Rice"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Salurnis marginella Guerr": {
+    "General": [
+      {
+        "pesticide": "Methomyl, Chlorpyrifos, Carbaryl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Methomyl, Chlorpyrifos, Carbaryl",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "sawfly": {
+    "Wheat": [
+      {
+        "pesticide": "Malathion, Carbaryl, Cypermethrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Malathion, Carbaryl, Cypermethrin",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Wheat"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Scirtothrips dorsalis Hood": {
+    "Vegetables": [
+      {
+        "pesticide": "Spinosad, Abamectin, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Spinosad, Abamectin, Imidacloprid",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "Fruits": [
+      {
+        "pesticide": "Spinosad, Abamectin, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Spinosad, Abamectin, Imidacloprid",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "Cotton": [
+      {
+        "pesticide": "Spinosad, Abamectin, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Spinosad, Abamectin, Imidacloprid",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Vegetables",
+        "Fruits",
+        "Cotton"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "sericaorient alismots chulsky": {
+    "General": [
+      {
+        "pesticide": "Thiamethoxam, Clothianidin, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Thiamethoxam, Clothianidin, Imidacloprid",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "small brown plant hopper": {
+    "Rice": [
+      {
+        "pesticide": "Imidacloprid, Chlorpyrifos, Acephate",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Chlorpyrifos, Acephate",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Rice"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Spilosoma Obliqua": {
+    "General": [
+      {
+        "pesticide": "Bacillus thuringiensis, Cypermethrin, Chlorantraniliprole",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Bacillus thuringiensis, Cypermethrin, Chlorantraniliprole",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "stem borer": {
+    "Rice": [
+      {
+        "pesticide": "Neonicotinoids, Pyrethroids, Chlorantraniliprole",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Neonicotinoids, Pyrethroids, Chlorantraniliprole",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "Maize": [
+      {
+        "pesticide": "Neonicotinoids, Pyrethroids, Chlorantraniliprole",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Neonicotinoids, Pyrethroids, Chlorantraniliprole",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "Sugarcane": [
+      {
+        "pesticide": "Neonicotinoids, Pyrethroids, Chlorantraniliprole",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Neonicotinoids, Pyrethroids, Chlorantraniliprole",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Rice",
+        "Maize",
+        "Sugarcane"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Sternochetus frigidus": {
+    "General": [
+      {
+        "pesticide": "Chlorpyrifos, Carbaryl, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Carbaryl, Imidacloprid",
+        "source": "Original CSV",
+        "note": "Crop rotation and field sanitation can help in long-term pest control."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "tarnished plant bug": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Lambda-cyhalothrin, Methomyl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Lambda-cyhalothrin, Methomyl",
+        "source": "Original CSV",
+        "note": "Resistant crop varieties can help reduce damage from this pest."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Termite": {
+    "Maize": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "source": "Original CSV",
+        "note": "Termites attack roots and stems, weakening crops and reducing productivity."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "source": "Original CSV",
+        "note": "Termites attack roots and stems, weakening crops and reducing productivity."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "source": "Original CSV",
+        "note": "Termites attack roots and stems, weakening crops and reducing productivity."
+      }
+    ],
+    "Sorghum": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "source": "Original CSV",
+        "note": "Termites attack roots and stems, weakening crops and reducing productivity."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Maize",
+        "Wheat",
+        "Rice",
+        "Sorghum"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Termite odontotermes (Rambur)": {
+    "Maize": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "Sorghum": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Maize",
+        "Wheat",
+        "Rice",
+        "Sorghum"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Tetradacus c Bactrocera minax": {
+    "General": [
+      {
+        "pesticide": "Malathion, Spinosad, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Malathion, Spinosad, Imidacloprid",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "therioaphis maculata Buckton": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Acetamiprid, Thiamethoxam",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Acetamiprid, Thiamethoxam",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Thrips": {
+    "Vegetables": [
+      {
+        "pesticide": "Spinosad, Abamectin, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Spinosad, Abamectin, Imidacloprid",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "Fruits": [
+      {
+        "pesticide": "Spinosad, Abamectin, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Spinosad, Abamectin, Imidacloprid",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "Cotton": [
+      {
+        "pesticide": "Spinosad, Abamectin, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Spinosad, Abamectin, Imidacloprid",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Vegetables",
+        "Fruits",
+        "Cotton"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Toxoptera aurantii": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Toxoptera citricidus": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "source": "Original CSV",
+        "note": "Integrated Pest Management (IPM) practices help reduce pesticide resistance."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Trialeurodes vaporariorum": {
+    "General": [
+      {
+        "pesticide": "Neonicotinoids, Pyrethroids, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Neonicotinoids, Pyrethroids, Imidacloprid",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Unaspis yanonensis": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Chlorpyrifos, Abamectin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Chlorpyrifos, Abamectin",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Viteus vitifoliae": {
+    "General": [
+      {
+        "pesticide": "Pyrethroids, Organophosphates, Neonicotinoids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Pyrethroids, Organophosphates, Neonicotinoids",
+        "source": "Original CSV",
+        "note": "Weather conditions like humidity and temperature often influence pest outbreaks."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "wheat blossom midge": {
+    "Wheat": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Lambda-cyhalothrin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Lambda-cyhalothrin",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Wheat"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "wheat phloeothrips": {
+    "Vegetables": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "Fruits": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "Cotton": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "source": "Original CSV",
+        "note": "Using biological control agents can reduce dependency on chemicals."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Vegetables",
+        "Fruits",
+        "Cotton"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "wheat sawfly": {
+    "Wheat": [
+      {
+        "pesticide": "Chlorpyrifos, Acetamiprid, Imidacloprid",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Acetamiprid, Imidacloprid",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Wheat"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "white backed plant hopper": {
+    "General": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Chlorpyrifos",
+        "source": "Original CSV",
+        "note": "Monitoring pest population levels is important before applying pesticides."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "white margined moth": {
+    "Fruits": [
+      {
+        "pesticide": "Chlorantraniliprole, Spinosad, Bacillus thuringiensis",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Spinosad, Bacillus thuringiensis",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Oilseeds": [
+      {
+        "pesticide": "Chlorantraniliprole, Spinosad, Bacillus thuringiensis",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorantraniliprole, Spinosad, Bacillus thuringiensis",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Fruits",
+        "Oilseeds"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "whitefly": {
+    "Vegetables": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Whiteflies spread viral diseases and cause yellowing by feeding on plant sap."
+      }
+    ],
+    "Cotton": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Whiteflies spread viral diseases and cause yellowing by feeding on plant sap."
+      }
+    ],
+    "Tomato": [
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Whiteflies spread viral diseases and cause yellowing by feeding on plant sap."
+      },
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Whiteflies spread viral diseases and cause yellowing by feeding on plant sap."
+      },
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Whiteflies spread viral diseases and cause yellowing by feeding on plant sap."
+      },
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Whiteflies spread viral diseases and cause yellowing by feeding on plant sap."
+      },
+      {
+        "pesticide": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Imidacloprid, Thiamethoxam, Pyrethroids",
+        "source": "Original CSV",
+        "note": "Whiteflies spread viral diseases and cause yellowing by feeding on plant sap."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Vegetables",
+        "Cotton",
+        "Tomato"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "wireworm": {
+    "General": [
+      {
+        "pesticide": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Imidacloprid, Fipronil",
+        "source": "Original CSV",
+        "note": "Resistant crop varieties can help reduce damage from this pest."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Xylotrechus": {
+    "General": [
+      {
+        "pesticide": "Methoxyfenozide, Chlorpyrifos, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Methoxyfenozide, Chlorpyrifos, Fipronil",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "yellow cutworm": {
+    "Maize": [
+      {
+        "pesticide": "Chlorpyrifos, Methomyl, Carbaryl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Methomyl, Carbaryl",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Wheat": [
+      {
+        "pesticide": "Chlorpyrifos, Methomyl, Carbaryl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Methomyl, Carbaryl",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      },
+      {
+        "pesticide": "Chlorpyrifos, Methomyl, Carbaryl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Methomyl, Carbaryl",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      },
+      {
+        "pesticide": "Chlorpyrifos, Methomyl, Carbaryl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Methomyl, Carbaryl",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      },
+      {
+        "pesticide": "Chlorpyrifos, Methomyl, Carbaryl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Methomyl, Carbaryl",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "Vegetables": [
+      {
+        "pesticide": "Chlorpyrifos, Methomyl, Carbaryl",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Methomyl, Carbaryl",
+        "source": "Original CSV",
+        "note": "Overuse of pesticides can harm beneficial insects and pollinators."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Maize",
+        "Wheat",
+        "Vegetables"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "Yellow Mite": {
+    "General": [
+      {
+        "pesticide": "Spiromesifen, Abamectin, Fenazaquin",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Spiromesifen, Abamectin, Fenazaquin",
+        "source": "Original CSV",
+        "note": "Resistant crop varieties can help reduce damage from this pest."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "General"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  },
+  "yellow rice borer": {
+    "Cotton": [
+      {
+        "pesticide": "Chlorpyrifos, Neonicotinoids, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Neonicotinoids, Fipronil",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "Maize": [
+      {
+        "pesticide": "Chlorpyrifos, Neonicotinoids, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Neonicotinoids, Fipronil",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "Rice": [
+      {
+        "pesticide": "Chlorpyrifos, Neonicotinoids, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Neonicotinoids, Fipronil",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "Sugarcane": [
+      {
+        "pesticide": "Chlorpyrifos, Neonicotinoids, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Neonicotinoids, Fipronil",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "Vegetables": [
+      {
+        "pesticide": "Chlorpyrifos, Neonicotinoids, Fipronil",
+        "dose": null,
+        "pre_harvest_interval": null,
+        "instructions": "Chlorpyrifos, Neonicotinoids, Fipronil",
+        "source": "Original CSV",
+        "note": "This pest can cause significant yield loss if left unmanaged."
+      }
+    ],
+    "_meta": {
+      "assigned_crops": [
+        "Cotton",
+        "Maize",
+        "Rice",
+        "Sugarcane",
+        "Vegetables"
+      ],
+      "note": "Assigned using authoritative references (FAO, PMC reviews, extension publications). Validate regionally and against registration databases before production.",
+      "original_keys": [
+        "General"
+      ]
+    }
+  }
+}
