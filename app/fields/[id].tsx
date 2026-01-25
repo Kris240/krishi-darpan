@@ -3,15 +3,18 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
-    Dimensions,
-    Image,
-    SafeAreaView,
-    ScrollView,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Dimensions,
+  Image,
+  ImageStyle,
+  SafeAreaView,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextStyle,
+  TouchableOpacity,
+  View,
+  ViewStyle,
 } from 'react-native';
 
 const { width } = Dimensions.get('window');
@@ -23,7 +26,7 @@ const mockFieldData = {
   name: 'Wheat Field',
   area: '5.2 acres',
   location: 'North Field',
-  image: require('@/assets/images/react-logo.png'),
+  image: require('@/assets/images/icon.png'),
   ndvi: 0.78,
   lastActivity: 'Seed Checked',
   activityDate: '2 days ago',
@@ -285,7 +288,56 @@ export default function FieldDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+interface Styles {
+  container: ViewStyle;
+  header: ViewStyle;
+  backButton: ViewStyle;
+  headerTitle: TextStyle;
+  moreButton: ViewStyle;
+  scrollView: ViewStyle;
+  fieldHeader: ViewStyle;
+  fieldImage: ImageStyle;
+  fieldInfo: ViewStyle;
+  fieldName: TextStyle;
+  fieldLocation: TextStyle;
+  fieldStatus: ViewStyle;
+  statusBadge: ViewStyle;
+  statusText: TextStyle;
+  tabsContainer: ViewStyle;
+  tabsContent: ViewStyle;
+  tabButton: ViewStyle;
+  tabText: TextStyle;
+  tabContent: ViewStyle;
+  metricCard: ViewStyle;
+  metricHeader: ViewStyle;
+  metricTitle: TextStyle;
+  metricBadge: ViewStyle;
+  metricValue: TextStyle;
+  metricSubtitle: TextStyle;
+  chartPlaceholder: ViewStyle;
+  chartLine: ViewStyle;
+  chartPoint: ViewStyle;
+  soilCard: ViewStyle;
+  sectionTitle: TextStyle;
+  soilGrid: ViewStyle;
+  soilProperty: ViewStyle;
+  soilLabel: TextStyle;
+  soilValue: TextStyle;
+  activityItem: ViewStyle;
+  activityIcon: ViewStyle;
+  activityContent: ViewStyle;
+  activityType: TextStyle;
+  activityDescription: TextStyle;
+  activityDate: TextStyle;
+  planCard: ViewStyle;
+  planDescription: TextStyle;
+  addPlanButton: ViewStyle;
+  addPlanText: TextStyle;
+  analyticsCard: ViewStyle;
+  analyticsDescription: TextStyle;
+}
+
+const styles = StyleSheet.create<Styles>({
   container: {
     flex: 1,
   },
@@ -432,7 +484,7 @@ const styles = StyleSheet.create({
   chartLine: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    alignItems: 'end',
+    alignItems: 'flex-end',
     height: 80,
   },
   chartPoint: {

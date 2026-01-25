@@ -2,6 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TextStyle, TouchableOpacity, View, ViewStyle } from 'react-native';
 import { lightTheme } from '../../constants/newTheme';
+import responsive from '../../src/utils/responsive';
+
+const { fontSize, spacing, borderRadius, iconSize, moderateScale } = responsive;
 
 interface ModernButtonProps {
   title: string;
@@ -35,15 +38,15 @@ export const ModernButton: React.FC<ModernButtonProps> = ({
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.borderRadius.md,
+      borderRadius: borderRadius.md,
       ...theme.shadows.sm,
     };
     
     // Size variants
     const sizeStyles = {
-      sm: { paddingHorizontal: theme.spacing[3], paddingVertical: theme.spacing[2] },
-      md: { paddingHorizontal: theme.spacing[4], paddingVertical: theme.spacing[3] },
-      lg: { paddingHorizontal: theme.spacing[6], paddingVertical: theme.spacing[4] },
+      sm: { paddingHorizontal: spacing.sm, paddingVertical: spacing.xs },
+      md: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
+      lg: { paddingHorizontal: spacing.xl, paddingVertical: spacing.md },
     };
     
     // Color variants
@@ -76,9 +79,9 @@ export const ModernButton: React.FC<ModernButtonProps> = ({
   
   const getTextStyle = (): TextStyle => {
     const sizeStyles = {
-      sm: { fontSize: theme.typography.sm },
-      md: { fontSize: theme.typography.base },
-      lg: { fontSize: theme.typography.lg },
+      sm: { fontSize: fontSize.sm },
+      md: { fontSize: fontSize.base },
+      lg: { fontSize: fontSize.lg },
     };
     
     const variantStyles = {
@@ -96,7 +99,7 @@ export const ModernButton: React.FC<ModernButtonProps> = ({
     };
   };
   
-  const iconSize = size === 'sm' ? 16 : size === 'md' ? 20 : 24;
+  const buttonIconSize = size === 'sm' ? iconSize.sm : size === 'md' ? iconSize.md : iconSize.lg;
   const iconColor = variant === 'primary' ? theme.colors.onPrimary : theme.colors.text;
   
   return (
@@ -109,18 +112,18 @@ export const ModernButton: React.FC<ModernButtonProps> = ({
       {icon && iconPosition === 'left' && (
         <Ionicons 
           name={icon} 
-          size={iconSize} 
+          size={buttonIconSize} 
           color={iconColor} 
-          style={{ marginRight: theme.spacing[2] }} 
+          style={{ marginRight: spacing.xs }} 
         />
       )}
       <Text style={getTextStyle()}>{title}</Text>
       {icon && iconPosition === 'right' && (
         <Ionicons 
           name={icon} 
-          size={iconSize} 
+          size={buttonIconSize} 
           color={iconColor} 
-          style={{ marginLeft: theme.spacing[2] }} 
+          style={{ marginLeft: spacing.xs }} 
         />
       )}
     </TouchableOpacity>
@@ -146,14 +149,14 @@ export const ModernCard: React.FC<ModernCardProps> = ({
   
   const getCardStyle = (): ViewStyle => {
     const baseStyle: ViewStyle = {
-      borderRadius: theme.borderRadius.lg,
+      borderRadius: borderRadius.lg,
     };
     
     const paddingStyles = {
       none: { padding: 0 },
-      sm: { padding: theme.spacing[3] },
-      md: { padding: theme.spacing[4] },
-      lg: { padding: theme.spacing[6] },
+      sm: { padding: spacing.sm },
+      md: { padding: spacing.md },
+      lg: { padding: spacing.xl },
     };
     
     const variantStyles = {
@@ -167,7 +170,7 @@ export const ModernCard: React.FC<ModernCardProps> = ({
       },
       outlined: {
         backgroundColor: theme.colors.card,
-        borderWidth: 1,
+        borderWidth: moderateScale(1),
         borderColor: theme.colors.border,
       },
     };
@@ -215,17 +218,17 @@ export const ModernText: React.FC<ModernTextProps> = ({
   
   const getTextStyle = (): TextStyle => {
     const variantStyles = {
-      h1: { fontSize: theme.typography['4xl'], lineHeight: theme.typography.lineHeight.tight * theme.typography['4xl'] },
-      h2: { fontSize: theme.typography['3xl'], lineHeight: theme.typography.lineHeight.tight * theme.typography['3xl'] },
-      h3: { fontSize: theme.typography['2xl'], lineHeight: theme.typography.lineHeight.snug * theme.typography['2xl'] },
-      h4: { fontSize: theme.typography.xl, lineHeight: theme.typography.lineHeight.snug * theme.typography.xl },
-      body: { fontSize: theme.typography.base, lineHeight: theme.typography.lineHeight.normal * theme.typography.base },
-      caption: { fontSize: theme.typography.sm, lineHeight: theme.typography.lineHeight.normal * theme.typography.sm },
+      h1: { fontSize: fontSize.huge, lineHeight: fontSize.huge * 1.25 },
+      h2: { fontSize: fontSize.xxxl, lineHeight: fontSize.xxxl * 1.25 },
+      h3: { fontSize: fontSize.xxl, lineHeight: fontSize.xxl * 1.375 },
+      h4: { fontSize: fontSize.xl, lineHeight: fontSize.xl * 1.375 },
+      body: { fontSize: fontSize.base, lineHeight: fontSize.base * 1.5 },
+      caption: { fontSize: fontSize.sm, lineHeight: fontSize.sm * 1.5 },
       overline: { 
-        fontSize: theme.typography.xs, 
-        lineHeight: theme.typography.lineHeight.normal * theme.typography.xs, 
+        fontSize: fontSize.xs, 
+        lineHeight: fontSize.xs * 1.5, 
         textTransform: 'uppercase' as 'uppercase', 
-        letterSpacing: 0.5 
+        letterSpacing: moderateScale(0.5) 
       },
     };
     

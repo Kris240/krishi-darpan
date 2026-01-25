@@ -1,10 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
+import axios from 'axios';
+import { Audio } from 'expo-av';
 import React, { useEffect, useState } from 'react';
-import { Alert, Dimensions, SafeAreaView, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, SafeAreaView, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import FloatingChatbotButton from '../components/FloatingChatbotButton';
 import { ModernCard, ModernText } from '../components/modern/ModernComponents';
 import newTheme from '../constants/newTheme';
+import responsive from '../src/utils/responsive';
 
-const { width } = Dimensions.get('window');
+const { wp, hp, normalize, spacing, borderRadius, fontSize, iconSize, moderateScale } = responsive;
 
 interface HomeProps {
   route?: {
@@ -19,6 +23,113 @@ export default function NewHomeScreen({ route, navigation }: HomeProps) {
   const [hasShc, setHasShc] = useState(route?.params?.hasShc || false);
   const [greeting, setGreeting] = useState('Good morning');
   const [userName] = useState('Harpreet');
+  const [micLoading, setMicLoading] = useState(false);
+  const [recording, setRecording] = useState<Audio.Recording | null>(null);
+  const [micPermission, setMicPermission] = useState<'granted' | 'denied' | 'undetermined'>('undetermined');
+
+  // Request mic permission after location
+  const askMicPermission = async () => {
+    const { status } = await Audio.requestPermissionsAsync();
+    setMicPermission(status);
+    if (status !== 'granted') {
+      Alert.alert('Microphone Permission', 'Microphone access is required for voice commands.');
+    }
+  };
+
+  useEffect(() => {
+    askMicPermission();
+  }, []);
+
+  // Mic button logic
+  const handleMicPress = async () => {
+    try {
+      setMicLoading(true);
+      const { status } = await Audio.getPermissionsAsync();
+      if (status !== 'granted') {
+        await askMicPermission();
+        setMicLoading(false);
+        return;
+      }
+      const rec = new Audio.Recording();
+      const recordingOptions = {
+        android: {
+          extension: '.wav',
+          outputFormat: 1, // DEFAULT
+          audioEncoder: 1, // DEFAULT
+          sampleRate: 44100,
+          numberOfChannels: 2,
+          bitRate: 128000,
+        },
+        ios: {
+          extension: '.wav',
+          audioQuality: 0, // HIGH
+          sampleRate: 44100,
+          numberOfChannels: 2,
+          bitRate: 128000,
+          linearPCMBitDepth: 16,
+          linearPCMIsBigEndian: false,
+          linearPCMIsFloat: false,
+        },
+        web: {
+          mimeType: 'audio/webm',
+          bitsPerSecond: 128000,
+        },
+      };
+      await rec.prepareToRecordAsync(recordingOptions);
+      await rec.startAsync();
+      setRecording(rec);
+      setMicLoading(false);
+      Alert.alert('Recording', 'Speak your command. Tap mic again to stop.');
+    } catch (err) {
+      setMicLoading(false);
+      Alert.alert('Error', 'Could not start recording.');
+    }
+  };
+
+  // Stop recording and send to Whisper
+  const handleMicStop = async () => {
+    if (!recording) return;
+    setMicLoading(true);
+    try {
+      await recording.stopAndUnloadAsync();
+      const uri = recording.getURI();
+      setRecording(null);
+      if (!uri) throw new Error('No audio URI');
+      // Send to Whisper server
+      const formData = new FormData();
+      formData.append('file', {
+        uri,
+        name: 'voice.wav',
+        type: 'audio/wav',
+      } as any);
+  const { API_HOST, STT_PORT } = require('@env');
+  const response = await axios.post(`http://${API_HOST}:${STT_PORT}/transcribe`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      setMicLoading(false);
+      const text = response.data?.text?.trim();
+      if (!text) {
+        Alert.alert('No command detected', 'Try again.');
+        return;
+      }
+      // Parse and perform action
+      handleVoiceCommand(text);
+    } catch (err: any) {
+      setMicLoading(false);
+      Alert.alert('Error', 'Voice command failed.');
+    }
+  };
+
+  // Parse command and perform action
+  const handleVoiceCommand = (text: string) => {
+    const cmd = text.toLowerCase();
+    if (cmd.includes('advisory')) navigation?.navigate('Advisory');
+    else if (cmd.includes('weather')) navigation?.navigate('Weather');
+    else if (cmd.includes('market')) navigation?.navigate('Market');
+    else if (cmd.includes('fertilizer')) navigation?.navigate('Fertilizer');
+    else if (cmd.includes('add field')) navigation?.navigate('AddFieldDetails');
+    else Alert.alert('Voice Command', `Recognized: ${text}`);
+  };
 
   useEffect(() => {
     const hour = new Date().getHours();
@@ -33,7 +144,7 @@ export default function NewHomeScreen({ route, navigation }: HomeProps) {
 
   const handleQuickAction = (action: string) => {
     switch (action) {
-      case 'addField':
+  case 'Add Field':
         Alert.alert('Add Field', 'Navigate to field creation form');
         break;
       case 'weather':
@@ -57,26 +168,6 @@ export default function NewHomeScreen({ route, navigation }: HomeProps) {
     }
   };
 
-  const SHCBanner = () => {
-    if (hasShc) return null;
-    
-    return (
-      <TouchableOpacity style={styles.shcBanner} onPress={handleSHCBanner}>
-        <View style={styles.shcBannerContent}>
-          <Ionicons name="warning" size={20} color={newTheme.colors.warning} />
-          <View style={styles.shcBannerText}>
-            <ModernText variant="body" style={styles.shcBannerTitle}>
-              Get your SHC for full potential
-            </ModernText>
-            <ModernText variant="caption" color="secondary">
-              Upload Soil Health Card for accurate recommendations
-            </ModernText>
-          </View>
-          <Ionicons name="chevron-forward" size={20} color={newTheme.colors.textMuted} />
-        </View>
-      </TouchableOpacity>
-    );
-  };
 
   const WeatherCard = () => (
     <ModernCard style={styles.weatherCard}>
@@ -100,16 +191,60 @@ export default function NewHomeScreen({ route, navigation }: HomeProps) {
     </ModernCard>
   );
 
-  const FieldHealthCard = () => (
-    <ModernCard style={styles.fieldHealthCard}>
-      <ModernText variant="h4" style={styles.cardTitle}>Field Health</ModernText>
-      <View style={styles.healthMetric}>
-        <ModernText variant="h2" style={styles.healthValue}>0.75</ModernText>
-        <ModernText variant="caption" color="secondary">Overall Score</ModernText>
+  const NDVICard = () => (
+    <ModernCard style={styles.ndviCard}>
+      <ModernText variant="h4" style={styles.cardTitle}>NDVI</ModernText>
+      
+      <View style={styles.ndviHeader}>
+        <View style={styles.ndviValue}>
+          <ModernText variant="h1" style={styles.ndviNumber}>0.78</ModernText>
+          <View style={styles.ndviChange}>
+            <ModernText variant="caption" color="secondary">Last 30 days</ModernText>
+            <View style={styles.ndviChangeIndicator}>
+              <ModernText variant="caption" style={styles.ndviChangeText}>+12%</ModernText>
+            </View>
+          </View>
+        </View>
+        <View style={styles.ndviStatus}>
+          <View style={[styles.ndviDot, { backgroundColor: '#4CAF50' }]} />
+        </View>
       </View>
-      <View style={styles.healthChart}>
-        {/* Placeholder for chart */}
-        <View style={styles.chartLine} />
+
+      <View style={styles.ndviChart}>
+        <View style={styles.chartContainer}>
+          {/* NDVI Chart Area with gradient effect */}
+          <View style={styles.chartArea}>
+            {/* Chart background grid */}
+            <View style={styles.chartGrid}>
+              <View style={[styles.gridLine, { top: '25%' }]} />
+              <View style={[styles.gridLine, { top: '50%' }]} />
+              <View style={[styles.gridLine, { top: '75%' }]} />
+            </View>
+            
+            {/* Main NDVI line */}
+            <View style={styles.chartPath} />
+            
+            {/* Data points */}
+            <View style={styles.dataPoints}>
+              <View style={[styles.dataPoint, { left: '10%', bottom: '30%' }]} />
+              <View style={[styles.dataPoint, { left: '25%', bottom: '45%' }]} />
+              <View style={[styles.dataPoint, { left: '40%', bottom: '60%' }]} />
+              <View style={[styles.dataPoint, { left: '55%', bottom: '70%' }]} />
+              <View style={[styles.dataPoint, { left: '70%', bottom: '65%' }]} />
+              <View style={[styles.dataPoint, { left: '85%', bottom: '75%' }]} />
+            </View>
+            
+            {/* Fill area under curve */}
+            <View style={styles.chartFill} />
+          </View>
+          
+          {/* Chart Labels */}
+          <View style={styles.chartLabels}>
+            <ModernText variant="caption" color="secondary">Jul 1</ModernText>
+            <ModernText variant="caption" color="secondary">Jul 15</ModernText>
+            <ModernText variant="caption" color="secondary">Jul 30</ModernText>
+          </View>
+        </View>
       </View>
     </ModernCard>
   );
@@ -189,30 +324,25 @@ export default function NewHomeScreen({ route, navigation }: HomeProps) {
           <ModernText variant="body" style={styles.viewAllText}>View All</ModernText>
         </TouchableOpacity>
       </View>
-      
       <View style={styles.tasksList}>
         <View style={styles.taskItem}>
-          <Ionicons name="checkmark-circle" size={20} color={newTheme.colors.success} />
-          <ModernText variant="body" style={styles.taskText}>Apply Urea</ModernText>
+          <Ionicons name="water-outline" size={20} color={newTheme.colors.info} />
+          <ModernText variant="body" style={styles.taskText}>Water Field</ModernText>
         </View>
-        
         <View style={styles.taskItem}>
-          <Ionicons name="ellipse-outline" size={20} color={newTheme.colors.textMuted} />
-          <ModernText variant="body" style={styles.taskText}>Check Jons</ModernText>
+          <Ionicons name="flask-outline" size={20} color={newTheme.colors.success} />
+          <ModernText variant="body" style={styles.taskText}>Apply Fertilizer</ModernText>
         </View>
-        
         <View style={styles.taskItem}>
-          <Ionicons name="ellipse-outline" size={20} color={newTheme.colors.textMuted} />
-          <ModernText variant="body" style={styles.taskText}>Irrigation</ModernText>
+          <Ionicons name="leaf-outline" size={20} color={newTheme.colors.warning} />
+          <ModernText variant="body" style={styles.taskText}>Remove Weeds</ModernText>
         </View>
       </View>
     </ModernCard>
   );
 
   return (
-    <SafeAreaView style={styles.container}>
-      <SHCBanner />
-      
+    <SafeAreaView style={{ flex: 1 }}>
       <View style={styles.header}>
         <View style={styles.greetingSection}>
           <ModernText variant="h2" style={styles.greeting}>
@@ -222,7 +352,6 @@ export default function NewHomeScreen({ route, navigation }: HomeProps) {
             Let's check on your fields today
           </ModernText>
         </View>
-        
         <TouchableOpacity style={styles.notificationButton}>
           <Ionicons name="notifications" size={24} color={newTheme.colors.text} />
           <View style={styles.notificationBadge} />
@@ -236,12 +365,26 @@ export default function NewHomeScreen({ route, navigation }: HomeProps) {
       >
         <View style={styles.topRow}>
           <WeatherCard />
-          <FieldHealthCard />
+          <NDVICard />
         </View>
-
         <QuickActionsCard />
         <TasksCard />
       </ScrollView>
+
+      {/* Floating Mic Button - always above chatbot button */}
+      <FloatingChatbotButton />
+      {micPermission === 'granted' && (
+        <View style={styles.micButtonContainer}>
+          <TouchableOpacity
+            style={styles.micButton}
+            onPress={recording ? handleMicStop : handleMicPress}
+            disabled={micLoading}
+          >
+            <Ionicons name={recording ? 'stop' : 'mic'} size={28} color={newTheme.colors.primary} />
+          </TouchableOpacity>
+          {micLoading && <ActivityIndicator style={styles.micLoading} color={newTheme.colors.primary} />}
+        </View>
+      )}
     </SafeAreaView>
   );
 }
@@ -336,85 +479,183 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: newTheme.spacing[2],
   },
-  fieldHealthCard: {
+  ndviCard: {
     flex: 1,
     padding: newTheme.spacing[5],
-    alignItems: 'center',
   },
   cardTitle: {
     color: newTheme.colors.text,
     fontWeight: '600',
     marginBottom: newTheme.spacing[4],
   },
-  healthMetric: {
-    alignItems: 'center',
+  ndviHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
     marginBottom: newTheme.spacing[4],
   },
-  healthValue: {
-    color: newTheme.colors.primary,
-    fontWeight: 'bold',
+  ndviValue: {
+    flex: 1,
   },
-  healthChart: {
+  ndviNumber: {
+    color: newTheme.colors.text,
+    fontWeight: 'bold',
+    fontSize: 36,
+    lineHeight: 40,
+    marginBottom: newTheme.spacing[1],
+  },
+  ndviChange: {
+    gap: newTheme.spacing[1],
+  },
+  ndviChangeIndicator: {
+    alignSelf: 'flex-start',
+  },
+  ndviChangeText: {
+    color: '#4CAF50',
+    fontWeight: '600',
+  },
+  ndviStatus: {
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    paddingTop: newTheme.spacing[2],
+  },
+  ndviDot: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+  },
+  ndviChart: {
+    marginTop: newTheme.spacing[3],
+  },
+  chartContainer: {
     width: '100%',
+    height: 60,
+  },
+  chartArea: {
     height: 40,
     justifyContent: 'center',
+    marginBottom: newTheme.spacing[2],
   },
-  chartLine: {
+  chartPath: {
     height: 2,
-    backgroundColor: newTheme.colors.primary,
+    backgroundColor: '#4CAF50',
     borderRadius: 1,
-    width: '80%',
-    alignSelf: 'center',
+    width: '100%',
+    position: 'relative',
+  },
+  chartLabels: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: newTheme.spacing[1],
+  },
+  chartGrid: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+  },
+  gridLine: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    height: 1,
+    backgroundColor: newTheme.colors.textMuted + '20',
+  },
+  dataPoints: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+  },
+  dataPoint: {
+    position: 'absolute',
+    width: moderateScale(6),
+    height: moderateScale(6),
+    borderRadius: moderateScale(3),
+    backgroundColor: '#4CAF50',
+    shadowColor: '#4CAF50',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.3,
+    shadowRadius: moderateScale(4),
+  },
+  chartFill: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: '60%',
+    backgroundColor: '#4CAF50',
+    opacity: 0.1,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
   },
   quickActionsCard: {
-    padding: newTheme.spacing[6],
+    padding: spacing.lg,
   },
   actionsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: newTheme.spacing[4],
+    gap: spacing.md,
     justifyContent: 'space-between',
   },
   actionButton: {
     alignItems: 'center',
-    width: (width - newTheme.spacing[6] * 2 - newTheme.spacing[6] * 2 - newTheme.spacing[4] * 2) / 3,
-    marginBottom: newTheme.spacing[4],
+    width: wp(28),
+    marginBottom: spacing.md,
   },
   actionIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: moderateScale(48),
+    height: moderateScale(48),
+    borderRadius: moderateScale(24),
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: newTheme.spacing[2],
+    marginBottom: spacing.sm,
   },
   actionText: {
     color: newTheme.colors.text,
     textAlign: 'center',
   },
   tasksCard: {
-    padding: newTheme.spacing[6],
+    padding: spacing.lg,
   },
   tasksHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: newTheme.spacing[4],
+    marginBottom: spacing.md,
   },
   viewAllText: {
     color: newTheme.colors.primary,
     fontWeight: '500',
   },
   tasksList: {
-    gap: newTheme.spacing[4],
+    gap: spacing.md,
   },
   taskItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: newTheme.spacing[3],
+    gap: spacing.sm,
   },
   taskText: {
     color: newTheme.colors.text,
     flex: 1,
+  },
+  micButtonContainer: {
+    position: 'absolute',
+    bottom: hp(12),
+    right: wp(8),
+    zIndex: 100,
+    alignItems: 'center',
+  },
+  micButton: {
+    backgroundColor: newTheme.colors.surface,
+    borderRadius: borderRadius.full,
+    padding: spacing.lg,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: moderateScale(2) },
+    shadowOpacity: 0.2,
+    shadowRadius: moderateScale(4),
+    elevation: 4,
+  },
+  micLoading: {
+    marginTop: 8,
   },
 });

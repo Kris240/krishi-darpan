@@ -3,15 +3,15 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import {
-    Dimensions,
-    Image,
-    SafeAreaView,
-    ScrollView,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Dimensions,
+  Image,
+  SafeAreaView,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 
 const { width } = Dimensions.get('window');
@@ -23,7 +23,7 @@ const mockFields = [
     name: 'Wheat',
     area: '5.2 acres',
     location: 'North Field',
-    image: require('@/assets/images/react-logo.png'), // Replace with actual field image
+    image: require('@/assets/images/icon.png'), // Replace with actual field image
     ndvi: 0.78,
     lastActivity: 'Seed Checked',
     activityDate: '2 days ago',
@@ -34,7 +34,7 @@ const mockFields = [
     name: 'Rice',
     area: '3.8 acres', 
     location: 'South Field',
-    image: require('@/assets/images/react-logo.png'), // Replace with actual field image
+    image: require('@/assets/images/icon.png'), // Replace with actual field image
     ndvi: 0.65,
     lastActivity: 'Water Applied',
     activityDate: '1 day ago',
@@ -45,7 +45,7 @@ const mockFields = [
     name: 'Sugarcane',
     area: '7.1 acres',
     location: 'East Field', 
-    image: require('@/assets/images/react-logo.png'), // Replace with actual field image
+    image: require('@/assets/images/icon.png'), // Replace with actual field image
     ndvi: 0.82,
     lastActivity: 'Fertilizer Applied',
     activityDate: '5 days ago',

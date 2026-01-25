@@ -5,6 +5,7 @@ import {
     KeyboardAvoidingView,
     Platform,
     SafeAreaView,
+    ScrollView,
     StyleSheet,
     TextInput,
     TouchableOpacity,
@@ -12,126 +13,169 @@ import {
 } from 'react-native';
 import { ModernButton, ModernText } from '../components/modern/ModernComponents';
 import newTheme from '../constants/newTheme';
+import LanguageSwitcher from '../src/components/LanguageSwitcher';
+import { useLanguage } from '../src/context/LanguageContext';
+import apiService from '../src/services/apiService';
+import { notificationService } from '../src/services/notificationService';
+import { t } from '../src/utils/translations';
 
 export default function LoginScreen({ navigation }: { navigation: any }) {
-  const [username, setUsername] = useState('');
+  const [mobile, setMobile] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const { language, setLanguage } = useLanguage();
 
-  const handleLogin = () => {
-    if (!username || !password) {
-      Alert.alert('Error', 'Please fill in all fields');
+  const handleLogin = async () => {
+    console.log('🔐 Login button pressed!');
+    console.log('📱 Mobile:', mobile);
+    console.log('🔒 Password length:', password.length);
+    
+    if (!mobile || !password) {
+      console.log('❌ Missing fields');
+      Alert.alert(t('common', 'error', language), 'Please fill in all fields');
       return;
     }
 
-    // Simulate login success
-    Alert.alert(
-      'Login Successful! 🎉',
-      'Welcome back to KrishiSahayak!',
-      [
-        {
-          text: 'Continue',
-          onPress: () => navigation?.navigate('MainApp')
-        }
-      ]
-    );
+    if (!/^[0-9]{10}$/.test(mobile)) {
+      console.log('❌ Invalid mobile number');
+      Alert.alert(t('common', 'error', language), 'Please enter a valid 10-digit mobile number');
+      return;
+    }
+
+    console.log('🚀 Starting login API call...');
+    setLoading(true);
+    try {
+      const response = await apiService.login({
+        mobile: mobile,
+        password: password
+      });
+
+      console.log('📡 Login response:', response);
+
+      if (response.success) {
+        // Trigger welcome notification on successful login
+        notificationService.scheduleWelcomeNotification(1000);
+        
+        Alert.alert(
+          t('auth', 'loginSuccessful', language),
+          t('auth', 'welcomeBack', language),
+          [
+            {
+              text: t('common', 'next', language),
+              onPress: () => navigation?.navigate('MainApp')
+            }
+          ]
+        );
+      } else {
+        Alert.alert(t('auth', 'loginFailed', language), response.message || 'Invalid credentials');
+      }
+    } catch (error) {
+      console.error('❌ Login error:', error);
+      Alert.alert(t('common', 'error', language), 'Network error. Please check your internet connection.');
+    } finally {
+      console.log('✅ Login process completed');
+      setLoading(false);
+    }
   };
 
   return (
     <SafeAreaView style={styles.container}>
-      <KeyboardAvoidingView 
+      <KeyboardAvoidingView
         style={styles.keyboardView}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 60}
       >
-        {/* Header */}
-        <View style={styles.header}>
-          <ModernText variant="h1" style={styles.title}>
-            Krishi-Darpan
-          </ModernText>
-          <ModernText variant="body" style={styles.subtitle}>
-            Welcome back, Farmer!
-          </ModernText>
-        </View>
-
-        {/* Form */}
-        <View style={styles.form}>
-          {/* Username Input */}
-          <View style={styles.inputContainer}>
-            <View style={styles.inputWrapper}>
-              <Ionicons name="person-outline" size={20} color={newTheme.colors.textMuted} style={styles.inputIcon} />
-              <TextInput
-                style={styles.textInput}
-                placeholder="Username / Email"
-                placeholderTextColor={newTheme.colors.textMuted}
-                value={username}
-                onChangeText={setUsername}
-                autoCapitalize="none"
-                keyboardType="email-address"
-              />
-            </View>
-          </View>
-
-          {/* Password Input */}
-          <View style={styles.inputContainer}>
-            <View style={styles.inputWrapper}>
-              <Ionicons name="lock-closed-outline" size={20} color={newTheme.colors.textMuted} style={styles.inputIcon} />
-              <TextInput
-                style={styles.textInput}
-                placeholder="Password"
-                placeholderTextColor={newTheme.colors.textMuted}
-                value={password}
-                onChangeText={setPassword}
-                secureTextEntry={!showPassword}
-              />
-              <TouchableOpacity 
-                onPress={() => setShowPassword(!showPassword)}
-                style={styles.passwordToggle}
-              >
-                <Ionicons 
-                  name={showPassword ? "eye-off-outline" : "eye-outline"} 
-                  size={20} 
-                  color={newTheme.colors.textMuted} 
-                />
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          {/* Forgot Password */}
-          <TouchableOpacity style={styles.forgotPassword}>
-            <ModernText variant="body" style={styles.forgotText}>
-              Forgot Password?
+        <ScrollView
+          contentContainerStyle={{ paddingBottom: 40 }}
+          keyboardShouldPersistTaps="handled"
+        >
+          {/* Header */}
+          <View style={styles.header}>
+            <ModernText variant="h1" style={styles.title}>
+              Krishi-Darpan
             </ModernText>
-          </TouchableOpacity>
+            <ModernText variant="body" style={styles.subtitle}>
+              {t('home', 'welcome', language)}
+            </ModernText>
+          </View>
 
-          {/* Login Button */}
-          <ModernButton
-            title="Login"
-            variant="primary"
-            onPress={handleLogin}
-            style={styles.loginButton}
-          />
+          {/* Form */}
+          <View style={styles.form}>
+            {/* Mobile Input */}
+            <View style={styles.inputContainer}>
+              <View style={styles.inputWrapper}>
+                <Ionicons name="call-outline" size={20} color={newTheme.colors.textMuted} style={styles.inputIcon} />
+                <TextInput
+                  style={styles.textInput}
+                  placeholder={t('auth', 'mobileNumber', language)}
+                  placeholderTextColor={newTheme.colors.textMuted}
+                  value={mobile}
+                  onChangeText={setMobile}
+                  keyboardType="phone-pad"
+                  maxLength={10}
+                />
+              </View>
+            </View>
 
-          {/* Quick Login */}
-          <ModernButton
-            title="Quick Login"
-            variant="outline"
-            onPress={() => Alert.alert('Quick Login', 'Feature coming soon!')}
-            style={styles.quickLoginButton}
-          />
+            {/* Password Input */}
+            <View style={styles.inputContainer}>
+              <View style={styles.inputWrapper}>
+                <Ionicons name="lock-closed-outline" size={20} color={newTheme.colors.textMuted} style={styles.inputIcon} />
+                <TextInput
+                  style={styles.textInput}
+                  placeholder={t('auth', 'password', language)}
+                  placeholderTextColor={newTheme.colors.textMuted}
+                  value={password}
+                  onChangeText={setPassword}
+                  secureTextEntry={!showPassword}
+                />
+                <TouchableOpacity
+                  onPress={() => setShowPassword(!showPassword)}
+                  style={styles.passwordToggle}
+                >
+                  <Ionicons
+                    name={showPassword ? "eye-off-outline" : "eye-outline"}
+                    size={20}
+                    color={newTheme.colors.textMuted}
+                  />
+                </TouchableOpacity>
+              </View>
+            </View>
 
-          {/* Language Switch */}
-          <View style={styles.languageContainer}>
-            <ModernText variant="body" style={styles.orText}>or</ModernText>
-            <View style={styles.languageButtons}>
-              <TouchableOpacity style={styles.languageButton}>
-                <ModernText variant="body" style={styles.languageText}>ਪੰਜਾਬੀ</ModernText>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.languageButton}>
-                <ModernText variant="body" style={styles.languageText}>हिंदी</ModernText>
-              </TouchableOpacity>
+            {/* Forgot Password */}
+            <TouchableOpacity style={styles.forgotPassword}>
+              <ModernText variant="body" style={styles.forgotText}>
+                {t('auth', 'forgotPassword', language)}
+              </ModernText>
+            </TouchableOpacity>
+
+            {/* Login Button */}
+            <ModernButton
+              title={loading ? t('common', 'loading', language) : t('auth', 'login', language)}
+              variant="primary"
+              onPress={handleLogin}
+              style={styles.loginButton}
+              disabled={loading}
+            />
+
+            {/* Register Button */}
+            <ModernButton
+              title={t('auth', 'noAccount', language)}
+              variant="outline"
+              onPress={() => navigation.navigate('Register')}
+              style={styles.quickLoginButton}
+            />
+
+            {/* Language Switch */}
+            <View style={styles.languageContainer}>
+              <ModernText variant="caption" style={styles.languageLabel}>
+                🌐 {t('common', 'language', language) || 'Choose Language'}
+              </ModernText>
+              <LanguageSwitcher />
             </View>
           </View>
-        </View>
+        </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -147,7 +191,7 @@ const styles = StyleSheet.create({
   },
   header: {
     alignItems: 'center',
-    paddingTop: newTheme.spacing[8],
+    paddingTop: newTheme.spacing[12], // increased for more space below notification bar
     paddingBottom: newTheme.spacing[6],
   },
   title: {
@@ -161,7 +205,6 @@ const styles = StyleSheet.create({
     color: newTheme.colors.textMuted,
   },
   form: {
-    flex: 1,
     paddingHorizontal: newTheme.spacing[6],
     paddingTop: newTheme.spacing[6],
   },
@@ -214,21 +257,18 @@ const styles = StyleSheet.create({
   languageContainer: {
     alignItems: 'center',
     marginBottom: newTheme.spacing[6],
+    paddingTop: newTheme.spacing[4],
+    borderTopWidth: 1,
+    borderTopColor: newTheme.colors.border + '30',
+  },
+  languageLabel: {
+    color: newTheme.colors.textMuted,
+    marginBottom: newTheme.spacing[3],
+    fontSize: 14,
+    fontWeight: '500',
   },
   orText: {
     color: newTheme.colors.textMuted,
     marginBottom: newTheme.spacing[3],
-  },
-  languageButtons: {
-    flexDirection: 'row',
-    gap: newTheme.spacing[4],
-  },
-  languageButton: {
-    paddingHorizontal: newTheme.spacing[4],
-    paddingVertical: newTheme.spacing[2],
-  },
-  languageText: {
-    color: newTheme.colors.primary,
-    fontSize: 16,
   },
 });

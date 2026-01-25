@@ -1,7 +1,7 @@
 import { logger } from './logger';
 
 // Import the crop prices data
-const cropPricesData = require('../../requested_crops_prices.json');
+const cropPricesData = require('../../assets/crops_prices.json');
 
 export interface CropPrice {
   crop: string;
@@ -27,10 +27,12 @@ export const getCropPrice = (cropName: string): CropPrice | null => {
   try {
     // Normalize crop name to match JSON keys
     const normalizedCropName = normalizeCropName(cropName);
+    logger.info(`Looking for crop price: ${cropName} (normalized: ${normalizedCropName})`);
+    
     const priceData = cropPricesData[normalizedCropName];
     
     if (!priceData) {
-      logger.warn(`No price data found for crop: ${cropName}`);
+      logger.warn(`No price data found for crop: ${cropName} (normalized: ${normalizedCropName})`);
       return null;
     }
 
@@ -50,7 +52,7 @@ export const getCropPrice = (cropName: string): CropPrice | null => {
     return {
       crop: cropName,
       price: `₹${price.toLocaleString()}`,
-      unit: unit,
+      unit: 'quintal',
       pricePerQuintal: price,
       pricePerKg: Math.round(price / 100), // Convert quintal to kg
       source: priceData.Source_Note
@@ -101,8 +103,8 @@ export const getMarketDataForCrop = (cropName: string): MarketData | null => {
     return {
       currentPrice: Math.round(currentPrice),
       priceChange: Math.round(priceChange * 100) / 100,
-      formattedPrice: `₹${Math.round(currentPrice).toLocaleString()}`,
-      unit: 'per quintal'
+      formattedPrice: `₹${Math.round(currentPrice).toLocaleString()} /quintal`,
+      unit: 'quintal'
     };
   } catch (error) {
     logger.error(`Error getting market data for ${cropName}:`, error as Error);
@@ -114,7 +116,8 @@ export const getMarketDataForCrop = (cropName: string): MarketData | null => {
  * Get prices for common crops for quick display
  */
 export const getPopularCropPrices = (): CropPrice[] => {
-  const popularCrops = ['Wheat', 'Rice', 'Cotton', 'Maize', 'Groundnut'];
+  // Only show 3 popular crops for quick display
+  const popularCrops = ['Wheat', 'Rice', 'Cotton'];
   return popularCrops
     .map(crop => getCropPrice(crop))
     .filter(price => price !== null) as CropPrice[];

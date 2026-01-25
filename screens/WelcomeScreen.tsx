@@ -10,13 +10,14 @@ export default function WelcomeScreen({ navigation }: { navigation: any }) {
     { code: 'en', name: 'English', flag: '🇺🇸' },
     { code: 'hi', name: 'हिंदी', flag: '🇮🇳' },
     { code: 'pa', name: 'ਪੰਜਾਬੀ', flag: '🇮🇳' },
+    { code: 'ml', name: 'മലയാളം', flag: '🇮🇳' },
   ];
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Image
-          source={{ uri: 'https://via.placeholder.com/120x120/10B981/FFFFFF?text=🌾' }}
+          source={{ uri: 'https://via.placeholder.com/120x120/10B981/FFFFFF?text=🌾' }} // external placeholder, not backend
           style={styles.profileImage}
         />
         <ModernText variant="h1" style={styles.welcomeTitle}>

@@ -13,9 +13,9 @@ export const SprayWindowTag: React.FC<SprayWindowTagProps> = ({ time, status, st
     switch (status) {
       case 'optimal':
         return {
-          backgroundColor: theme.colors.accentBg,
-          textColor: theme.colors.accentText,
-          borderColor: theme.colors.accentText,
+          backgroundColor: '#E8F5E9',
+          textColor: theme.colors.accent,
+          borderColor: theme.colors.accent,
         };
       case 'good':
         return {

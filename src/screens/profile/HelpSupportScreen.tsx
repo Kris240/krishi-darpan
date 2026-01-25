@@ -1,5 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
+import { t } from '../../utils/translations';
 import {
     Alert,
     Linking,
@@ -23,34 +25,33 @@ interface FAQ {
   answer: string;
 }
 
-export const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({ navigation }) => {
   const [expandedFAQ, setExpandedFAQ] = useState<string | null>(null);
-
+  const { language } = useLanguage();
   const faqs: FAQ[] = [
     {
       id: '1',
-      question: 'How do I add a new field?',
-      answer: 'Go to the Fields tab and tap the "+" button. Enter your field details including name, location, crop type, and area. The field will be saved and monitored automatically.'
+      question: t('help', 'faqAddFieldQ', language),
+      answer: t('help', 'faqAddFieldA', language)
     },
     {
       id: '2',
-      question: 'How accurate are the weather forecasts?',
-      answer: 'Our weather data comes from reliable meteorological services and is updated every 6 hours. Forecasts are typically accurate for 3-5 days ahead, with decreasing accuracy for longer periods.'
+      question: t('help', 'faqWeatherQ', language),
+      answer: t('help', 'faqWeatherA', language)
     },
     {
       id: '3',
-      question: 'What do the spray window recommendations mean?',
-      answer: 'Spray windows indicate optimal times for pesticide application based on weather conditions like wind speed, humidity, and temperature. Green means excellent conditions, yellow means caution, and red means avoid spraying.'
+      question: t('help', 'faqSprayQ', language),
+      answer: t('help', 'faqSprayA', language)
     },
     {
       id: '4',
-      question: 'How do I unlock fertilizer recommendations?',
-      answer: 'Fertilizer recommendations require Soil Health Card (SHC) data. You can unlock this feature by uploading your SHC report or conducting a soil test through our partner labs.'
+      question: t('help', 'faqFertilizerQ', language),
+      answer: t('help', 'faqFertilizerA', language)
     },
     {
       id: '5',
-      question: 'Are market prices updated in real-time?',
-      answer: 'Market prices are updated multiple times daily from official commodity exchanges and local mandis. Prices may vary slightly from actual market conditions due to local factors.'
+      question: t('help', 'faqMarketQ', language),
+      answer: t('help', 'faqMarketA', language)
     }
   ];
 

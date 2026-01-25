@@ -1,7 +1,6 @@
 import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useEffect, useState } from 'react';
-import { getCurrentUser, isLoggedIn } from '../storage/txtDb';
-import { User } from '../types/auth';
+import apiService, { User } from '../services/apiService';
 
 interface UseCurrentUserReturn {
   user: User | null;
@@ -22,11 +21,11 @@ export function useCurrentUser(): UseCurrentUserReturn {
   const loadUser = useCallback(async () => {
     try {
       setLoading(true);
-      const authenticated = await isLoggedIn();
+      const authenticated = await apiService.isAuthenticated();
       setIsAuthenticated(authenticated);
       
       if (authenticated) {
-        const currentUser = await getCurrentUser();
+        const currentUser = await apiService.getCurrentUser();
         setUser(currentUser);
       } else {
         setUser(null);
@@ -49,13 +48,14 @@ export function useCurrentUser(): UseCurrentUserReturn {
     loadUser();
   }, [loadUser]);
 
-  // Refresh user data when screen is focused
+  // Refresh user data when screen is focused (but not on every render)
   useFocusEffect(
     useCallback(() => {
-      if (!loading) {
+      // Only refresh if we don't have user data or if specifically requested
+      if (!user) {
         loadUser();
       }
-    }, [loadUser, loading])
+    }, [loadUser, user])
   );
 
   return {
@@ -77,7 +77,7 @@ export function useAuthStatus(): { isAuthenticated: boolean; loading: boolean } 
   const checkAuth = useCallback(async () => {
     try {
       setLoading(true);
-      const authenticated = await isLoggedIn();
+      const authenticated = await apiService.isAuthenticated();
       setIsAuthenticated(authenticated);
     } catch (error) {
       console.error('Failed to check auth status:', error);

@@ -1,17 +1,18 @@
-import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  SafeAreaView,
-  Alert,
-  Switch,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { theme } from '@/constants/theme';
-import { logger } from '../../utils/logger';
+import { Ionicons } from '@expo/vector-icons';
+import React, { useState } from 'react';
+import {
+    Alert,
+    SafeAreaView,
+    ScrollView,
+    StyleSheet,
+    Switch,
+    Text,
+    TouchableOpacity,
+    View,
+} from 'react-native';
+import { useLanguage } from '../../context/LanguageContext';
+import { t } from '../../utils/translations';
 
 interface ProfileScreenProps {
   navigation: any;
@@ -19,6 +20,13 @@ interface ProfileScreenProps {
 
 export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
   const [notifications, setNotifications] = useState(true);
+  const { language, setLanguage } = useLanguage();
+  const languageOptions = [
+    { code: 'en', label: 'English' },
+    { code: 'hi', label: 'हिन्दी' },
+    { code: 'pa', label: 'ਪੰਜਾਬੀ' },
+    { code: 'ml', label: 'മലയാളം' },
+  ];
 
   return (
     <SafeAreaView style={styles.container}>
@@ -26,8 +34,24 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Ionicons name="arrow-back" size={24} color={theme.colors.darkText} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Profile</Text>
+        <Text style={styles.headerTitle}>{t('profile', 'profileTitle', language)}</Text>
         <View style={{ width: 24 }} />
+      </View>
+
+      {/* Language Picker */}
+      <View style={styles.languagePickerContainer}>
+        <Text style={styles.languagePickerLabel}>{t('profile', 'selectLanguage', language) || 'Select Language'}:</Text>
+        <View style={styles.languagePickerRow}>
+          {languageOptions.map(opt => (
+            <TouchableOpacity
+              key={opt.code}
+              style={[styles.languageButton, language === opt.code && styles.languageButtonActive]}
+              onPress={() => setLanguage(opt.code as any)}
+            >
+              <Text style={[styles.languageButtonText, language === opt.code && styles.languageButtonTextActive]}>{opt.label}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
       </View>
 
       <ScrollView style={styles.content}>
@@ -37,13 +61,30 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
           <Text style={styles.email}>john.anderson@farm.com</Text>
         </View>
 
+        <View style={styles.achievementsCard}>
+          <Text style={styles.sectionTitle}>{t('profile', 'achievementsTitle', language)}</Text>
+          <View style={styles.achievementItem}>
+            <Ionicons name="star" size={22} color="#f59e42" style={{marginRight: 10}} />
+            <View>
+              <Text style={styles.achievementTitle}>{t('achievements', 'earlyAdopter', language)}</Text>
+              <Text style={styles.achievementDesc}>{t('profile', 'earlyAdopterDesc', language)}</Text>
+            </View>
+          </View>
+          <View style={styles.achievementItem}>
+            <Ionicons name="cloud-upload-outline" size={22} color="#38bdf8" style={{marginRight: 10}} />
+            <View>
+              <Text style={styles.achievementTitle}>{t('profile', 'uploadSHC', language)}</Text>
+              <Text style={styles.achievementDesc}>{t('profile', 'uploadSHCDesc', language)}</Text>
+            </View>
+          </View>
+        </View>
+
         <View style={styles.settingsCard}>
-          <Text style={styles.sectionTitle}>Settings</Text>
-          
+          <Text style={styles.sectionTitle}>{t('profile', 'settingsTitle', language)}</Text>
           <View style={styles.settingItem}>
             <View style={styles.settingLeft}>
               <Ionicons name="notifications-outline" size={20} color={theme.colors.primary} />
-              <Text style={styles.settingText}>Notifications</Text>
+              <Text style={styles.settingText}>{t('profile', 'notifications', language)}</Text>
             </View>
             <Switch
               value={notifications}
@@ -52,19 +93,18 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
               thumbColor={notifications ? theme.colors.primary : '#FFFFFF'}
             />
           </View>
-
-          <TouchableOpacity style={styles.settingItem} onPress={() => Alert.alert('Help', 'Help coming soon!')}>
+          <TouchableOpacity style={styles.settingItem} onPress={() => Alert.alert(t('profile', 'helpTitle', language), t('profile', 'helpDesc', language))}>
             <View style={styles.settingLeft}>
               <Ionicons name="help-circle-outline" size={20} color={theme.colors.primary} />
-              <Text style={styles.settingText}>Help & Support</Text>
+              <Text style={styles.settingText}>{t('profile', 'helpSupport', language)}</Text>
             </View>
             <Ionicons name="chevron-forward" size={20} color={theme.colors.mediumGray} />
           </TouchableOpacity>
         </View>
 
-        <TouchableOpacity style={styles.logoutButton} onPress={() => Alert.alert('Logout', 'Logout functionality coming soon!')}>
+        <TouchableOpacity style={styles.logoutButton} onPress={() => Alert.alert(t('profile', 'logoutTitle', language), t('profile', 'logoutDesc', language))}>
           <Ionicons name="log-out-outline" size={20} color="#F44336" />
-          <Text style={styles.logoutText}>Sign Out</Text>
+          <Text style={styles.logoutText}>{t('profile', 'signOut', language)}</Text>
         </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
@@ -95,6 +135,41 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 16,
   },
+  languagePickerContainer: {
+    flexDirection: 'column',
+    alignItems: 'center',
+    marginTop: 8,
+    marginBottom: 8,
+  },
+  languagePickerLabel: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 6,
+    color: theme.colors.darkText,
+  },
+  languagePickerRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  languageButton: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 16,
+    backgroundColor: '#E0E0E0',
+    marginHorizontal: 4,
+  },
+  languageButtonActive: {
+    backgroundColor: theme.colors.primary,
+  },
+  languageButtonText: {
+    fontSize: 15,
+    color: theme.colors.darkText,
+  },
+  languageButtonTextActive: {
+    color: '#fff',
+    fontWeight: 'bold',
+  },
   profileCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
@@ -114,6 +189,26 @@ const styles = StyleSheet.create({
   },
   email: {
     fontSize: 14,
+    color: theme.colors.mediumGray,
+  },
+  achievementsCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 16,
+  },
+  achievementItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 14,
+  },
+  achievementTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: theme.colors.darkText,
+  },
+  achievementDesc: {
+    fontSize: 13,
     color: theme.colors.mediumGray,
   },
   settingsCard: {

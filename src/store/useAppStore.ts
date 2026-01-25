@@ -6,6 +6,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 export interface User {
   name: string;
   phone: string;
+  email?: string;
   location?: {
     lat: number;
     lon: number;
@@ -73,6 +74,7 @@ interface AppStore {
   // Fields state
   fields: Field[];
   addField: (field: Omit<Field, 'id' | 'lastUpdated'>) => void;
+  setFields: (fields: Field[]) => void;
   updateField: (id: number, updates: Partial<Field>) => void;
   removeField: (id: number) => void;
 
@@ -139,6 +141,9 @@ export const useAppStore = create<AppStore>()(
           lastUpdated: new Date().toISOString(),
         };
         set({ fields: [...fields, newField] });
+      },
+      setFields: (fields) => {
+        set({ fields });
       },
       updateField: (id, updates) => {
         const fields = get().fields;

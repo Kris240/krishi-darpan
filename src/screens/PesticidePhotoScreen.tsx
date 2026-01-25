@@ -1,31 +1,50 @@
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as FileSystem from 'expo-file-system/legacy';
 import * as ImagePicker from 'expo-image-picker';
-import * as Haptics from 'expo-haptics';
-import React, { useEffect, useState, useRef } from 'react';
+import { LinearGradient } from 'expo-linear-gradient';
+import React, { useEffect, useRef, useState } from 'react';
 import {
     ActivityIndicator,
     Alert,
+    Animated,
+    Dimensions,
     Image,
     ScrollView,
     StyleSheet,
     Text,
     TouchableOpacity,
-    View,
-    Animated,
-    Dimensions,
-    Vibration,
+    View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { LinearGradient } from 'expo-linear-gradient';
-import { BlurView } from 'expo-blur';
-import { Card } from '../components';
 import newTheme from '../../constants/newTheme';
+import { getApiEndpoint } from '../config/apiConfig';
+import { testAPIHealth } from '../config/apiTest';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
+interface PestPrediction {
+  rank: number;
+  pest_name: string;
+  confidence: number;
+  probability: number;
+  pesticides: string[];
+  description: string;
+}
+
+interface APIResponse {
+  success: boolean;
+  predictions: PestPrediction[];
+  inference_time_ms: number;
+  timestamp: string;
+  model_version: string;
+  error?: string;
+}
+
 interface DiagnosisAnalysis {
   pest: string;
+  confidence: number;
+  pesticides: string[];
   severity: 'Low' | 'Medium' | 'High';
   recommendation: string;
 }
@@ -71,12 +90,16 @@ export const PesticidePhotoScreen: React.FC<PesticidePhotoScreenProps> = ({ navi
   const [analysis, setAnalysis] = useState<DiagnosisAnalysis | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [isAlternative, setIsAlternative] = useState(false);
+  const [apiStatus, setApiStatus] = useState<'unknown' | 'connected' | 'disconnected'>('unknown');
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const scaleAnim = useRef(new Animated.Value(0.9)).current;
 
   useEffect(() => {
     // Request camera permissions on component mount
     requestCameraPermissions();
+    
+    // Test API connection
+    checkAPIConnection();
     
     // Cool entrance animation
     Animated.parallel([
@@ -93,6 +116,21 @@ export const PesticidePhotoScreen: React.FC<PesticidePhotoScreenProps> = ({ navi
       }),
     ]).start();
   }, []);
+
+  const checkAPIConnection = async () => {
+    try {
+      const healthResult = await testAPIHealth();
+      setApiStatus(healthResult.success ? 'connected' : 'disconnected');
+      if (healthResult.success) {
+        console.log('✅ API Connection Successful:', healthResult.message);
+      } else {
+        console.warn('❌ API Health Check Failed:', healthResult.message);
+      }
+    } catch (error) {
+      console.error('API Connection Test Error:', error);
+      setApiStatus('disconnected');
+    }
+  };
 
   const requestCameraPermissions = async () => {
     try {
@@ -114,7 +152,7 @@ export const PesticidePhotoScreen: React.FC<PesticidePhotoScreenProps> = ({ navi
   const takePhoto = async () => {
     try {
       const result = await ImagePicker.launchCameraAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        mediaTypes: 'images' as any,
         allowsEditing: true,
         aspect: [4, 3],
         quality: 0.8,
@@ -134,7 +172,7 @@ export const PesticidePhotoScreen: React.FC<PesticidePhotoScreenProps> = ({ navi
   const chooseFromGallery = async () => {
     try {
       const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        mediaTypes: 'images' as any,
         allowsEditing: true,
         aspect: [4, 3],
         quality: 0.8,
@@ -151,44 +189,171 @@ export const PesticidePhotoScreen: React.FC<PesticidePhotoScreenProps> = ({ navi
     }
   };
 
+  const convertImageToBase64 = async (uri: string): Promise<string> => {
+    try {
+      const base64 = await FileSystem.readAsStringAsync(uri, {
+        encoding: 'base64',
+      });
+      return base64;
+    } catch (error) {
+      console.error('Error converting image to base64:', error);
+      throw new Error('Failed to process image');
+    }
+  };
+
+  const callPestClassificationAPI = async (imageBase64: string): Promise<APIResponse> => {
+    try {
+      const response = await fetch(getApiEndpoint('CLASSIFY'), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          image: imageBase64,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`API request failed with status: ${response.status}`);
+      }
+
+      const data: APIResponse = await response.json();
+      
+      if (!data.success) {
+        throw new Error(data.error || 'API returned an error');
+      }
+
+      return data;
+    } catch (error) {
+      console.error('API Error:', error);
+      throw error;
+    }
+  };
+
+  const getSeverityFromConfidence = (confidence: number): 'Low' | 'Medium' | 'High' => {
+    if (confidence >= 80) return 'High';
+    if (confidence >= 60) return 'Medium';
+    return 'Low';
+  };
+
+  const generateRecommendation = (pestName: string, pesticides: string[], confidence: number): string => {
+    const severity = getSeverityFromConfidence(confidence);
+    const pesticidesList = pesticides.length > 0 ? pesticides.slice(0, 3).join(', ') : 'Consult agricultural expert';
+    
+    return `**${pestName} Treatment Protocol (${confidence.toFixed(1)}% confidence):**
+
+• **Immediate Action**: Apply recommended pesticides: ${pesticidesList}
+• **Application Rate**: Follow label instructions for proper dilution rates
+• **Timing**: Apply during early morning or evening hours for better efficacy
+• **Safety**: Wear protective equipment (gloves, mask, goggles)
+• **Follow-up**: Monitor after 7-10 days and reapply if necessary
+
+**Severity Level**: ${severity}
+${severity === 'High' ? '⚠️ Immediate treatment recommended' : severity === 'Medium' ? '⚡ Treatment within 2-3 days' : '✅ Monitor and treat as preventive measure'}
+
+**Important**: Always follow pesticide label instructions and maintain proper pre-harvest intervals.`;
+  };
+
   const analyzeImage = async () => {
     if (!imageUri) return;
 
     setIsAnalyzing(true);
     
     try {
-      // Simulate analysis delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      console.log('Starting image analysis...');
       
-      const mockAnalysis: DiagnosisAnalysis = {
-        pest: 'Whitefly',
-        severity: 'High',
-        recommendation: MOCK_RECOMMENDATIONS.primary
-      };
+      // Convert image to base64
+      const imageBase64 = await convertImageToBase64(imageUri);
+      console.log('Image converted to base64, length:', imageBase64.length);
+      
+      // Call the API
+      const apiResponse = await callPestClassificationAPI(imageBase64);
+      console.log('API Response:', apiResponse);
+      
+      if (apiResponse.predictions && apiResponse.predictions.length > 0) {
+        const topPrediction = apiResponse.predictions[0];
+        
+        const analysis: DiagnosisAnalysis = {
+          pest: topPrediction.pest_name,
+          confidence: topPrediction.confidence,
+          pesticides: topPrediction.pesticides,
+          severity: getSeverityFromConfidence(topPrediction.confidence),
+          recommendation: generateRecommendation(topPrediction.pest_name, topPrediction.pesticides, topPrediction.confidence)
+        };
 
-      setAnalysis(mockAnalysis);
-      setIsAlternative(false);
+        setAnalysis(analysis);
+        setIsAlternative(false);
 
-      // Persist to AsyncStorage
-      const diagnosisData: LastDiagnosis = {
-        imageUri,
-        analysis: mockAnalysis,
-        at: new Date().toISOString()
-      };
-      await AsyncStorage.setItem('last_diag', JSON.stringify(diagnosisData));
+        // Persist to AsyncStorage
+        const diagnosisData: LastDiagnosis = {
+          imageUri,
+          analysis,
+          at: new Date().toISOString()
+        };
+        await AsyncStorage.setItem('last_diag', JSON.stringify(diagnosisData));
+        
+        console.log('Analysis completed successfully');
+      } else {
+        throw new Error('No predictions received from API');
+      }
     } catch (error) {
       console.error('Error during analysis:', error);
-      Alert.alert('Error', 'Analysis failed. Please try again.');
+      
+      // Fallback to show some results even if API fails
+      const fallbackAnalysis: DiagnosisAnalysis = {
+        pest: 'Unknown Pest',
+        confidence: 0,
+        pesticides: ['Consult agricultural expert'],
+        severity: 'Medium',
+        recommendation: `**Unable to identify pest automatically:**
+
+• **Manual Inspection**: Please consult with a local agricultural expert
+• **General Treatment**: Use broad-spectrum organic pesticides as interim measure
+• **Monitoring**: Check plant regularly for symptom changes
+• **Expert Help**: Contact your local agricultural extension office
+
+**Error**: ${error instanceof Error ? error.message : 'API connection failed'}
+
+**Alternative**: Try taking a clearer photo in good lighting conditions and retry analysis.`
+      };
+
+      setAnalysis(fallbackAnalysis);
+      setIsAlternative(false);
+      
+      Alert.alert(
+        'Analysis Issue', 
+        'Could not connect to pest identification service. Showing general recommendations. Please check your internet connection and try again.',
+        [{ text: 'OK' }]
+      );
     } finally {
       setIsAnalyzing(false);
     }
+  };
+
+  const generateAlternativeRecommendation = (pestName: string, pesticides: string[]): string => {
+    return `**Alternative ${pestName} Management:**
+
+• **Biological Control**: Use beneficial insects and natural predators
+• **Organic Approach**: Neem oil, insecticidal soap, or botanical extracts
+• **Cultural Control**: Crop rotation, proper spacing, and sanitation
+• **IPM Strategy**: Integrate multiple control methods for sustainability
+
+**Organic Pesticides**: ${pesticides.length > 0 ? pesticides.slice(0, 2).join(', ') + ' (organic formulations)' : 'Neem oil, Bt spray'}
+
+**Preventive Measures**:
+- Monitor regularly using pheromone traps
+- Maintain field hygiene and weed control
+- Use resistant varieties when available
+- Encourage natural predators
+
+**Long-term Strategy**: Reduce chemical dependency through integrated pest management (IPM) practices.`;
   };
 
   const showAlternative = () => {
     if (analysis) {
       const alternativeAnalysis = {
         ...analysis,
-        recommendation: MOCK_RECOMMENDATIONS.alternative
+        recommendation: generateAlternativeRecommendation(analysis.pest, analysis.pesticides)
       };
       setAnalysis(alternativeAnalysis);
       setIsAlternative(true);
@@ -238,6 +403,28 @@ export const PesticidePhotoScreen: React.FC<PesticidePhotoScreenProps> = ({ navi
               </TouchableOpacity>
               <Text style={styles.headerTitle}>🔍 Pest Diagnosis</Text>
               <View style={styles.headerSpacer} />
+            </View>
+
+            {/* API Status Indicator */}
+            <View style={styles.statusCard}>
+              <View style={styles.statusRow}>
+                <View style={[
+                  styles.statusDot, 
+                  { backgroundColor: 
+                    apiStatus === 'connected' ? '#4CAF50' : 
+                    apiStatus === 'disconnected' ? '#F44336' : '#FF9800' 
+                  }
+                ]} />
+                <Text style={styles.statusText}>
+                  AI Service: {
+                    apiStatus === 'connected' ? '🟢 Connected' : 
+                    apiStatus === 'disconnected' ? '🔴 Offline' : '🟡 Checking...'
+                  }
+                </Text>
+                <TouchableOpacity onPress={checkAPIConnection} style={styles.refreshButton}>
+                  <Ionicons name="refresh" size={16} color={newTheme.colors.primary} />
+                </TouchableOpacity>
+              </View>
             </View>
 
             {/* Photo Capture Buttons */}
@@ -321,11 +508,28 @@ export const PesticidePhotoScreen: React.FC<PesticidePhotoScreenProps> = ({ navi
                 </View>
                 
                 <View style={styles.resultItem}>
+                  <Text style={styles.resultLabel}>🎯 Confidence:</Text>
+                  <Text style={styles.resultValue}>{analysis.confidence.toFixed(1)}%</Text>
+                </View>
+                
+                <View style={styles.resultItem}>
                   <Text style={styles.resultLabel}>📈 Severity:</Text>
                   <Text style={[styles.resultValue, { color: getSeverityColor(analysis.severity) }]}>
                     {analysis.severity}
                   </Text>
                 </View>
+                
+                {analysis.pesticides.length > 0 && (
+                  <View style={styles.pesticidesSection}>
+                    <Text style={styles.pesticidesTitle}>💊 Recommended Pesticides:</Text>
+                    {analysis.pesticides.slice(0, 5).map((pesticide, index) => (
+                      <View key={index} style={styles.pesticideItem}>
+                        <Text style={styles.pesticideBullet}>•</Text>
+                        <Text style={styles.pesticideText}>{pesticide}</Text>
+                      </View>
+                    ))}
+                  </View>
+                )}
                 
                 <View style={styles.recommendationSection}>
                   <Text style={styles.recommendationTitle}>💊 Treatment Recommendation</Text>
@@ -572,5 +776,71 @@ const styles = StyleSheet.create({
   },
   alternativeButtonText: {
     color: newTheme.colors.textSecondary,
+  },
+  pesticidesSection: {
+    marginTop: 16,
+    marginBottom: 12,
+    padding: 16,
+    backgroundColor: '#F8F9FA',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E9ECEF',
+  },
+  pesticidesTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: newTheme.colors.text,
+    marginBottom: 12,
+  },
+  pesticideItem: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginBottom: 8,
+  },
+  pesticideBullet: {
+    fontSize: 16,
+    color: newTheme.colors.success,
+    marginRight: 8,
+    marginTop: 2,
+  },
+  pesticideText: {
+    fontSize: 14,
+    color: newTheme.colors.text,
+    flex: 1,
+    lineHeight: 20,
+  },
+  statusCard: {
+    marginHorizontal: 16,
+    marginBottom: 12,
+    padding: 16,
+    backgroundColor: 'rgba(255,255,255,0.95)',
+    borderRadius: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  statusRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  statusDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    marginRight: 8,
+  },
+  statusText: {
+    fontSize: 14,
+    color: newTheme.colors.text,
+    flex: 1,
+    fontWeight: '500',
+  },
+  refreshButton: {
+    padding: 8,
+    borderRadius: 16,
+    backgroundColor: newTheme.colors.primaryLight + '20',
   },
 });

@@ -1,20 +1,21 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-    Alert,
-    Dimensions,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Alert,
+  Dimensions,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import {
-    CropRecommendation,
-    cropRecommendationService,
-    SoilData,
-    WeatherData,
+  CropRecommendation,
+  cropRecommendationService,
+  SoilData,
+  WeatherData,
 } from '../services/cropRecommendation';
+import { getCropPrice } from '../utils/cropPrices';
 import { logger } from '../utils/logger';
 
 const { width } = Dimensions.get('window');
@@ -92,6 +93,15 @@ export const CropRecommendationCard: React.FC<CropRecommendationCardProps> = ({
           <Ionicons name="thermometer-outline" size={14} color="#666666" />
           <Text style={styles.infoText}>
             {recommendation.requirements.temperature.min}-{recommendation.requirements.temperature.max}°C
+          </Text>
+        </View>
+        <View style={styles.infoItem}>
+          <Ionicons name="cash-outline" size={14} color="#4CAF50" />
+          <Text style={styles.infoText}>
+            {(() => {
+              const priceData = getCropPrice(recommendation.name);
+              return priceData ? `₹${priceData.pricePerKg}/kg` : 'Price N/A';
+            })()}
           </Text>
         </View>
       </View>

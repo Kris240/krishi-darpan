@@ -1,17 +1,38 @@
-import { theme } from '@/constants/theme';
-import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
 import {
-    Alert,
-    RefreshControl,
-    SafeAreaView,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View
+  Alert,
+  RefreshControl,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
 } from 'react-native';
+import { useLanguage } from '../../context/LanguageContext';
 import { logger } from '../../utils/logger';
+import { t, LanguageCode } from '../../utils/translations';
+
+// Define theme with proper color mappings
+const theme = {
+  colors: {
+    primary: '#10B981', // emerald
+    primaryDark: '#059669', // emeraldDark
+    primaryLight: '#34D399', // emeraldLight
+    secondary: '#84CC16', // sage
+    accent: '#0EA5E9', // sky
+    background: '#F8FAFC', // cloud
+    surface: '#FFFFFF', // white
+    darkText: '#0F172A', // midnight
+    mediumGray: '#475569', // slate
+    lightGray: '#94A3B8', // silver
+    success: '#22C55E',
+    warning: '#F59E0B',
+    danger: '#EF4444',
+    info: '#3B82F6'
+  }
+};
 
 interface AdvisoryScreenProps {
   navigation: any;
@@ -42,42 +63,43 @@ interface ExpertTip {
   avatar: string;
 }
 
-const mockAdvisories: Advisory[] = [
+// We'll define the advisories in the component to access language context
+const getAdvisories = (language: LanguageCode): Advisory[] => [
   {
     id: '1',
     type: 'Weather',
-    title: 'Heavy Rainfall Alert - Protect Your Crops',
-    description: 'Heavy rainfall expected in the next 48 hours. Ensure proper drainage and consider protective measures for vulnerable crops.',
+    title: t('weather', 'weatherAlert', language),
+    description: t('weather', 'protectCropsFromWaterlogging', language),
     severity: 'High',
     date: '2024-01-16',
     actionRequired: true,
-    category: 'Weather Alert',
+    category: t('weather', 'weather', language),
     source: 'National Weather Service',
     readTime: 3,
     tags: ['rainfall', 'drainage', 'crop protection'],
   },
   {
     id: '2',
-    type: 'Pest',
-    title: 'Aphid Population Spike in Corn Fields',
-    description: 'Recent monitoring shows increased aphid activity. Early intervention recommended to prevent significant crop damage.',
+    type: 'Market',
+    title: t('market', 'wheatPrice', language),
+    description: t('market', 'increased', language) + ' 15% ' + t('market', 'punjabAvg', language),
     severity: 'Medium',
     date: '2024-01-15',
-    actionRequired: true,
-    category: 'Pest Management',
-    source: 'Agricultural Extension Office',
-    readTime: 5,
-    tags: ['aphid', 'corn', 'pest control'],
+    actionRequired: false,
+    category: t('market', 'market', language),
+    source: 'Commodity Markets Report',
+    readTime: 4,
+    tags: ['wheat', 'price', 'market'],
   },
   {
     id: '3',
     type: 'Market',
-    title: 'Wheat Prices Expected to Rise 15%',
-    description: 'Market analysis indicates a significant price increase for wheat over the next quarter due to global supply constraints.',
-    severity: 'Medium',
+    title: t('market', 'ricePrice', language),
+    description: t('market', 'decreased', language) + ' 8% ' + t('market', 'punjabAvg', language),
+    severity: 'Low',
     date: '2024-01-14',
     actionRequired: false,
-    category: 'Market Intelligence',
+    category: t('market', 'market', language),
     source: 'Commodity Markets Report',
     readTime: 4,
     tags: ['wheat', 'prices', 'market trends'],
@@ -163,7 +185,8 @@ const getTypeIcon = (type: string): string => {
 };
 
 export const AdvisoryScreen: React.FC<AdvisoryScreenProps> = ({ navigation }) => {
-  const [advisories, setAdvisories] = useState<Advisory[]>(mockAdvisories);
+  const { language } = useLanguage();
+  const [advisories, setAdvisories] = useState<Advisory[]>(getAdvisories(language));
   const [expertTips, setExpertTips] = useState<ExpertTip[]>(mockExpertTips);
   const [refreshing, setRefreshing] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState<string>('All');
@@ -179,9 +202,16 @@ export const AdvisoryScreen: React.FC<AdvisoryScreenProps> = ({ navigation }) =>
     try {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 1000));
+      // Refresh data with latest language
+      setAdvisories(getAdvisories(language));
       logger.info('Advisory data refreshed');
     } catch (error) {
       logger.error('Failed to refresh advisory data', error as Error);
+      Alert.alert(
+        'Refresh Failed',
+        'Unable to update advisory information. Please try again later.',
+        [{ text: 'OK' }]
+      );
     } finally {
       setRefreshing(false);
     }
@@ -270,7 +300,7 @@ export const AdvisoryScreen: React.FC<AdvisoryScreenProps> = ({ navigation }) =>
       <View style={styles.advisoryFooter}>
         <View style={styles.advisoryMeta}>
           <Text style={styles.advisorySource}>{advisory.source}</Text>
-          <Text style={styles.advisoryDate}>{advisory.date}</Text>
+          <Text style={styles.advisoryDate}>{new Date(advisory.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</Text>
         </View>
         {advisory.actionRequired && (
           <View style={styles.actionRequired}>
@@ -282,9 +312,11 @@ export const AdvisoryScreen: React.FC<AdvisoryScreenProps> = ({ navigation }) =>
 
       <View style={styles.tags}>
         {advisory.tags.map((tag, index) => (
-          <View key={index} style={styles.tag}>
-            <Text style={styles.tagText}>#{tag}</Text>
-          </View>
+          <React.Fragment key={`${advisory.id}-tag-${index}`}>
+            <View style={styles.tag}>
+              <Text style={styles.tagText}>#{tag}</Text>
+            </View>
+          </React.Fragment>
         ))}
       </View>
     </TouchableOpacity>
@@ -317,11 +349,11 @@ export const AdvisoryScreen: React.FC<AdvisoryScreenProps> = ({ navigation }) =>
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => navigation.goBack()}
-        >
-          <Ionicons name="arrow-back" size={24} color={theme.colors.darkText} />
-        </TouchableOpacity>
+        style={styles.backButton}
+        onPress={() => navigation?.goBack()}
+      >
+        <Ionicons name="arrow-back" size={24} color={theme.colors.darkText} />
+      </TouchableOpacity>
         <Text style={styles.headerTitle}>Agricultural Advisory</Text>
         <TouchableOpacity
           style={styles.contactButton}

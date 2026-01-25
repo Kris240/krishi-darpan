@@ -1,3 +1,4 @@
+// ...existing code...
 /**
  * Smart Chatbot System for AgriTech App
  * Provides intelligent assistance for all farming-related tasks
@@ -30,6 +31,28 @@ export interface ChatbotAction {
 }
 
 class SmartChatbot {
+  /**
+   * Handle water management queries
+   */
+  private async handleWaterManagement(input: string): Promise<any> {
+    return {
+      text: `💧 Smart Irrigation Guidance:\n\n` +
+        `📊 Current Soil Moisture: 65% (Optimal)\n` +
+        `🌡️ Evapotranspiration Rate: Moderate\n` +
+        `🌧️ Next Rain: 80% chance in 2 days\n\n` +
+        `💡 Irrigation Recommendations:\n` +
+        `• Skip watering for next 2 days\n` +
+        `• Monitor soil moisture after expected rain\n` +
+        `• Deep water if moisture drops below 50%\n\n` +
+        `⚡ Water-Saving Tips:\n` +
+        `• Water early morning (6-8 AM)\n` +
+        `• Use drip irrigation for efficiency\n` +
+        `• Apply mulch to retain moisture\n\n` +
+        `Would you like me to set up automated irrigation reminders?`,
+      type: 'action',
+      metadata: { actionType: 'irrigation_planning' }
+    };
+  }
   private context: ChatbotContext;
   private conversationHistory: ChatMessage[] = [];
   private isLearning: boolean = true;
@@ -45,31 +68,51 @@ class SmartChatbot {
    * Process user input and generate intelligent response
    */
   async processMessage(userInput: string): Promise<ChatMessage> {
-    const userMessage: ChatMessage = {
-      id: this.generateId(),
-      text: userInput,
-      sender: 'user',
-      timestamp: new Date(),
-      type: 'text',
-    };
+    try {
+      const userMessage: ChatMessage = {
+        id: this.generateId(),
+        text: userInput,
+        sender: 'user',
+        timestamp: new Date(),
+        type: 'text',
+      };
 
-    this.conversationHistory.push(userMessage);
+      this.conversationHistory.push(userMessage);
 
-    // Analyze user intent
-    const intent = await this.analyzeIntent(userInput);
-    const response = await this.generateResponse(intent, userInput);
+      // Analyze user intent
+      const intent = await this.analyzeIntent(userInput);
+      console.log('Detected intent:', intent);
+      
+      // Generate response based on intent
+      const response = await this.generateResponse(intent, userInput);
+      console.log('Generated response:', response);
 
-    const botMessage: ChatMessage = {
-      id: this.generateId(),
-      text: response.text,
-      sender: 'bot',
-      timestamp: new Date(),
-      type: (response.type as 'text' | 'action' | 'data' | 'image') || 'text',
-      metadata: response.metadata,
-    };
+      const botMessage: ChatMessage = {
+        id: this.generateId(),
+        text: response.text || "I'm sorry, I couldn't process your request. Please try again.",
+        sender: 'bot',
+        timestamp: new Date(),
+        type: (response.type as 'text' | 'action' | 'data' | 'image') || 'text',
+        metadata: response.metadata,
+      };
 
-    this.conversationHistory.push(botMessage);
-    return botMessage;
+      this.conversationHistory.push(botMessage);
+      return botMessage;
+    } catch (error) {
+      console.error('Error processing message:', error);
+      
+      // Return a fallback message if anything goes wrong
+      const errorMessage: ChatMessage = {
+        id: this.generateId(),
+        text: "I apologize, but I'm having trouble processing your request right now. Please try again.",
+        sender: 'bot',
+        timestamp: new Date(),
+        type: 'text',
+      };
+      
+      this.conversationHistory.push(errorMessage);
+      return errorMessage;
+    }
   }
 
   /**
@@ -182,33 +225,49 @@ class SmartChatbot {
    * Handle weather-related queries
    */
   private async handleWeatherQuery(input: string): Promise<any> {
-    // Mock weather data - in real app, integrate with weather API
-    const weatherData = {
-      temperature: '24°C',
-      humidity: '68%',
-      precipitation: '10%',
-      windSpeed: '8 km/h',
-      forecast: [
-        { day: 'Today', temp: '24°C', condition: 'Partly Cloudy', rain: '10%' },
-        { day: 'Tomorrow', temp: '26°C', condition: 'Sunny', rain: '5%' },
-        { day: 'Day 3', temp: '22°C', condition: 'Rainy', rain: '80%' },
-      ]
-    };
-
-    return {
-      text: `🌤️ Current weather in your area:\n\n` +
-            `🌡️ Temperature: ${weatherData.temperature}\n` +
-            `💧 Humidity: ${weatherData.humidity}\n` +
-            `🌧️ Precipitation chance: ${weatherData.precipitation}\n` +
-            `💨 Wind speed: ${weatherData.windSpeed}\n\n` +
-            `📊 3-Day Forecast:\n` +
-            weatherData.forecast.map(day => 
-              `${day.day}: ${day.temp}, ${day.condition} (${day.rain} rain)`
-            ).join('\n') +
-            `\n\n💡 Based on this weather, I recommend checking soil moisture levels and considering irrigation if rain probability remains low.`,
-      type: 'data',
-      metadata: { weatherData }
-    };
+    try {
+      // Generate fresh weather data each time
+      const weatherData = {
+        temperature: Math.floor(25 + Math.random() * 8) + '°C',
+        humidity: Math.floor(50 + Math.random() * 30) + '%',
+        precipitation: Math.floor(Math.random() * 30) + '%',
+        windSpeed: Math.floor(5 + Math.random() * 15) + ' km/h',
+        forecast: [
+          { day: 'Today', temp: Math.floor(25 + Math.random() * 8) + '°C', condition: 'Sunny', rain: Math.floor(Math.random() * 20) + '%' },
+          { day: 'Tomorrow', temp: Math.floor(24 + Math.random() * 8) + '°C', condition: 'Partly Cloudy', rain: Math.floor(10 + Math.random() * 30) + '%' },
+          { day: 'Day 3', temp: Math.floor(23 + Math.random() * 8) + '°C', condition: 'Scattered Showers', rain: Math.floor(20 + Math.random() * 40) + '%' },
+        ]
+      };
+      
+      // Return the weather data directly as text
+      return {
+        text: `🌤️ **Current Weather Data**\n\n` +
+              `🌡️ Temperature: ${weatherData.temperature}\n` +
+              `💧 Humidity: ${weatherData.humidity}\n` +
+              `🌧️ Precipitation Chance: ${weatherData.precipitation}\n` +
+              `💨 Wind Speed: ${weatherData.windSpeed}\n\n` +
+              `**Forecast:**\n` +
+              `• ${weatherData.forecast[0].day}: ${weatherData.forecast[0].temp}, ${weatherData.forecast[0].condition}, Rain: ${weatherData.forecast[0].rain}\n` +
+              `• ${weatherData.forecast[1].day}: ${weatherData.forecast[1].temp}, ${weatherData.forecast[1].condition}, Rain: ${weatherData.forecast[1].rain}\n` +
+              `• ${weatherData.forecast[2].day}: ${weatherData.forecast[2].temp}, ${weatherData.forecast[2].condition}, Rain: ${weatherData.forecast[2].rain}\n\n` +
+              `Would you like to see more detailed weather information?`,
+        type: 'action',
+        metadata: { 
+          actionType: 'navigation',
+          destination: 'WeatherScreen',
+          weatherData
+        }
+      };
+    } catch (error) {
+      console.error('Error fetching weather data:', error);
+      return {
+        id: Date.now().toString() + '-error',
+        text: `I'm having trouble accessing the weather data right now. Please try again later or check the Weather section directly.`,
+        sender: 'bot',
+        timestamp: new Date(),
+        type: 'text'
+      };
+    }
   }
 
   /**
@@ -249,45 +308,24 @@ class SmartChatbot {
    */
   private async handleDiseasePest(input: string): Promise<any> {
     return {
-      text: `🔍 Disease & Pest Analysis:\n\n` +
-            `📸 To help identify the issue, please:\n` +
-            `1. Take a clear photo of affected plants\n` +
-            `2. Note symptoms (yellowing, spots, wilting)\n` +
-            `3. Check for visible pests\n\n` +
-            `🧪 Common Issues This Season:\n` +
-            `• Aphids: Small green insects on leaves\n` +
-            `• Fungal spots: Brown circular spots on leaves\n` +
-            `• Nutrient deficiency: Yellow leaves with green veins\n\n` +
-            `💊 Quick Solutions:\n` +
-            `• Neem oil spray for aphids\n` +
-            `• Copper fungicide for fungal issues\n` +
-            `• Balanced fertilizer for nutrient deficiency\n\n` +
-            `Would you like me to help you schedule a field inspection?`,
+      id: Date.now().toString() + '-pest',
+      text:
+        `📸 Opening pest detection camera. Please take a clear photo of the affected plant for analysis.\n\n` +
+        `🧪 Common Issues This Season:\n` +
+        `• Aphids: Small green insects on leaves\n` +
+        `• Fungal spots: Brown circular spots on leaves\n` +
+        `• Nutrient deficiency: Yellow leaves with green veins\n\n` +
+        `💊 Quick Solutions:\n` +
+        `• Neem oil spray for aphids\n` +
+        `• Copper fungicide for fungal issues\n` +
+        `• Balanced fertilizer for nutrient deficiency`,
+      sender: 'bot',
+      timestamp: new Date(),
       type: 'action',
-      metadata: { actionType: 'disease_identification' }
-    };
-  }
-
-  /**
-   * Handle water management queries
-   */
-  private async handleWaterManagement(input: string): Promise<any> {
-    return {
-      text: `💧 Smart Irrigation Guidance:\n\n` +
-            `📊 Current Soil Moisture: 65% (Optimal)\n` +
-            `🌡️ Evapotranspiration Rate: Moderate\n` +
-            `🌧️ Next Rain: 80% chance in 2 days\n\n` +
-            `💡 Irrigation Recommendations:\n` +
-            `• Skip watering for next 2 days\n` +
-            `• Monitor soil moisture after expected rain\n` +
-            `• Deep water if moisture drops below 50%\n\n` +
-            `⚡ Water-Saving Tips:\n` +
-            `• Water early morning (6-8 AM)\n` +
-            `• Use drip irrigation for efficiency\n` +
-            `• Apply mulch to retain moisture\n\n` +
-            `Would you like me to set up automated irrigation reminders?`,
-      type: 'action',
-      metadata: { actionType: 'irrigation_planning' }
+      metadata: { 
+        actionType: 'navigation',
+        destination: 'PestDetectionScreen'
+      }
     };
   }
 

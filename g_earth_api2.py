@@ -1,10 +1,3 @@
-# app.py
-# Flask API wrapping kd_point_daily_pipeline.py logic and returning earliest non-null values.
-# Endpoint: POST /v1/point/features
-# Usage (dev):
-# 1) pip install flask flask-cors earthengine-api pandas
-# 2) (once) python -c "import ee; ee.Authenticate()"    # or set EE_SA_EMAIL & EE_KEY_FILE env vars
-# 3) FLASK_APP=app.py flask run --host=0.0.0.0 --port=5000
 
 import os
 import time
@@ -413,11 +406,24 @@ def point_features():
         res = get_features_earliest(lat, lon, date_str, radius_m)
         return jsonify({"status": "ok", "result": res})
     except Exception as ex:
-        # avoid exposing raw EE exceptions verbatim in production; give helpful message
-        msg = f"Processing error: {ex}"
-        if VERBOSE:
-            print(msg)
-        return jsonify({"status": "error", "message": msg}), 500
+        # Check if it's a network connectivity issue
+        error_str = str(ex)
+        if "Failed to resolve" in error_str or "NameResolutionError" in error_str or "Max retries exceeded" in error_str:
+            msg = "Unable to connect to Google Earth Engine. Please check your internet connection and try again."
+            if VERBOSE:
+                print(f"Network error: {ex}")
+            return jsonify({
+                "status": "error", 
+                "message": msg,
+                "error_type": "network_error",
+                "details": "The server cannot reach Google Earth Engine services. This may be due to network issues, firewall settings, or DNS problems."
+            }), 503
+        else:
+            # Other processing errors
+            msg = f"Processing error: {ex}"
+            if VERBOSE:
+                print(msg)
+            return jsonify({"status": "error", "message": msg, "error_type": "processing_error"}), 500
 
 if __name__ == "__main__":
     # default dev server

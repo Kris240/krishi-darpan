@@ -1,14 +1,14 @@
-import React from 'react';
-import { 
-  View, 
-  StyleSheet, 
-  SafeAreaView, 
-  ScrollView, 
-  TouchableOpacity,
-  Image
-} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { ModernText, ModernButton } from '../components/modern/ModernComponents';
+import React from 'react';
+import {
+    Image,
+    SafeAreaView,
+    ScrollView,
+    StyleSheet,
+    TouchableOpacity,
+    View
+} from 'react-native';
+import { ModernText } from '../components/modern/ModernComponents';
 import newTheme from '../constants/newTheme';
 
 export default function FieldsListScreen({ navigation }: { navigation: any }) {
@@ -19,7 +19,7 @@ export default function FieldsListScreen({ navigation }: { navigation: any }) {
       crop: 'Wheat',
       area: '1.5 acres',
       lastUpdated: 'Updated 2d ago',
-      image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&h=300&fit=crop',
+  image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&h=300&fit=crop', // external image
     },
     {
       id: 2,
@@ -27,7 +27,7 @@ export default function FieldsListScreen({ navigation }: { navigation: any }) {
       crop: 'Rice',
       area: '2.0 acres',
       lastUpdated: 'Updated 1w ago',
-      image: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=400&h=300&fit=crop',
+  image: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=400&h=300&fit=crop', // external image
     },
     {
       id: 3,
@@ -35,7 +35,7 @@ export default function FieldsListScreen({ navigation }: { navigation: any }) {
       crop: 'Sugarcane',
       area: '1.0 acres',
       lastUpdated: 'Updated 3w ago',
-      image: 'https://images.unsplash.com/photo-1593113630400-ea4288922497?w=400&h=300&fit=crop',
+  image: 'https://images.unsplash.com/photo-1593113630400-ea4288922497?w=400&h=300&fit=crop', // external image
     },
   ];
 

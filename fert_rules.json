@@ -1,0 +1,155 @@
+{
+  "name": "default_npk_rules_structured_v1",
+  "description": "Structured rule-based mapping from nutrient status to fertilizer types. Each fertilizer entry includes metadata fields.",
+  "major": {
+    "N": {
+      "Low": [
+        {
+          "fert_name": "Urea",
+          "nutrient_content": "46% N",
+          "notes": "Common nitrogen source"
+        },
+        {
+          "fert_name": "Ammonium Sulphate",
+          "nutrient_content": "21% N + 24% S",
+          "notes": "Useful if Sulphur also required"
+        }
+      ],
+      "Medium": [
+        {
+          "fert_name": "Urea",
+          "notes": "Split application recommended"
+        }
+      ],
+      "High": []
+    },
+    "P": {
+      "Low": [
+        {
+          "fert_name": "DAP",
+          "nutrient_content": "18% N + 46% P2O5",
+          "notes": "Common P fertilizer"
+        },
+        {
+          "fert_name": "SSP",
+          "nutrient_content": "16% P2O5 + 12% S",
+          "notes": "Preferred if Sulphur is also required"
+        }
+      ],
+      "Medium": [
+        {
+          "fert_name": "DAP",
+          "notes": "Crop-dependent usage"
+        }
+      ],
+      "High": []
+    },
+    "K": {
+      "Low": [
+        {
+          "fert_name": "MOP (Muriate of Potash)",
+          "nutrient_content": "60% K2O",
+          "notes": "General K fertilizer"
+        },
+        {
+          "fert_name": "SOP (Sulphate of Potash)",
+          "nutrient_content": "50% K2O + 18% S",
+          "notes": "For chloride-sensitive crops"
+        }
+      ],
+      "Medium": [],
+      "High": []
+    }
+  },
+  "micronutrients": {
+    "Zn": {
+      "Deficient": [
+        {
+          "fert_name": "Zinc Sulphate",
+          "nutrient_content": "21% Zn",
+          "notes": "Corrects Zn deficiency"
+        }
+      ]
+    },
+    "B": {
+      "Deficient": [
+        {
+          "fert_name": "Borax",
+          "nutrient_content": "10.5% B",
+          "notes": "Corrects Boron deficiency"
+        }
+      ]
+    },
+    "S": {
+      "Deficient": [
+        {
+          "fert_name": "Gypsum",
+          "nutrient_content": "CaSO4·2H2O",
+          "notes": "Supplies Ca and S"
+        },
+        {
+          "fert_name": "Elemental Sulphur",
+          "notes": "Long-term S supply"
+        }
+      ]
+    },
+    "Fe": {
+      "Deficient": [
+        {
+          "fert_name": "Ferrous Sulphate",
+          "nutrient_content": "19% Fe",
+          "notes": "Corrects Fe deficiency"
+        }
+      ]
+    },
+    "Cu": {
+      "Deficient": [
+        {
+          "fert_name": "Copper Sulphate",
+          "nutrient_content": "24% Cu",
+          "notes": "Corrects Cu deficiency"
+        }
+      ]
+    },
+    "Mn": {
+      "Deficient": [
+        {
+          "fert_name": "Manganese Sulphate",
+          "nutrient_content": "30% Mn",
+          "notes": "Corrects Mn deficiency"
+        }
+      ]
+    }
+  },
+  "ph_adjust": {
+    "Acidic": [
+      {
+        "fert_name": "Lime",
+        "notes": "Used to correct soil acidity"
+      }
+    ],
+    "Slightly alkaline": [
+      {
+        "fert_name": "Gypsum",
+        "notes": "Helps sodic/alkali soils if required"
+      }
+    ],
+    "Moderately alkaline": [
+      {
+        "fert_name": "Gypsum",
+        "notes": "Standard correction for sodic soils"
+      }
+    ]
+  },
+  "composite_rules": {
+    "multiple_primary_deficiencies": {
+      "min_count": 2,
+      "recommend": [
+        {
+          "fert_name": "NPK blend",
+          "notes": "e.g., 15:15:15 or crop-specific formulation"
+        }
+      ]
+    }
+  }
+}

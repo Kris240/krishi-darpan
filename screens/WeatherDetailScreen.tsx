@@ -1,54 +1,197 @@
 import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
-    SafeAreaView,
-    ScrollView,
-    StyleSheet,
-    TouchableOpacity,
-    View
+  RefreshControl,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  View
 } from 'react-native';
 import { ModernCard, ModernText } from '../components/modern/ModernComponents';
 import newTheme from '../constants/newTheme';
+import { getCompleteWeatherData } from '../src/lib/weather';
+import { WeatherData } from '../src/store/useAppStore';
 
 export default function WeatherDetailScreen({ navigation }: { navigation: any }) {
-  const hourlyData = [
-    { time: '10 AM', icon: 'sunny', temp: '28°' },
-    { time: '11 AM', icon: 'sunny', temp: '29°' },
-    { time: '12 PM', icon: 'sunny', temp: '30°' },
-    { time: '1 PM', icon: 'partly-sunny', temp: '31°' },
-  ];
+  const [weatherData, setWeatherData] = useState<WeatherData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const weeklyData = [
-    { day: 'Tomorrow', icon: 'sunny', wind: '10 km/h', temp: '29° / 18°' },
-    { day: 'Wednesday', icon: 'partly-sunny', wind: '15 km/h', temp: '30° / 19°' },
-    { day: 'Thursday', icon: 'cloudy', wind: '8 km/h', temp: '31° / 20°' },
-    { day: 'Friday', icon: 'rainy', wind: '12 km/h', temp: '32° / 21°' },
-  ];
+  const fetchWeather = async () => {
+    try {
+      setError(null);
+      const data = await getCompleteWeatherData();
+      if (data) {
+        setWeatherData(data);
+      } else {
+        setError('Unable to fetch weather data');
+      }
+    } catch (err) {
+      setError('Failed to load weather data');
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  };
 
-  const sprayWindows = [
-    { time: 'Tomorrow 6-8 AM', status: 'optimal' },
-    { time: 'Day After 7-9 AM', status: 'optimal' },
-  ];
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await fetchWeather();
+  };
 
-  const riskBands = [
-    { type: 'Heat', level: 'High', color: newTheme.colors.danger, progress: 0.9 },
-    { type: 'Rain', level: 'Low', color: newTheme.colors.success, progress: 0.2 },
-    { type: 'Pest', level: 'Medium', color: newTheme.colors.warning, progress: 0.6 },
-  ];
+  useEffect(() => {
+    fetchWeather();
+  }, []);
 
-  const WeatherIcon = ({ iconName }: { iconName: string }) => {
+  const getWeatherIcon = (condition: string) => {
+    const lowerCondition = condition.toLowerCase();
+    if (lowerCondition.includes('clear') || lowerCondition.includes('sunny')) return 'sunny';
+    if (lowerCondition.includes('cloud') || lowerCondition.includes('overcast')) return 'cloudy';
+    if (lowerCondition.includes('rain') || lowerCondition.includes('drizzle')) return 'rainy';
+    if (lowerCondition.includes('snow')) return 'snow';
+    if (lowerCondition.includes('thunder')) return 'thunderstorm';
+    return 'partly-sunny';
+  };
+
+  const formatDay = (dateStr: string, index: number) => {
+    if (index === 0) return 'Today';
+    if (index === 1) return 'Tomorrow';
+    const date = new Date(dateStr);
+    return date.toLocaleDateString('en', { weekday: 'long' });
+  };
+
+  // Generate hourly data from current weather (simplified for now)
+  const generateHourlyData = () => {
+    if (!weatherData?.current) return [];
+    
+    const currentHour = new Date().getHours();
+    const hourlyData = [];
+    
+    for (let i = 0; i < 6; i++) {
+      const hour = (currentHour + i) % 24;
+      const temp = weatherData.current.temperature + (Math.random() - 0.5) * 4;
+      
+      hourlyData.push({
+        time: new Date().setHours(hour, 0, 0, 0),
+        icon: getWeatherIcon(weatherData.current.condition),
+        temp: `${Math.round(temp)}°`
+      });
+    }
+    
+    return hourlyData.map(item => ({
+      ...item,
+      time: new Date(item.time).toLocaleTimeString('en', { 
+        hour: 'numeric', 
+        hour12: true 
+      })
+    }));
+  };
+
+  // Generate 7-day forecast from API response
+  const generateWeeklyData = () => {
+    if (!weatherData?.daily) return [];
+    
+    return weatherData.daily.slice(0, 7).map((day, index) => ({
+      day: formatDay(day.date, index),
+      icon: getWeatherIcon(day.condition),
+      wind: `${weatherData.current?.windSpeed || 10} km/h`,
+      temp: `${Math.round(day.maxTemp)}° / ${Math.round(day.minTemp)}°`
+    }));
+  };
+
+  const hourlyData = generateHourlyData();
+  const weeklyData = generateWeeklyData();
+
+  // Generate spray windows based on weather data
+  const generateSprayWindows = () => {
+    if (!weatherData?.daily || !weatherData?.current) return [];
+    
+    const windows = [];
+    const today = weatherData.daily[0];
+    const tomorrow = weatherData.daily[1];
+    
+    // Check if tomorrow has good conditions for spraying
+    if (tomorrow && tomorrow.rainChance < 30 && weatherData.current.windSpeed < 15) {
+      windows.push({ time: 'Tomorrow 6-8 AM', status: 'optimal' });
+    }
+    
+    // Check day after tomorrow
+    const dayAfter = weatherData.daily[2];
+    if (dayAfter && dayAfter.rainChance < 30 && weatherData.current.windSpeed < 15) {
+      windows.push({ time: 'Day After 7-9 AM', status: 'optimal' });
+    }
+    
+    return windows.length > 0 ? windows : [{ time: 'Check weather conditions', status: 'poor' }];
+  };
+
+  // Generate risk bands based on weather data
+  const generateRiskBands = () => {
+    if (!weatherData?.current || !weatherData?.daily) {
+      return [
+        { type: 'Heat', level: 'Unknown', color: newTheme.colors.textMuted, progress: 0 },
+        { type: 'Rain', level: 'Unknown', color: newTheme.colors.textMuted, progress: 0 },
+        { type: 'Pest', level: 'Unknown', color: newTheme.colors.textMuted, progress: 0 },
+      ];
+    }
+
+    const temp = weatherData.current.temperature;
+    const humidity = weatherData.current.humidity;
+    const rainChance = weatherData.daily[0]?.rainChance || 0;
+
+    // Heat risk based on temperature
+    const heatRisk = temp > 35 ? { level: 'High', progress: 0.9, color: newTheme.colors.danger } :
+                   temp > 30 ? { level: 'Medium', progress: 0.6, color: newTheme.colors.warning } :
+                   { level: 'Low', progress: 0.3, color: newTheme.colors.success };
+
+    // Rain risk based on precipitation chance
+    const rainRisk = rainChance > 70 ? { level: 'High', progress: 0.9, color: newTheme.colors.info } :
+                    rainChance > 30 ? { level: 'Medium', progress: 0.6, color: newTheme.colors.warning } :
+                    { level: 'Low', progress: 0.2, color: newTheme.colors.success };
+
+    // Pest risk based on temperature and humidity
+    const pestRisk = (temp > 25 && humidity > 70) ? { level: 'High', progress: 0.8, color: newTheme.colors.danger } :
+                    (temp > 20 && humidity > 50) ? { level: 'Medium', progress: 0.5, color: newTheme.colors.warning } :
+                    { level: 'Low', progress: 0.2, color: newTheme.colors.success };
+
+    return [
+      { type: 'Heat', ...heatRisk },
+      { type: 'Rain', ...rainRisk },
+      { type: 'Pest', ...pestRisk },
+    ];
+  };
+
+  const sprayWindows = generateSprayWindows();
+  const riskBands = generateRiskBands();
+
+  const WeatherIcon = ({ iconName, size = 24 }: { iconName: string; size?: number }) => {
     const iconMap: { [key: string]: string } = {
       'sunny': 'sunny',
       'partly-sunny': 'partly-sunny',
       'cloudy': 'cloudy',
       'rainy': 'rainy',
+      'snow': 'snow',
+      'thunderstorm': 'thunderstorm',
+    };
+    
+    const getIconColor = (icon: string) => {
+      switch (icon) {
+        case 'sunny': return '#FFA500';
+        case 'partly-sunny': return '#FFB84D';
+        case 'cloudy': return '#87CEEB';
+        case 'rainy': return '#4682B4';
+        case 'snow': return '#E6E6FA';
+        case 'thunderstorm': return '#483D8B';
+        default: return newTheme.colors.warning;
+      }
     };
     
     return (
       <Ionicons 
-        name={iconMap[iconName] as any} 
-        size={24} 
-        color={newTheme.colors.warning} 
+        name={iconMap[iconName] as any || 'partly-sunny'} 
+        size={size} 
+        color={getIconColor(iconName)} 
       />
     );
   };
@@ -76,26 +219,47 @@ export default function WeatherDetailScreen({ navigation }: { navigation: any })
         style={styles.scrollView}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
       >
         {/* Current Weather */}
-        <ModernCard style={styles.currentWeatherCard}>
-          <ModernText variant="body" color="secondary" style={styles.location}>
-            Patiala, Punjab
-          </ModernText>
-          <View style={styles.currentWeatherRow}>
-            <View style={styles.temperatureSection}>
-              <ModernText variant="h1" style={styles.temperature}>28°C</ModernText>
-              <ModernText variant="body" color="secondary">Sunny</ModernText>
-            </View>
-            <Ionicons name="sunny" size={60} color={newTheme.colors.warning} />
-          </View>
-          <View style={styles.weatherDetails}>
-            <Ionicons name="flag" size={16} color={newTheme.colors.textMuted} />
-            <ModernText variant="body" color="secondary" style={styles.windText}>
-              Wind 12 km/h
+        {loading ? (
+          <ModernCard style={styles.currentWeatherCard}>
+            <ModernText variant="body" color="secondary" style={styles.location}>
+              Loading weather data...
             </ModernText>
-          </View>
-        </ModernCard>
+          </ModernCard>
+        ) : error ? (
+          <ModernCard style={styles.currentWeatherCard}>
+            <ModernText variant="body" color="secondary" style={styles.location}>
+              {error}
+            </ModernText>
+          </ModernCard>
+        ) : weatherData?.current ? (
+          <ModernCard style={styles.currentWeatherCard}>
+            <ModernText variant="body" color="secondary" style={styles.location}>
+              Current Location
+            </ModernText>
+            <View style={styles.currentWeatherRow}>
+              <View style={styles.temperatureSection}>
+                <ModernText variant="h1" style={styles.temperature}>
+                  {Math.round(weatherData.current.temperature)}°C
+                </ModernText>
+                <ModernText variant="body" color="secondary">
+                  {weatherData.current.condition}
+                </ModernText>
+              </View>
+              <WeatherIcon iconName={getWeatherIcon(weatherData.current.condition)} size={60} />
+            </View>
+            <View style={styles.weatherDetails}>
+              <Ionicons name="flag" size={16} color={newTheme.colors.textMuted} />
+              <ModernText variant="body" color="secondary" style={styles.windText}>
+                Wind {weatherData.current.windSpeed} km/h
+              </ModernText>
+            </View>
+          </ModernCard>
+        ) : null}
 
         {/* Today's Hourly */}
         <View style={styles.sectionContainer}>
@@ -133,9 +297,24 @@ export default function WeatherDetailScreen({ navigation }: { navigation: any })
           <ModernText variant="h4" style={styles.sectionTitle}>Spray Windows</ModernText>
           <View style={styles.sprayContainer}>
             {sprayWindows.map((window, index) => (
-              <View key={index} style={styles.sprayWindow}>
-                <Ionicons name="checkmark-circle" size={20} color={newTheme.colors.success} />
-                <ModernText variant="body" style={styles.sprayText}>{window.time}</ModernText>
+              <View key={index} style={{
+                ...styles.sprayWindow,
+                backgroundColor: window.status === 'optimal' ? newTheme.colors.success + '20' : newTheme.colors.warning + '20'
+              }}>
+                <Ionicons 
+                  name={window.status === 'optimal' ? "checkmark-circle" : "warning"} 
+                  size={20} 
+                  color={window.status === 'optimal' ? newTheme.colors.success : newTheme.colors.warning} 
+                />
+                <ModernText 
+                  variant="body" 
+                  style={{
+                    ...styles.sprayText,
+                    color: window.status === 'optimal' ? newTheme.colors.success : newTheme.colors.warning
+                  }}
+                >
+                  {window.time}
+                </ModernText>
               </View>
             ))}
           </View>
@@ -284,7 +463,6 @@ const styles = StyleSheet.create({
   sprayWindow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: newTheme.colors.success + '20',
     padding: newTheme.spacing[4],
     borderRadius: newTheme.borderRadius.lg,
     gap: newTheme.spacing[3],

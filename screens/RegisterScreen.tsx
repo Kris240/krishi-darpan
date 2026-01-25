@@ -250,6 +250,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: newTheme.colors.background,
+    justifyContent: 'center',
   },
   keyboardView: {
     flex: 1,

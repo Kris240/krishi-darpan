@@ -1,20 +1,43 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
 import React, { useState } from 'react';
-import { Alert, SafeAreaView, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Platform, SafeAreaView, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
+import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import { ModernButton, ModernCard, ModernText } from '../components/modern/ModernComponents';
 import newTheme from '../constants/newTheme';
 import { useAppStore } from '../src/store/useAppStore';
 
 export default function LoginScreen({ navigation }: { navigation: any }) {
+  // Request microphone permission
+  const requestMicrophonePermission = async () => {
+    let permission;
+    if (Platform.OS === 'ios') {
+      permission = PERMISSIONS.IOS.MICROPHONE;
+    } else {
+      permission = PERMISSIONS.ANDROID.RECORD_AUDIO;
+    }
+    const result = await check(permission);
+    if (result !== RESULTS.GRANTED) {
+      const req = await request(permission);
+      if (req !== RESULTS.GRANTED) {
+        Alert.alert('Microphone permission is required for voice commands.');
+      }
+    }
+  };
   const [mobileNumber, setMobileNumber] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [userName, setUserName] = useState('');
+  const [userEmail, setUserEmail] = useState('');
   const { setUser, updateUser } = useAppStore();
 
   const handleLogin = async () => {
     if (mobileNumber.length < 10) {
       Alert.alert('Error', 'Please enter a valid mobile number');
+      return;
+    }
+    if (!userName.trim()) {
+      Alert.alert('Error', 'Please enter your name');
       return;
     }
     
@@ -26,14 +49,18 @@ export default function LoginScreen({ navigation }: { navigation: any }) {
         {
           text: 'Not Now',
           style: 'cancel',
-          onPress: () => {
+          onPress: async () => {
             // Store user without location
             const user = {
-              name: 'User',
+              name: userName.trim(),
               phone: mobileNumber,
+              email: userEmail.trim() || undefined,
               hasSHC: false,
             };
+            console.log('📝 Login: Saving user data:', user);
             setUser(user);
+            // Request microphone permission after location dialog
+            await requestMicrophonePermission();
             // Navigate to main app without location
             navigation.replace('MainApp');
           }
@@ -46,27 +73,29 @@ export default function LoginScreen({ navigation }: { navigation: any }) {
               if (status === 'granted') {
                 // Get the actual location coordinates
                 const loc = await Location.getCurrentPositionAsync({});
-                
                 // Store user with location in global store
                 const user = {
-                  name: 'User', // You can get this from form or API
+                  name: userName.trim(),
                   phone: mobileNumber,
+                  email: userEmail.trim() || undefined,
                   location: {
                     lat: loc.coords.latitude,
                     lon: loc.coords.longitude,
                   },
                   hasSHC: false,
                 };
+                console.log('📝 Login: Saving user data with location:', user);
                 setUser(user);
-                
                 Alert.alert('Success', 'Location permission granted! Weather data will be available.');
               } else {
                 // Store user without location
                 const user = {
-                  name: 'User',
+                  name: userName.trim(),
                   phone: mobileNumber,
+                  email: userEmail.trim() || undefined,
                   hasSHC: false,
                 };
+                console.log('📝 Login: Saving user data without location:', user);
                 setUser(user);
                 Alert.alert('Permission Denied', 'You can enable location access later in app settings.');
               }
@@ -74,12 +103,16 @@ export default function LoginScreen({ navigation }: { navigation: any }) {
               Alert.alert('Error', 'Failed to request location permission.');
               // Store user without location in case of error
               const user = {
-                name: 'User',
+                name: userName.trim(),
                 phone: mobileNumber,
+                email: userEmail.trim() || undefined,
                 hasSHC: false,
               };
+              console.log('📝 Login: Saving user data (error case):', user);
               setUser(user);
             }
+            // Request microphone permission after location dialog
+            await requestMicrophonePermission();
             // Navigate to main app
             navigation.replace('MainApp');
           }
@@ -113,7 +146,36 @@ export default function LoginScreen({ navigation }: { navigation: any }) {
       <ModernCard style={styles.loginCard}>
         <View style={styles.inputContainer}>
           <ModernText variant="body" style={styles.inputLabel}>
-            Mobile Number
+            Full Name *
+          </ModernText>
+          <TextInput
+            style={styles.textInput}
+            placeholder="Enter your full name"
+            placeholderTextColor={newTheme.colors.textMuted}
+            value={userName}
+            onChangeText={setUserName}
+            autoCapitalize="words"
+          />
+        </View>
+
+        <View style={styles.inputContainer}>
+          <ModernText variant="body" style={styles.inputLabel}>
+            Email (Optional)
+          </ModernText>
+          <TextInput
+            style={styles.textInput}
+            placeholder="Enter your email address"
+            placeholderTextColor={newTheme.colors.textMuted}
+            value={userEmail}
+            onChangeText={setUserEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
+          />
+        </View>
+
+        <View style={styles.inputContainer}>
+          <ModernText variant="body" style={styles.inputLabel}>
+            Mobile Number *
           </ModernText>
           <View style={styles.phoneInputContainer}>
             <View style={styles.countryCode}>
@@ -194,6 +256,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: newTheme.colors.background,
     paddingHorizontal: newTheme.spacing[6],
+    justifyContent: 'center',
   },
   backButton: {
     marginTop: newTheme.spacing[4],
@@ -240,6 +303,16 @@ const styles = StyleSheet.create({
   },
   phoneInput: {
     flex: 1,
+    paddingHorizontal: newTheme.spacing[4],
+    paddingVertical: newTheme.spacing[4],
+    fontSize: 16,
+    color: newTheme.colors.text,
+    backgroundColor: newTheme.colors.surface,
+  },
+  textInput: {
+    borderWidth: 1,
+    borderColor: newTheme.colors.border,
+    borderRadius: newTheme.borderRadius.md,
     paddingHorizontal: newTheme.spacing[4],
     paddingVertical: newTheme.spacing[4],
     fontSize: 16,

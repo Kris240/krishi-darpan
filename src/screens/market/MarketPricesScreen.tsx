@@ -1,9 +1,9 @@
+import { theme } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Card } from '../../components';
 import { marketData } from '../../mock';
-import { theme } from '@/constants/theme';
 
 interface MarketPricesScreenProps {
   navigation: any;
@@ -21,6 +21,10 @@ export const MarketPricesScreen: React.FC<MarketPricesScreenProps> = ({ navigati
     item.crop.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  // Show only 3 items if no search query, otherwise show all filtered items
+  const displayMSPPrices = searchQuery === '' ? filteredMSPPrices.slice(0, 3) : filteredMSPPrices;
+  const displayMandiPrices = searchQuery === '' ? filteredMandiPrices.slice(0, 3) : filteredMandiPrices;
+
   const renderPriceTable = (data: any[], type: 'msp' | 'mandi') => (
     <View style={styles.tableContainer}>
       <View style={styles.tableHeader}>
@@ -30,7 +34,7 @@ export const MarketPricesScreen: React.FC<MarketPricesScreenProps> = ({ navigati
         ) : (
           <Text style={[styles.tableHeaderText, { flex: 2 }]}>Market</Text>
         )}
-        <Text style={[styles.tableHeaderText, { flex: 1.5 }]}>Price (₹)</Text>
+        <Text style={[styles.tableHeaderText, { flex: 1.5 }]}>Price</Text>
         {type === 'mandi' && (
           <Text style={[styles.tableHeaderText, { flex: 1 }]}>Change</Text>
         )}
@@ -43,7 +47,7 @@ export const MarketPricesScreen: React.FC<MarketPricesScreenProps> = ({ navigati
             {type === 'msp' ? item.variety : item.market}
           </Text>
           <Text style={[styles.tableCellText, styles.priceText, { flex: 1.5 }]}>
-            {item.price.toLocaleString()}
+            ₹{item.price.toLocaleString()} /quintal
           </Text>
           {type === 'mandi' && (
             <Text style={[
@@ -72,13 +76,22 @@ export const MarketPricesScreen: React.FC<MarketPricesScreenProps> = ({ navigati
       <View style={styles.content}>
         {/* Search */}
         <View style={styles.searchContainer}>
-          <Ionicons name="search" size={20} color={theme.colors.mediumGray} />
+          <Ionicons name="search" size={20} color={theme.colors.primary} />
           <TextInput
             style={styles.searchInput}
-            placeholder="Search crops..."
+            placeholder="Search for more crop prices..."
             value={searchQuery}
             onChangeText={setSearchQuery}
+            returnKeyType="search"
+            placeholderTextColor={theme.colors.mediumGray}
           />
+          {searchQuery ? (
+            <TouchableOpacity onPress={() => setSearchQuery('')}>
+              <Ionicons name="close-circle" size={20} color={theme.colors.mediumGray} />
+            </TouchableOpacity>
+          ) : (
+            <Text style={styles.searchHint}>Search crops</Text>
+          )}
         </View>
 
         {/* Tabs */}
@@ -109,7 +122,14 @@ export const MarketPricesScreen: React.FC<MarketPricesScreenProps> = ({ navigati
                   <Text style={styles.cardTitle}>Minimum Support Prices</Text>
                   <Text style={styles.cardSubtitle}>Kharif Season 2024-25</Text>
                 </View>
-                {renderPriceTable(filteredMSPPrices, 'msp')}
+                {renderPriceTable(displayMSPPrices, 'msp')}
+                {searchQuery === '' && filteredMSPPrices.length > 3 && (
+                  <View style={styles.searchPrompt}>
+                    <Text style={styles.searchPromptText}>
+                      Showing only 3 MSP prices. Search above to find more crops ({filteredMSPPrices.length - 3} more available).
+                    </Text>
+                  </View>
+                )}
               </>
             ) : (
               <>
@@ -117,7 +137,14 @@ export const MarketPricesScreen: React.FC<MarketPricesScreenProps> = ({ navigati
                   <Text style={styles.cardTitle}>Local Mandi Prices</Text>
                   <Text style={styles.cardSubtitle}>Today's rates in Punjab</Text>
                 </View>
-                {renderPriceTable(filteredMandiPrices, 'mandi')}
+                {renderPriceTable(displayMandiPrices, 'mandi')}
+                {searchQuery === '' && filteredMandiPrices.length > 3 && (
+                  <View style={styles.searchPrompt}>
+                    <Text style={styles.searchPromptText}>
+                      Showing only 3 mandi prices. Search above to find more prices ({filteredMandiPrices.length - 3} more available).
+                    </Text>
+                  </View>
+                )}
               </>
             )}
           </Card>
@@ -198,14 +225,24 @@ const styles = StyleSheet.create({
     paddingVertical: theme.spacing.md,
     backgroundColor: theme.colors.white,
     borderRadius: theme.radii.md,
-    borderWidth: 1,
-    borderColor: theme.colors.divider,
+    borderWidth: 2,
+    borderColor: theme.colors.primary,
+    elevation: 2,
+    shadowColor: theme.colors.primary,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
   },
   searchInput: {
     flex: 1,
     marginLeft: theme.spacing.md,
     fontSize: 16,
     color: theme.colors.darkText,
+  },
+  searchHint: {
+    fontSize: 14,
+    color: theme.colors.primary,
+    marginLeft: theme.spacing.sm,
   },
   tabsContainer: {
     flexDirection: 'row',
@@ -333,5 +370,20 @@ const styles = StyleSheet.create({
   },
   bottomSpace: {
     height: theme.spacing.xl,
+  },
+  searchPrompt: {
+    padding: theme.spacing.md,
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.divider,
+    marginTop: theme.spacing.md,
+    backgroundColor: theme.colors.accentBg,
+    borderRadius: theme.radii.sm,
+  },
+  searchPromptText: {
+    ...theme.typography.caption,
+    color: theme.colors.primary,
+    fontWeight: '500',
+    textAlign: 'center',
   },
 });

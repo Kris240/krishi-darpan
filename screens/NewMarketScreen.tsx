@@ -1,9 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
+import { Platform, SafeAreaView, ScrollView, StatusBar, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
+import FloatingChatbotButton from '../components/FloatingChatbotButton';
 import { ModernText } from '../components/modern/ModernComponents';
 import newTheme from '../constants/newTheme';
 import { getAllCropPrices, CropPrice as ImportedCropPrice } from '../src/utils/cropPrices';
+import responsive from '../src/utils/responsive';
+
+const { wp, hp, spacing, fontSize, borderRadius, iconSize, moderateScale } = responsive;
 
 interface CropPrice {
   crop: string;
@@ -23,8 +27,8 @@ export default function NewMarketScreen({ navigation }: { navigation: any }) {
     try {
       const allPrices = getAllCropPrices();
       
-      // Convert to our display format
-      const displayPrices: CropPrice[] = allPrices.slice(0, 10).map((price: ImportedCropPrice) => {
+      // Convert to our display format - use all prices, not just the first 10
+      const displayPrices: CropPrice[] = allPrices.map((price: ImportedCropPrice) => {
         // Extract numeric value from price string and create range
         const numericPrice = parseFloat(price.price.replace(/[₹,]/g, ''));
         const lowerRange = Math.round(numericPrice * 0.95);
@@ -32,8 +36,8 @@ export default function NewMarketScreen({ navigation }: { navigation: any }) {
         
         return {
           crop: price.crop,
-          mspPrice: `₹${price.price}/${price.unit}`,
-          localPrice: `₹${lowerRange.toLocaleString()}-₹${upperRange.toLocaleString()}/${price.unit}`
+          mspPrice: `₹${numericPrice.toLocaleString()} /quintal`,
+          localPrice: `₹${lowerRange.toLocaleString()}-${upperRange.toLocaleString()} /quintal`
         };
       });
       
@@ -44,18 +48,18 @@ export default function NewMarketScreen({ navigation }: { navigation: any }) {
       setCropPrices([
         {
           crop: 'Wheat',
-          mspPrice: '₹2,125/quintal',
-          localPrice: '₹2,050-₹2,100/quintal'
+          mspPrice: '₹2,125 /quintal',
+          localPrice: '₹2,050-2,100 /quintal'
         },
         {
           crop: 'Rice',
-          mspPrice: '₹2,183/quintal',
-          localPrice: '₹2,100-₹2,150/quintal'
+          mspPrice: '₹2,183 /quintal',
+          localPrice: '₹2,100-2,150 /quintal'
         },
         {
           crop: 'Cotton',
-          mspPrice: '₹6,620/quintal',
-          localPrice: '₹6,500-₹6,600/quintal'
+          mspPrice: '₹6,620 /quintal',
+          localPrice: '₹6,500-6,600 /quintal'
         }
       ]);
     }
@@ -88,17 +92,30 @@ export default function NewMarketScreen({ navigation }: { navigation: any }) {
       <Ionicons name="search" size={20} color={newTheme.colors.textMuted} style={styles.searchIcon} />
       <TextInput
         style={styles.searchInput}
-        placeholder="Search for crops"
+        placeholder="Search for more crop prices..."
         placeholderTextColor={newTheme.colors.textMuted}
         value={searchText}
         onChangeText={setSearchText}
+        blurOnSubmit={false}
+        autoCorrect={false}
+        autoCapitalize="none"
+        returnKeyType="search"
+        enablesReturnKeyAutomatically={false}
       />
+      {searchText ? (
+        <TouchableOpacity onPress={() => setSearchText('')}>
+          <Ionicons name="close-circle" size={20} color={newTheme.colors.textMuted} />
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 
   const filteredCrops = cropPrices.filter(crop => 
     crop.crop.toLowerCase().includes(searchText.toLowerCase())
   );
+  
+  // Show only 5 items if no search query, otherwise show all filtered items
+  const displayedCrops = searchText === '' ? filteredCrops.slice(0, 5) : filteredCrops;
 
   const MSPPricesSection = () => (
     <View style={styles.section}>
@@ -106,7 +123,7 @@ export default function NewMarketScreen({ navigation }: { navigation: any }) {
         MSP Prices
       </ModernText>
       
-      {filteredCrops.map((crop, index) => (
+      {displayedCrops.map((crop, index) => (
         <View key={index} style={styles.priceRow}>
           <ModernText variant="body" style={styles.cropName}>
             {crop.crop}
@@ -116,6 +133,12 @@ export default function NewMarketScreen({ navigation }: { navigation: any }) {
           </ModernText>
         </View>
       ))}
+      
+      {searchText === '' && filteredCrops.length > 5 && (
+        <ModernText variant="caption" style={styles.searchHint}>
+          Showing only 5 prices. Search above to see more ({filteredCrops.length - 5} more available).
+        </ModernText>
+      )}
     </View>
   );
 
@@ -125,7 +148,7 @@ export default function NewMarketScreen({ navigation }: { navigation: any }) {
         Local Mandi Prices
       </ModernText>
       
-      {filteredCrops.map((crop, index) => (
+      {displayedCrops.map((crop, index) => (
         <View key={index} style={styles.priceRow}>
           <ModernText variant="body" style={styles.cropName}>
             {crop.crop}
@@ -135,6 +158,12 @@ export default function NewMarketScreen({ navigation }: { navigation: any }) {
           </ModernText>
         </View>
       ))}
+      
+      {searchText === '' && filteredCrops.length > 5 && (
+        <ModernText variant="caption" style={styles.searchHint}>
+          Showing only 5 prices. Search above to see more ({filteredCrops.length - 5} more available).
+        </ModernText>
+      )}
     </View>
   );
 
@@ -150,15 +179,23 @@ export default function NewMarketScreen({ navigation }: { navigation: any }) {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={[styles.container, { paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight || 24 : 0 }]}> 
       <Header />
       
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView 
+        style={styles.content} 
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="none"
+        contentContainerStyle={{ flexGrow: 1 }}
+      >
         <SearchBar />
         <MSPPricesSection />
         <LocalMandiPricesSection />
         <DisclaimerSection />
       </ScrollView>
+
+      <FloatingChatbotButton />
     </SafeAreaView>
   );
 }
@@ -172,16 +209,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingVertical: 16,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.lg,
     backgroundColor: newTheme.colors.surface,
-    borderBottomWidth: 1,
+    borderBottomWidth: moderateScale(1),
     borderBottomColor: newTheme.colors.border,
   },
   backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: moderateScale(40),
+    height: moderateScale(40),
+    borderRadius: moderateScale(20),
     backgroundColor: newTheme.colors.background,
     alignItems: 'center',
     justifyContent: 'center',
@@ -190,53 +227,53 @@ const styles = StyleSheet.create({
     flex: 1,
     textAlign: 'center',
     fontWeight: '600',
-    marginHorizontal: 16,
+    marginHorizontal: spacing.lg,
   },
   profileButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: moderateScale(40),
+    height: moderateScale(40),
+    borderRadius: moderateScale(20),
     backgroundColor: newTheme.colors.background,
     alignItems: 'center',
     justifyContent: 'center',
   },
   content: {
     flex: 1,
-    paddingHorizontal: 20,
+    paddingHorizontal: spacing.xl,
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: newTheme.colors.surfaceVariant,
-    borderRadius: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    marginTop: 20,
-    marginBottom: 24,
+    borderRadius: borderRadius.md,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    marginTop: spacing.xl,
+    marginBottom: spacing.xxl,
   },
   searchIcon: {
-    marginRight: 12,
+    marginRight: spacing.md,
   },
   searchInput: {
     flex: 1,
-    fontSize: 16,
+    fontSize: fontSize.md,
     color: newTheme.colors.text,
     fontFamily: newTheme.typography.primary,
   },
   section: {
-    marginBottom: 32,
+    marginBottom: spacing.xxxl,
   },
   sectionTitle: {
     fontWeight: '600',
-    marginBottom: 16,
+    marginBottom: spacing.lg,
     color: newTheme.colors.text,
   },
   priceRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 16,
-    borderBottomWidth: 1,
+    paddingVertical: spacing.lg,
+    borderBottomWidth: moderateScale(1),
     borderBottomColor: newTheme.colors.border,
   },
   cropName: {
@@ -247,19 +284,25 @@ const styles = StyleSheet.create({
     color: newTheme.colors.text,
     fontWeight: '600',
   },
+  searchHint: {
+    color: newTheme.colors.textMuted,
+    marginTop: spacing.md,
+    textAlign: 'center',
+    fontStyle: 'italic',
+  },
   disclaimer: {
     backgroundColor: newTheme.colors.surfaceVariant,
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 24,
+    borderRadius: borderRadius.md,
+    padding: spacing.lg,
+    marginBottom: spacing.xxl,
   },
   disclaimerTitle: {
     fontWeight: '600',
     color: newTheme.colors.text,
-    marginBottom: 4,
+    marginBottom: spacing.xs,
   },
   disclaimerText: {
     color: newTheme.colors.textMuted,
-    lineHeight: 20,
+    lineHeight: fontSize.base * 1.5,
   },
 });

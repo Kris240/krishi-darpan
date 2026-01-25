@@ -14,6 +14,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import VoiceFAB from '../VoiceFAB';
 
 const { width } = Dimensions.get('window');
 
@@ -132,8 +133,8 @@ export default function HomeScreen() {
               <View style={styles.weatherHeader}>
                 <Ionicons name="sunny" size={24} color={theme.colors.warning} />
                 <View style={styles.weatherInfo}>
-                  <Text style={[styles.weatherTemp, { color: theme.colors.textPrimary }]}>{mockData.weather.temperature}</Text>
-                  <Text style={[styles.weatherCondition, { color: theme.colors.textSecondary }]}>{mockData.weather.condition}</Text>
+                  <Text style={[styles.weatherTemp, { color: theme.colors.textPrimary }]}>32°C</Text>
+                  <Text style={[styles.weatherCondition, { color: theme.colors.textSecondary }]}>Greater Noida</Text>
                 </View>
                 <TouchableOpacity>
                   <Ionicons name="chevron-forward" size={20} color={theme.colors.textSecondary} />
@@ -208,7 +209,12 @@ export default function HomeScreen() {
               
               <TouchableOpacity 
                 style={[styles.actionCard, { backgroundColor: theme.colors.surface }]}
-                onPress={() => alert('Market Prices')}
+                onPress={() => {
+                  // Navigate to market prices - this would need proper routing setup
+                  console.log('Navigate to Market Prices');
+                  // For now, show a more informative message
+                  alert('Market Prices: Check the Market tab for current crop prices from Punjab mandis');
+                }}
               >
                 <Ionicons name="trending-up" size={24} color={theme.colors.success} />
                 <Text style={[styles.actionText, { color: theme.colors.textPrimary }]}>Market Prices</Text>
@@ -240,6 +246,7 @@ export default function HomeScreen() {
           userId={userId}
         />
       </SafeAreaView>
+      <VoiceFAB />
     </>
   );
 }

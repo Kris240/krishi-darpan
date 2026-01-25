@@ -1,9 +1,9 @@
+import { theme } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Badge, Card } from '../../components';
 import { fieldsData } from '../../mock';
-import { theme } from '@/constants/theme';
 
 interface FieldDetailScreenProps {
   navigation: any;
@@ -17,6 +17,10 @@ export const FieldDetailScreen: React.FC<FieldDetailScreenProps> = ({ navigation
 
   const renderOverview = () => (
     <View>
+      <Card style={styles.card}>
+        <Text style={styles.sectionTitle}>Field Health</Text>
+        <Text style={[styles.soilValue, { color: theme.colors.success }]}>Good</Text>
+      </Card>
       {/* NDVI Section */}
       <Card style={styles.card}>
         <View style={styles.sectionHeader}>

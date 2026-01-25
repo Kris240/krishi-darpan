@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
-import { View, ScrollView, StyleSheet, SafeAreaView, TouchableOpacity, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { ModernText, ModernCard, ModernButton } from '../components/modern/ModernComponents';
+import React, { useState } from 'react';
+import { Image, SafeAreaView, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { ModernButton, ModernCard, ModernText } from '../components/modern/ModernComponents';
 import newTheme from '../constants/newTheme';
+import { getCropPrice } from '../src/utils/cropPrices';
 
 interface CropRecommendation {
   id: string;
@@ -24,7 +25,7 @@ const mockRecommendations: CropRecommendation[] = [
     crop: 'Wheat',
     score: 95,
     reason: 'Perfect soil pH and nutrient levels for wheat cultivation',
-    image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=300&h=200&fit=crop',
+  image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=300&h=200&fit=crop', // external image
     details: {
       season: 'Rabi Season',
       duration: '120-150 days',
@@ -37,7 +38,7 @@ const mockRecommendations: CropRecommendation[] = [
     crop: 'Rice',
     score: 88,
     reason: 'High organic matter content suitable for rice cultivation',
-    image: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=300&h=200&fit=crop',
+  image: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=300&h=200&fit=crop', // external image
     details: {
       season: 'Kharif Season',
       duration: '90-120 days',
@@ -50,7 +51,7 @@ const mockRecommendations: CropRecommendation[] = [
     crop: 'Sugarcane',
     score: 82,
     reason: 'Good water availability and climate conditions',
-    image: 'https://images.unsplash.com/photo-1593113630400-ea4288922497?w=300&h=200&fit=crop',
+  image: 'https://images.unsplash.com/photo-1593113630400-ea4288922497?w=300&h=200&fit=crop', // external image
     details: {
       season: 'Year Round',
       duration: '12-18 months',
@@ -108,6 +109,15 @@ export default function CropRecommendationScreen({ navigation }: { navigation: a
               <Ionicons name="trending-up-outline" size={16} color={newTheme.colors.primary} />
               <ModernText variant="caption" style={styles.detailText}>
                 Expected Yield: {crop.details.expectedYield}
+              </ModernText>
+            </View>
+            <View style={styles.detailRow}>
+              <Ionicons name="cash-outline" size={16} color={newTheme.colors.success} />
+              <ModernText variant="caption" style={styles.detailText}>
+                {(() => {
+                  const priceData = getCropPrice(crop.crop);
+                  return priceData ? `Current Price: ${priceData.price}/quintal` : 'Price: Contact local mandi';
+                })()}
               </ModernText>
             </View>
           </View>

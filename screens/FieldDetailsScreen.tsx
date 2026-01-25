@@ -1,21 +1,24 @@
 import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
+import React, { useState } from 'react';
 import {
-    Dimensions,
-    Image,
-    SafeAreaView,
-    ScrollView,
-    StyleSheet,
-    TouchableOpacity,
-    View
+  Dimensions,
+  Platform,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  View
 } from 'react-native';
-import { ModernButton, ModernCard, ModernText } from '../components/modern/ModernComponents';
+import { ModernCard, ModernText } from '../components/modern/ModernComponents';
 import newTheme from '../constants/newTheme';
 
 const { width } = Dimensions.get('window');
 
+// Removed duplicate import of Platform, StatusBar
+
 export default function FieldDetailsScreen({ route, navigation }: { route: any, navigation: any }) {
   const { field } = route.params || {};
+  const [activeTab, setActiveTab] = useState<'Analytics'>('Analytics');
 
   const fieldStats = [
     { label: 'Soil pH', value: '6.8', status: 'Good', icon: 'flask-outline' },
@@ -79,101 +82,113 @@ export default function FieldDetailsScreen({ route, navigation }: { route: any, 
         </TouchableOpacity>
       </View>
 
-      {/* Hero Image */}
-      <View style={styles.heroContainer}>
-        <Image 
-          source={
-            field?.image 
-              ? (typeof field.image === 'string' 
-                  ? { uri: field.image } 
-                  : field.image)
-              : require('../assets/images/icon.png')
-          }
-          style={styles.heroImage}
-          defaultSource={require('../assets/images/icon.png')}
-        />
-        <View style={styles.heroOverlay}>
-          <ModernText variant="caption" style={styles.cropInfo}>
-            {field?.crop || 'Wheat'} • {field?.area || '1.5 acres'}
-          </ModernText>
-        </View>
-      </View>
+      {/* Hero Image removed as per request */}
+
+      {/* Only Analytics Tab - Tabs removed */}
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Field Stats */}
-        <View style={styles.section}>
-          <ModernText variant="h4" weight="bold" style={styles.sectionTitle}>
-            Field Conditions
-          </ModernText>
-          <View style={styles.statsGrid}>
-            {fieldStats.map((stat, index) => (
-              <ModernCard key={index} style={styles.statCard}>
-                <View style={styles.statHeader}>
-                  <Ionicons name={stat.icon as any} size={20} color={newTheme.colors.primary} />
-                  <View style={[styles.statusDot, { backgroundColor: getStatusColor(stat.status) }]} />
-                </View>
-                <ModernText variant="h4" weight="bold" style={styles.statValue}>
-                  {stat.value}
-                </ModernText>
-                <ModernText variant="caption" color="muted">
-                  {stat.label}
-                </ModernText>
-                <ModernText variant="caption" style={{ ...styles.statStatus, color: getStatusColor(stat.status) }}>
-                  {stat.status}
-                </ModernText>
-              </ModernCard>
-            ))}
-          </View>
-        </View>
+        {/* Only Analytics Tab Content */}
+        {activeTab === 'Analytics' && (
+          <>
+            {/* NDVI Trend (7 Days) - Placeholder Bar Chart */}
+            <ModernCard style={{ marginBottom: 24 }}>
+              <ModernText variant="h4" weight="bold" style={{ marginBottom: 8 }}>
+                NDVI Trend (7 Days)
+              </ModernText>
+              <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', height: 80, marginBottom: 8 }}>
+                {[0.7, 0.8, 0.9, 0.85, 0.88, 0.86, 0.87].map((val, idx) => (
+                  <View key={idx} style={{ alignItems: 'center', flex: 1 }}>
+                    <View style={{ width: 18, height: 60 * val, backgroundColor: newTheme.colors.primary, borderRadius: 8, marginBottom: 4 }} />
+                    <ModernText variant="caption">{['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][idx]}</ModernText>
+                  </View>
+                ))}
+              </View>
+            </ModernCard>
 
-        {/* Recommendations */}
-        <View style={styles.section}>
-          <ModernText variant="h4" weight="bold" style={styles.sectionTitle}>
-            Recommendations
-          </ModernText>
-          <View style={styles.recommendationsContainer}>
-            {recommendations.map((rec, index) => (
-              <ModernCard key={index} style={styles.recommendationCard}>
+            {/* Soil Properties */}
+            <ModernCard style={{ marginBottom: 24 }}>
+              <ModernText variant="h4" weight="bold" style={{ marginBottom: 8 }}>
+                Soil Properties
+              </ModernText>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 12 }}>
+                <View style={{ alignItems: 'center', flex: 1 }}>
+                  <ModernText variant="caption" style={{ color: newTheme.colors.primary }}>pH Level</ModernText>
+                  <ModernText variant="h3" weight="bold">6.5</ModernText>
+                </View>
+                <View style={{ alignItems: 'center', flex: 1 }}>
+                  <ModernText variant="caption" style={{ color: newTheme.colors.info }}>Moisture</ModernText>
+                  <ModernText variant="h3" weight="bold">72%</ModernText>
+                </View>
+                <View style={{ alignItems: 'center', flex: 1 }}>
+                  <ModernText variant="caption" style={{ color: newTheme.colors.warning }}>Temperature</ModernText>
+                  <ModernText variant="h3" weight="bold">28°C</ModernText>
+                </View>
+              </View>
+              <ModernText variant="body" weight="semibold" style={{ marginBottom: 4 }}>Nutrient Levels</ModernText>
+              <View style={{ marginBottom: 4 }}>
+                <ModernText variant="caption">N</ModernText>
+                <View style={{ height: 8, backgroundColor: newTheme.colors.success, borderRadius: 4, width: '85%' }} />
+                <ModernText variant="caption" style={{ position: 'absolute', right: 0 }}>85%</ModernText>
+              </View>
+              <View style={{ marginBottom: 4 }}>
+                <ModernText variant="caption">P</ModernText>
+                <View style={{ height: 8, backgroundColor: newTheme.colors.warning, borderRadius: 4, width: '65%' }} />
+                <ModernText variant="caption" style={{ position: 'absolute', right: 0 }}>65%</ModernText>
+              </View>
+              <View>
+                <ModernText variant="caption">K</ModernText>
+                <View style={{ height: 8, backgroundColor: newTheme.colors.info, borderRadius: 4, width: '78%' }} />
+                <ModernText variant="caption" style={{ position: 'absolute', right: 0 }}>78%</ModernText>
+              </View>
+            </ModernCard>
+
+            {/* Recommendations */}
+            <ModernText variant="h4" weight="bold" style={{ marginBottom: 8 }}>
+              Recommendations
+            </ModernText>
+            <View style={styles.recommendationsContainer}>
+              <ModernCard style={styles.recommendationCard}>
                 <View style={styles.recommendationHeader}>
-                  <View style={styles.recommendationIcon}>
-                    <Ionicons name={rec.icon as any} size={20} color={newTheme.colors.primary} />
-                  </View>
                   <View style={styles.recommendationInfo}>
-                    <ModernText variant="body" weight="semibold">
-                      {rec.title}
-                    </ModernText>
-                    <ModernText variant="caption" color="muted">
-                      {rec.description}
-                    </ModernText>
+                    <ModernText variant="body" weight="semibold">Nitrogen Application</ModernText>
+                    <ModernText variant="caption" color="muted">Apply nitrogen-rich fertilizer to boost growth</ModernText>
                   </View>
-                  <View style={[styles.priorityBadge, { backgroundColor: getPriorityColor(rec.priority) }]}>
-                    <ModernText variant="caption" style={styles.priorityText}>
-                      {rec.priority}
-                    </ModernText>
+                  <View style={[styles.priorityBadge, { backgroundColor: newTheme.colors.danger }]}>
+                    <ModernText variant="caption" style={styles.priorityText}>High</ModernText>
                   </View>
+                  <ModernText variant="h4" style={{ color: newTheme.colors.success, marginLeft: 8 }}>92</ModernText>
+                  <TouchableOpacity><ModernText variant="caption" style={{ color: newTheme.colors.primary, marginLeft: 8 }}>Why?</ModernText></TouchableOpacity>
                 </View>
               </ModernCard>
-            ))}
-          </View>
-        </View>
-
-        {/* Action Buttons */}
-        <View style={styles.actionsContainer}>
-          <ModernButton
-            title="View Analytics"
-            onPress={() => {}}
-            variant="primary"
-            icon="analytics-outline"
-            style={styles.actionButton}
-          />
-          <ModernButton
-            title="Edit Field"
-            onPress={() => navigation?.navigate('AddFieldDetails', { field, isEdit: true })}
-            variant="outline"
-            icon="create-outline"
-            style={styles.actionButton}
-          />
-        </View>
+              <ModernCard style={styles.recommendationCard}>
+                <View style={styles.recommendationHeader}>
+                  <View style={styles.recommendationInfo}>
+                    <ModernText variant="body" weight="semibold">Irrigation Schedule</ModernText>
+                    <ModernText variant="caption" color="muted">Adjust watering frequency for optimal growth</ModernText>
+                  </View>
+                  <View style={[styles.priorityBadge, { backgroundColor: newTheme.colors.warning }]}>
+                    <ModernText variant="caption" style={styles.priorityText}>Medium</ModernText>
+                  </View>
+                  <ModernText variant="h4" style={{ color: newTheme.colors.success, marginLeft: 8 }}>87</ModernText>
+                  <TouchableOpacity><ModernText variant="caption" style={{ color: newTheme.colors.primary, marginLeft: 8 }}>Why?</ModernText></TouchableOpacity>
+                </View>
+              </ModernCard>
+              <ModernCard style={styles.recommendationCard}>
+                <View style={styles.recommendationHeader}>
+                  <View style={styles.recommendationInfo}>
+                    <ModernText variant="body" weight="semibold">Pest Monitoring</ModernText>
+                    <ModernText variant="caption" color="muted">Regular checks for aphids and caterpillars</ModernText>
+                  </View>
+                  <View style={[styles.priorityBadge, { backgroundColor: newTheme.colors.success }]}>
+                    <ModernText variant="caption" style={styles.priorityText}>Low</ModernText>
+                  </View>
+                  <ModernText variant="h4" style={{ color: newTheme.colors.success, marginLeft: 8 }}>74</ModernText>
+                  <TouchableOpacity><ModernText variant="caption" style={{ color: newTheme.colors.primary, marginLeft: 8 }}>Why?</ModernText></TouchableOpacity>
+                </View>
+              </ModernCard>
+            </View>
+          </>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -189,13 +204,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 20,
-    paddingVertical: 16,
+    paddingTop: Platform.OS === 'android' ? 32 : 24, // More space below status bar
+    paddingBottom: 16,
     backgroundColor: newTheme.colors.primary,
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    zIndex: 10,
+    // Removed absolute positioning so header sits below SafeAreaView
   },
   backButton: {
     padding: 4,

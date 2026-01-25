@@ -11,7 +11,7 @@
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSCameraUsageDescription": "Agri needs camera access to scan Soil Health Cards and capture crop images",
+        "NSCameraUsageDescription": "$(PRODUCT_NAME) needs access to your Camera to scan Soil Health Cards and capture crop images.",
         "NSPhotoLibraryUsageDescription": "Agri needs photo library access to select images for analysis",
         "NSLocationWhenInUseUsageDescription": "Agri uses your location to provide accurate weather forecasts for your area"
       }
@@ -19,20 +19,23 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "foregroundImage": "./assets/images/icon.png"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
+      "usesCleartextTraffic": true,
       "permissions": [
         "CAMERA",
         "RECORD_AUDIO",
         "READ_EXTERNAL_STORAGE",
         "WRITE_EXTERNAL_STORAGE",
         "ACCESS_FINE_LOCATION",
-        "ACCESS_COARSE_LOCATION"
-      ]
+        "ACCESS_COARSE_LOCATION",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE",
+        "android.permission.CAMERA"
+      ],
+      "package": "com.krishidarpan.app"
     },
     "web": {
       "output": "static",

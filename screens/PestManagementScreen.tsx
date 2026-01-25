@@ -2,27 +2,20 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
 import {
     Alert,
+    Platform,
     SafeAreaView,
     ScrollView,
+    StatusBar,
     StyleSheet,
     TouchableOpacity,
-    View,
+    View
 } from 'react-native';
 import { ModernCard, ModernText } from '../components/modern/ModernComponents';
 import newTheme from '../constants/newTheme';
-import { useFields } from '../src/store/useAppStore';
+import { Field as StoreField, useFields } from '../src/store/useAppStore';
 
 // Import the pest data
 const pestsData = require('../pests_pesticides.json');
-
-interface Field {
-  id: number;
-  name: string;
-  crop: string;
-  area: string;
-  lastUpdated: string;
-  status: string;
-}
 
 interface PestInfo {
   crop: string;
@@ -32,19 +25,42 @@ interface PestInfo {
 
 export default function PestManagementScreen({ navigation }: { navigation: any }) {
   const fields = useFields(); // Get real fields from store
-  const [selectedField, setSelectedField] = useState<Field | null>(null);
+  const [selectedField, setSelectedField] = useState<StoreField | null>(null);
   const [pestInfo, setPestInfo] = useState<PestInfo[]>([]);
 
   useEffect(() => {
+    console.log('📋 PestManagementScreen - Fields from store:', fields);
+    console.log('📋 Number of fields:', fields.length);
     loadPestData();
-  }, []);
+  }, [fields]);
+
+  useEffect(() => {
+    loadPestData();
+  }, [fields]);
+
+  const normalizeCropKey = (crop: string) => {
+    // Try to match keys like 'Pearl millet' to 'Pearl_millet', ignore case
+    const direct = crop;
+    const lower = crop.toLowerCase();
+    const underscored = crop.replace(/ /g, '_');
+    const lowerUnderscored = lower.replace(/ /g, '_');
+    // Try all variants
+    if (pestsData[direct]) return direct;
+    if (pestsData[underscored]) return underscored;
+    if (pestsData[lower]) return lower;
+    if (pestsData[lowerUnderscored]) return lowerUnderscored;
+    // Try loose match
+    const found = Object.keys(pestsData).find(
+      key => key.toLowerCase().replace(/_/g, ' ') === lower.replace(/_/g, ' ')
+    );
+    return found || direct;
+  };
 
   const loadPestData = () => {
     try {
       const pestInfoData: PestInfo[] = [];
-      
       fields.forEach(field => {
-        const cropKey = field.crop;
+        const cropKey = normalizeCropKey(field.crop);
         if (pestsData[cropKey]) {
           pestInfoData.push({
             crop: field.crop,
@@ -53,7 +69,6 @@ export default function PestManagementScreen({ navigation }: { navigation: any }
           });
         }
       });
-      
       setPestInfo(pestInfoData);
     } catch (error) {
       console.error('Error loading pest data:', error);
@@ -62,11 +77,16 @@ export default function PestManagementScreen({ navigation }: { navigation: any }
   };
 
   const handlePhotoUpload = () => {
-    // Navigate to the existing photo diagnosis screen
-    navigation.navigate('PhotoDiagnosis');
+    // Use push to always open the screen, avoiding stack issues
+    if (navigation && typeof navigation.push === 'function') {
+      navigation.push('PhotoDiagnosis');
+    } else {
+      navigation.navigate('PhotoDiagnosis');
+    }
   };
 
-  const handleFieldSelect = (field: Field) => {
+  const handleFieldSelect = (field: StoreField) => {
+    console.log('🎯 Field selected:', field);
     setSelectedField(field);
   };
 
@@ -74,7 +94,7 @@ export default function PestManagementScreen({ navigation }: { navigation: any }
     return pestInfo.find(info => info.crop === cropName);
   };
 
-  const renderFieldCard = (field: Field) => {
+  const renderFieldCard = (field: StoreField) => {
     const isSelected = selectedField?.id === field.id;
     const cropPestInfo = getPestInfoForCrop(field.crop);
     
@@ -182,7 +202,7 @@ export default function PestManagementScreen({ navigation }: { navigation: any }
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={[styles.container, { paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight || 24 : 0 }]}> 
       <View style={styles.header}>
         <TouchableOpacity 
           onPress={() => navigation.goBack()}

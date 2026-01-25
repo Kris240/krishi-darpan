@@ -67,9 +67,9 @@ export default function NewBottomTabNavigator() {
           borderTopColor: theme.colors.border,
           borderTopWidth: 1,
           paddingTop: theme.spacing[2],
-          paddingBottom: theme.spacing[4], // increase bottom padding
-          height: 70, // reduce height to move bar up
-          marginBottom: 12, // move the bar up from the bottom edge
+          paddingBottom: theme.spacing[2], // reduce bottom padding
+          height: 58, // reduce height to move bar up
+          marginBottom: 20, // move the bar further up from the bottom edge
           ...theme.shadows.lg,
         },
         tabBarLabelStyle: {

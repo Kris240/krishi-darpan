@@ -1,16 +1,17 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
 import {
-  Alert,
-  Linking,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View
+    Alert,
+    Linking,
+    RefreshControl,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import FloatingChatbotButton from '../../../components/FloatingChatbotButton';
 import { getCompleteWeatherData, withRetry } from '../../lib/weather';
 import { useAppStore, useWeather } from '../../store/useAppStore';
 import { logger } from '../../utils/logger';
@@ -70,11 +71,9 @@ export const WeatherScreen: React.FC<WeatherScreenProps> = ({ navigation }) => {
   useEffect(() => {
     // Check if user already has location stored
     if (user?.location) {
-      console.log('Using stored location from login:', user.location);
       setLocation({ latitude: user.location.lat, longitude: user.location.lon });
       return;
     }
-
     // If no stored location, request permission and get location
     (async () => {
       setLocationError(null);
@@ -98,10 +97,19 @@ export const WeatherScreen: React.FC<WeatherScreenProps> = ({ navigation }) => {
     }
   }, [location]);
 
+  // Auto-update weather every 5 minutes while screen is open
+  useEffect(() => {
+    if (!location) return;
+    const interval = setInterval(() => {
+      fetchWeatherFromAPI(location.latitude, location.longitude);
+    }, 5 * 60 * 1000); // 5 minutes
+    return () => clearInterval(interval);
+  }, [location]);
+
   const fetchWeatherFromAPI = async (latitude: number, longitude: number) => {
     setLoading(true);
     try {
-      const api = `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=646824f2b7b86caffec1d0b16ea77f79&units=metric`;
+  const api = `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=646824f2b7b86caffec1d0b16ea77f79&units=metric`; // external API, not backend
       const response = await fetch(api);
       const data = await response.json();
       setApiWeather(data);
@@ -392,7 +400,7 @@ export const WeatherScreen: React.FC<WeatherScreenProps> = ({ navigation }) => {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={{ flex: 1 }}>
       <View style={styles.header}>
         <TouchableOpacity 
           style={styles.backButton}
@@ -401,7 +409,7 @@ export const WeatherScreen: React.FC<WeatherScreenProps> = ({ navigation }) => {
           <Ionicons name="arrow-back" size={24} color="#1A1A1A" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Weather</Text>
-        <View style={styles.headerRight} />
+  <View style={styles.headerRight} />
       </View>
 
       <ScrollView
@@ -423,11 +431,12 @@ export const WeatherScreen: React.FC<WeatherScreenProps> = ({ navigation }) => {
             <Text style={styles.advisoryTitle}>Farm Advisory</Text>
           </View>
           <Text style={styles.advisoryText}>
-            Good conditions for irrigation. Expected rain in the evening may help with soil moisture. 
+            Good conditions for irrigation. Expected rain in the evening may help with soil moisture.
             Consider delaying pesticide application due to high humidity forecast.
           </Text>
         </View>
       </ScrollView>
+      <FloatingChatbotButton />
     </SafeAreaView>
   );
 };

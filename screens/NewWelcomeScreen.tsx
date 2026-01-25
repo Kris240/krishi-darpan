@@ -1,5 +1,5 @@
-import React from 'react';
-import { Dimensions, Image, SafeAreaView, StatusBar, StyleSheet, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, Dimensions, Image, SafeAreaView, StatusBar, StyleSheet, View } from 'react-native';
 import { ModernButton, ModernText } from '../components/modern/ModernComponents';
 import newTheme from '../constants/newTheme';
 
@@ -8,21 +8,58 @@ const statusBarHeight = StatusBar.currentHeight || 0;
 const screenHeight = height - statusBarHeight;
 
 export default function WelcomeScreen({ navigation }: { navigation: any }) {
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(50)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 1000,
+        useNativeDriver: true,
+      }),
+      Animated.timing(slideAnim, {
+        toValue: 0,
+        duration: 800,
+        useNativeDriver: true,
+      }),
+    ]).start();
+  }, []);
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor={newTheme.colors.background} />
       
-      {/* Hero Image - Exactly 25% of screen */}
-      <View style={styles.imageContainer}>
-        <Image 
-          source={require('../assets/images/home.png')}
-          style={styles.farmerImage}
-          resizeMode="cover"
-        />
-      </View>
+      {/* Animated Hero Section */}
+      <Animated.View 
+        style={[
+          styles.heroSection,
+          {
+            opacity: fadeAnim,
+            transform: [{ translateY: slideAnim }],
+          },
+        ]}
+      >
+        {/* Hero Image - Responsive and contained */}
+        <View style={styles.imageContainer}>
+          <Image 
+            source={require('../assets/images/home.png')}
+            style={styles.farmerImage}
+            resizeMode="contain"
+          />
+        </View>
+      </Animated.View>
 
-      {/* Content - 75% of screen */}
-      <View style={styles.content}>
+      {/* Animated Content Section - 75% of screen */}
+      <Animated.View 
+        style={[
+          styles.content,
+          {
+            opacity: fadeAnim,
+            transform: [{ translateY: slideAnim }],
+          },
+        ]}
+      >
         <View style={styles.textSection}>
           <ModernText variant="h1" weight="bold" style={styles.welcomeTitle}>
             Welcome to Krishi-Darpan
@@ -61,7 +98,7 @@ export default function WelcomeScreen({ navigation }: { navigation: any }) {
             </ModernText>
           </View>
         </View>
-      </View>
+      </Animated.View>
     </SafeAreaView>
   );
 }
@@ -71,15 +108,22 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: newTheme.colors.background,
   },
+  heroSection: {
+    height: screenHeight * 0.25, // 25% of screen for hero section
+  },
   imageContainer: {
-    height: screenHeight * 0.25, // Exactly 25% of usable screen height
+    height: '100%',
     width: '100%',
     overflow: 'hidden',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: newTheme.colors.primaryLight + '10',
   },
   farmerImage: {
-    width: '100%',
-    height: '100%',
-    resizeMode: 'cover',
+    width: '95%',
+    height: '95%',
+    maxWidth: width * 0.95,
+    maxHeight: screenHeight * 0.26,
   },
   content: {
     flex: 1, // Takes remaining 75% of space

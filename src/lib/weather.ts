@@ -67,27 +67,38 @@ export interface WeatherApiResponse {
  */
 export async function getCurrentLocation(): Promise<LocationData | null> {
   try {
-    log.info('Requesting location permission');
+    log.info('Starting location acquisition process');
     
-    // Check if location services are enabled
+    // Check if location services are enabled first
     const serviceEnabled = await Location.hasServicesEnabledAsync();
     if (!serviceEnabled) {
       log.warn('Location services are disabled');
       throw new Error('Location services are disabled. Please enable location services and try again.');
     }
 
-    // Request permission
-    const { status } = await Location.requestForegroundPermissionsAsync();
-    if (status !== 'granted') {
-      log.warn('Location permission denied', { status });
-      throw new Error('Location permission denied. Please grant location access to get weather updates.');
+    // Check current permission status
+    const currentPermission = await Location.getForegroundPermissionsAsync();
+    log.info('Current permission status', { status: currentPermission.status });
+
+    // Request permission if not already granted
+    if (currentPermission.status !== 'granted') {
+      log.info('Requesting location permission...');
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      log.info('Permission request result', { status });
+      
+      if (status !== 'granted') {
+        log.warn('Location permission denied', { status });
+        throw new Error('Location permission denied. Please grant location access to get weather updates.');
+      }
     }
 
-    log.info('Getting current position');
+    log.info('Getting current position with high accuracy...');
     
-    // Get current position with high accuracy
+    // Get current position with high accuracy and timeout
     const location = await Location.getCurrentPositionAsync({
       accuracy: Location.Accuracy.High,
+      timeInterval: 5000, // 5 seconds timeout
+      distanceInterval: 0,
     });
 
     const locationData: LocationData = {
@@ -97,6 +108,13 @@ export async function getCurrentLocation(): Promise<LocationData | null> {
     };
 
     log.info('Location obtained successfully', locationData);
+    
+    // Validate coordinates are reasonable
+    if (Math.abs(locationData.latitude) > 90 || Math.abs(locationData.longitude) > 180) {
+      log.error('Invalid coordinates received', new Error('Invalid coordinates'), locationData);
+      throw new Error('Invalid location coordinates received');
+    }
+
     return locationData;
 
   } catch (error) {
@@ -218,23 +236,54 @@ export function isWeatherStale(lastUpdated?: number): boolean {
 }
 
 /**
+ * Clear any cached weather data (for testing/debugging)
+ */
+export function clearWeatherCache(): void {
+  log.info('Weather cache cleared');
+  // This function can be used to clear any cached weather data if needed
+}
+
+/**
  * Complete weather fetch flow with location and transformation
  */
 export async function getCompleteWeatherData(): Promise<WeatherData | null> {
   try {
+    log.info('Starting weather fetch process');
+    
+    // First, explicitly check location permissions
+    const permissionStatus = await Location.getForegroundPermissionsAsync();
+    log.info('Current location permission status', { status: permissionStatus.status });
+    
+    if (permissionStatus.status !== 'granted') {
+      log.warn('Location permission not granted, cannot fetch weather');
+      throw new Error('Location permission denied. Please grant location access to get weather updates.');
+    }
+
+    // Check if location services are enabled
+    const serviceEnabled = await Location.hasServicesEnabledAsync();
+    if (!serviceEnabled) {
+      log.warn('Location services are disabled');
+      throw new Error('Location services are disabled. Please enable location services and try again.');
+    }
+
     // Get location
+    log.info('Getting current location...');
     const location = await getCurrentLocation();
     if (!location) {
-      throw new Error('Unable to get location');
+      throw new Error('Unable to get current location. Please check location settings.');
     }
+
+    log.info('Location obtained', { lat: location.latitude, lon: location.longitude });
 
     // Get location name
     const locationName = await getLocationName(location.latitude, location.longitude);
+    log.info('Location name resolved', { locationName });
 
     // Fetch weather data
+    log.info('Fetching weather data from API...');
     const weatherResponse = await fetchWeatherData(location.latitude, location.longitude);
     if (!weatherResponse) {
-      throw new Error('Unable to fetch weather data');
+      throw new Error('Unable to fetch weather data from API');
     }
 
     // Transform and return
@@ -244,8 +293,10 @@ export async function getCompleteWeatherData(): Promise<WeatherData | null> {
       location: locationName,
       hasCurrentWeather: !!weatherData.current,
       dailyForecastDays: weatherData.daily?.length || 0,
+      timestamp: weatherData.lastUpdated
     });
 
+    log.info('Weather data successfully processed');
     return weatherData;
 
   } catch (error) {

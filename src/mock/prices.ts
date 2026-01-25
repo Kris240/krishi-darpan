@@ -5,6 +5,11 @@ export const marketData = {
     { crop: 'Sugarcane', variety: 'General', price: 340, unit: 'per quintal' },
     { crop: 'Cotton', variety: 'Medium Staple', price: 6380, unit: 'per quintal' },
     { crop: 'Maize', variety: 'Hybrid', price: 1962, unit: 'per quintal' },
+    { crop: 'Soybean', variety: 'Yellow', price: 4300, unit: 'per quintal' },
+    { crop: 'Barley', variety: 'Feed', price: 1635, unit: 'per quintal' },
+    { crop: 'Groundnut', variety: 'Kernel', price: 5850, unit: 'per quintal' },
+    { crop: 'Moong', variety: 'Green Gram', price: 7755, unit: 'per quintal' },
+    { crop: 'Urad', variety: 'Black Gram', price: 6950, unit: 'per quintal' },
   ],
   mandiPrices: [
     { crop: 'Wheat', market: 'Patiala Mandi', price: 2200, unit: 'per quintal', change: '+3.5%' },
@@ -12,6 +17,11 @@ export const marketData = {
     { crop: 'Sugarcane', market: 'Jalandhar Mandi', price: 350, unit: 'per quintal', change: '+2.9%' },
     { crop: 'Cotton', market: 'Bathinda Mandi', price: 6450, unit: 'per quintal', change: '+1.1%' },
     { crop: 'Maize', market: 'Amritsar Mandi', price: 1980, unit: 'per quintal', change: '+0.9%' },
+    { crop: 'Soybean', market: 'Sangrur Mandi', price: 4400, unit: 'per quintal', change: '+2.3%' },
+    { crop: 'Barley', market: 'Faridkot Mandi', price: 1650, unit: 'per quintal', change: '+0.9%' },
+    { crop: 'Groundnut', market: 'Moga Mandi', price: 5900, unit: 'per quintal', change: '+0.8%' },
+    { crop: 'Moong', market: 'Hoshiarpur Mandi', price: 7800, unit: 'per quintal', change: '+0.6%' },
+    { crop: 'Urad', market: 'Rupnagar Mandi', price: 7000, unit: 'per quintal', change: '+0.7%' },
   ],
   disclaimer: 'Prices are indicative and may vary. Please verify with local markets before making transactions.',
 };

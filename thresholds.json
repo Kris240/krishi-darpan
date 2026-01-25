@@ -1,0 +1,27 @@
+{
+  "units": {
+    "N": "kg/ha",
+    "P": "kg P2O5/ha",
+    "K": "kg K2O/ha",
+    "pH": "unitless"
+  },
+  "N": {
+    "low": 280,
+    "medium": 560
+  },
+  "P": {
+    "low": 26,
+    "medium": 52
+  },
+  "K": {
+    "low": 120,
+    "medium": 240
+  },
+  "pH": {
+    "acidic": 6.5,
+    "normal_upper": 7.5,
+    "slightly_alkaline_upper": 8.5,
+    "moderately_alkaline_upper": 9.5
+  },
+  "notes": "Value categories: For N,P,K: value < low => Low; low <= value <= medium => Medium; value > medium => High."
+}

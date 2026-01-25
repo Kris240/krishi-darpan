@@ -1,34 +1,49 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
-  Alert,
-  Image,
-  Modal,
-  SafeAreaView,
-  ScrollView,
-  StyleSheet,
-  TouchableOpacity,
-  View
+    ActivityIndicator,
+    Alert,
+    Image,
+    Modal,
+    Platform,
+    SafeAreaView,
+    ScrollView,
+    StatusBar,
+    StyleSheet,
+    TouchableOpacity,
+    View
 } from 'react-native';
 import { ModernText } from '../components/modern/ModernComponents';
 import newTheme from '../constants/newTheme';
+import { useLanguage } from '../src/context/LanguageContext';
 import { useAppStore, useFields } from '../src/store/useAppStore';
+import { t } from '../src/utils/translations';
 
 export default function FieldsListScreen({ navigation }: { navigation: any }) {
   const rootNavigation = useNavigation();
   const fields = useFields();
   const { removeField } = useAppStore();
   const [menuVisible, setMenuVisible] = useState<number | null>(null);
+  const { language } = useLanguage();
+
+  const [loading, setLoading] = useState<boolean>(true);
+  const [localFields, setLocalFields] = useState<any[]>([]);
+
+  // Load fields on mount and whenever language changes
+  useEffect(() => {
+    setLocalFields(fields);
+    setLoading(false);
+  }, [fields, language]);
 
   const handleRemoveField = (fieldId: number) => {
     Alert.alert(
-      'Remove Field',
-      'Are you sure you want to remove this field?',
+      t('fields', 'removeField', language),
+      t('fields', 'confirmRemoveField', language),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('common', 'cancel', language), style: 'cancel' },
         { 
-          text: 'Remove', 
+          text: t('fields', 'remove', language), 
           style: 'destructive',
           onPress: () => {
             removeField(fieldId);
@@ -110,7 +125,7 @@ export default function FieldsListScreen({ navigation }: { navigation: any }) {
               >
                 <Ionicons name="trash-outline" size={20} color={newTheme.colors.danger} />
                 <ModernText style={{ ...styles.menuText, color: newTheme.colors.danger }}>
-                  Remove Field
+                  {t('fields', 'removeField', language)}
                 </ModernText>
               </TouchableOpacity>
             </View>
@@ -122,13 +137,14 @@ export default function FieldsListScreen({ navigation }: { navigation: any }) {
 
   return (
     <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="dark-content" backgroundColor="#F5E6D3" translucent={false} />
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <TouchableOpacity onPress={() => navigation?.goBack()} style={styles.backButton}>
             <Ionicons name="arrow-back-outline" size={24} color={newTheme.colors.text} />
           </TouchableOpacity>
           <ModernText variant="h3" weight="bold" style={styles.headerTitle}>
-            My Fields
+            {t('fields', 'yourFields', language)}
           </ModernText>
         </View>
         <TouchableOpacity 
@@ -141,16 +157,21 @@ export default function FieldsListScreen({ navigation }: { navigation: any }) {
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.fieldsContainer}>
-          {fields.length === 0 ? (
+          {loading ? (
+            <View style={styles.emptyContainer}>
+              <ActivityIndicator size="large" color={newTheme.colors.primary} />
+              <ModernText style={styles.emptyTitle}>{t('common', 'loading', language)}</ModernText>
+            </View>
+          ) : localFields.length === 0 ? (
             <View style={styles.emptyContainer}>
               <Ionicons name="leaf-outline" size={64} color={newTheme.colors.textMuted} />
-              <ModernText style={styles.emptyTitle}>No fields added yet</ModernText>
+              <ModernText style={styles.emptyTitle}>{t('fields', 'noFieldsYet', language)}</ModernText>
               <ModernText style={styles.emptySubtitle}>
-                Tap the + button to add your first field
+                {t('fields', 'tapToAddField', language)}
               </ModernText>
             </View>
           ) : (
-            fields.map((field) => (
+            localFields.map((field) => (
               <FieldCard 
                 key={field.id} 
                 field={field} 
@@ -169,13 +190,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F5E6D3', // Beige/cream background like in the image
+    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 20,
-    paddingVertical: 16,
+    paddingTop: 16,
+    paddingBottom: 16,
     backgroundColor: '#F5E6D3',
   },
   headerLeft: {

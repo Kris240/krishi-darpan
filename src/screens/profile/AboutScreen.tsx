@@ -1,3 +1,4 @@
+import { theme } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import {
@@ -10,7 +11,8 @@ import {
     View
 } from 'react-native';
 import { Card } from '../../components';
-import { theme } from '@/constants/theme';
+import { useLanguage } from '../../context/LanguageContext';
+import { t } from '../../utils/translations';
 
 interface AboutScreenProps {
   navigation: any;
@@ -18,6 +20,7 @@ interface AboutScreenProps {
 
 export const AboutScreen: React.FC<AboutScreenProps> = ({ navigation }) => {
   const appVersion = '1.0.0';
+  const { language } = useLanguage();
 
   const handleEmailPress = async () => {
     const email = 'mailto:support@agri.app';
@@ -32,7 +35,7 @@ export const AboutScreen: React.FC<AboutScreenProps> = ({ navigation }) => {
   };
 
   const handleWebsitePress = async () => {
-    const url = 'https://agri.app';
+  const url = 'https://agri.app'; // external URL, not backend
     try {
       const supported = await Linking.canOpenURL(url);
       if (supported) {
@@ -49,7 +52,7 @@ export const AboutScreen: React.FC<AboutScreenProps> = ({ navigation }) => {
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <Ionicons name="arrow-back" size={24} color={theme.colors.darkText} />
         </TouchableOpacity>
-        <Text style={styles.title}>About</Text>
+  <Text style={styles.title}>{t('about', 'aboutTitle', language)}</Text>
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
@@ -58,44 +61,34 @@ export const AboutScreen: React.FC<AboutScreenProps> = ({ navigation }) => {
             <Ionicons name="leaf" size={60} color={theme.colors.primary} />
           </View>
           <Text style={styles.appName}>Agri</Text>
-          <Text style={styles.appVersion}>Version {appVersion}</Text>
-          <Text style={styles.appDescription}>
-            Your smart farming companion for better crop management and higher yields. 
-            Agri helps farmers make informed decisions with real-time weather data, 
-            crop recommendations, and market insights.
-          </Text>
+          <Text style={styles.appVersion}>{t('about', 'version', language)} {appVersion}</Text>
+          <Text style={styles.appDescription}>{t('about', 'appDescription', language)}</Text>
         </Card>
 
         <Card style={styles.featuresCard}>
-          <Text style={styles.sectionTitle}>Key Features</Text>
+          <Text style={styles.sectionTitle}>{t('about', 'featuresTitle', language)}</Text>
           
           <View style={styles.feature}>
             <Ionicons name="analytics" size={24} color={theme.colors.primary} />
             <View style={styles.featureContent}>
-              <Text style={styles.featureTitle}>Smart Analytics</Text>
-              <Text style={styles.featureDescription}>
-                Advanced crop monitoring with satellite imagery and NDVI analysis
-              </Text>
+              <Text style={styles.featureTitle}>{t('about', 'featureAnalyticsTitle', language)}</Text>
+              <Text style={styles.featureDescription}>{t('about', 'featureAnalyticsDesc', language)}</Text>
             </View>
           </View>
 
           <View style={styles.feature}>
             <Ionicons name="cloud" size={24} color={theme.colors.primary} />
             <View style={styles.featureContent}>
-              <Text style={styles.featureTitle}>Weather Insights</Text>
-              <Text style={styles.featureDescription}>
-                Real-time weather forecasts and optimal spray window recommendations
-              </Text>
+              <Text style={styles.featureTitle}>{t('about', 'featureWeatherTitle', language)}</Text>
+              <Text style={styles.featureDescription}>{t('about', 'featureWeatherDesc', language)}</Text>
             </View>
           </View>
 
           <View style={styles.feature}>
             <Ionicons name="trending-up" size={24} color={theme.colors.primary} />
             <View style={styles.featureContent}>
-              <Text style={styles.featureTitle}>Market Prices</Text>
-              <Text style={styles.featureDescription}>
-                Live commodity prices and market trends for better selling decisions
-              </Text>
+              <Text style={styles.featureTitle}>{t('about', 'featureMarketTitle', language)}</Text>
+              <Text style={styles.featureDescription}>{t('about', 'featureMarketDesc', language)}</Text>
             </View>
           </View>
 

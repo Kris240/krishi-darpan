@@ -1,20 +1,23 @@
 import { theme } from '@/constants/theme';
 import SmartChatbot, { ChatMessage } from '@/src/utils/smartChatbot';
 import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
 import React, { useEffect, useRef, useState } from 'react';
 import {
-    Animated,
-    Dimensions,
-    KeyboardAvoidingView,
-    Platform,
-    SafeAreaView,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Animated,
+  Dimensions,
+  KeyboardAvoidingView,
+  Platform,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
+import { useLanguage } from '../context/LanguageContext';
+import { t } from '../utils/translations';
 
 const { width, height } = Dimensions.get('window');
 
@@ -25,6 +28,7 @@ interface ChatbotUIProps {
 }
 
 const ChatbotUI: React.FC<ChatbotUIProps> = ({ visible, onClose, userId }) => {
+  const { language } = useLanguage();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -35,27 +39,44 @@ const ChatbotUI: React.FC<ChatbotUIProps> = ({ visible, onClose, userId }) => {
 
   useEffect(() => {
     if (visible) {
-      // Initialize chatbot
-      const bot = new SmartChatbot(userId);
-      setChatbot(bot);
-      
-      // Add welcome message
-      const welcomeMessage: ChatMessage = {
-        id: Date.now().toString(),
-        text: "👋 Hello! I'm your AgriTech AI Assistant. I can help you with weather forecasts, crop management, pest identification, irrigation planning, market prices, and much more!\n\nHow can I assist you with your farming activities today?",
-        sender: 'bot',
-        timestamp: new Date(),
-        type: 'text',
-      };
-      setMessages([welcomeMessage]);
-      
-      // Animate in
-      Animated.spring(slideAnim, {
-        toValue: 0,
-        useNativeDriver: true,
-        tension: 80,
-        friction: 8,
-      }).start();
+      try {
+        console.log('Initializing chatbot with userId:', userId);
+        
+        // Initialize chatbot
+        const bot = new SmartChatbot(userId);
+        setChatbot(bot);
+        
+        // Always add welcome message when chatbot becomes visible
+        const welcomeMessage: ChatMessage = {
+          id: Date.now().toString() + '-welcome',
+          text: "Hello! How can I help you today?",
+          sender: 'bot',
+          timestamp: new Date(),
+          type: 'text',
+        };
+        // Reset messages and add welcome message
+        setMessages([welcomeMessage]);
+        
+        // Animate in
+        Animated.spring(slideAnim, {
+          toValue: 0,
+          useNativeDriver: true,
+          tension: 80,
+          friction: 8,
+        }).start();
+      } catch (error) {
+        console.error('Error initializing chatbot:', error);
+        
+        // Add error message
+        const errorMessage: ChatMessage = {
+          id: Date.now().toString() + '-error',
+          text: "There was an error initializing the chatbot. Please try again later.",
+          sender: 'bot',
+          timestamp: new Date(),
+          type: 'text',
+        };
+        setMessages([errorMessage]);
+      }
     } else {
       // Animate out
       Animated.timing(slideAnim, {
@@ -70,7 +91,7 @@ const ChatbotUI: React.FC<ChatbotUIProps> = ({ visible, onClose, userId }) => {
     if (!inputText.trim() || !chatbot) return;
 
     const userMessage: ChatMessage = {
-      id: Date.now().toString(),
+      id: Date.now().toString() + '-' + Math.random().toString(36).substr(2, 9),
       text: inputText.trim(),
       sender: 'user',
       timestamp: new Date(),
@@ -87,10 +108,21 @@ const ChatbotUI: React.FC<ChatbotUIProps> = ({ visible, onClose, userId }) => {
     }, 100);
 
     try {
-      // Simulate typing delay
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      console.log('Processing message:', userMessage.text);
       
+      // Simulate typing delay (reduced for better UX)
+      await new Promise(resolve => setTimeout(resolve, 800));
+      
+      // Process the message and get response
       const botResponse = await chatbot.processMessage(userMessage.text);
+      console.log('Received bot response:', botResponse);
+      
+      // Handle navigation actions if present in metadata
+      if (botResponse.metadata?.actionType === 'navigation' && botResponse.metadata?.destination) {
+        handleNavigation(botResponse.metadata.destination, botResponse.metadata);
+      }
+      
+      // Update messages state with the bot response
       setMessages(prev => [...prev, botResponse]);
       setIsTyping(false);
       
@@ -103,7 +135,7 @@ const ChatbotUI: React.FC<ChatbotUIProps> = ({ visible, onClose, userId }) => {
       setIsTyping(false);
       
       const errorMessage: ChatMessage = {
-        id: Date.now().toString(),
+        id: Date.now().toString() + '-error-' + Math.random().toString(36).substring(2, 11),
         text: "I apologize, but I'm having trouble processing your request right now. Please try again in a moment.",
         sender: 'bot',
         timestamp: new Date(),
@@ -112,11 +144,41 @@ const ChatbotUI: React.FC<ChatbotUIProps> = ({ visible, onClose, userId }) => {
       setMessages(prev => [...prev, errorMessage]);
     }
   };
+  
+  // Handle navigation requests from chatbot
+  const navigation = useNavigation<any>();
+  
+  const handleNavigation = (destination: string, metadata: any) => {
+    console.log(`Navigating to ${destination} with metadata:`, metadata);
+    // Close the chatbot UI first
+    onClose();
+    
+    // Navigate to the appropriate screen based on destination
+    setTimeout(() => {
+      try {
+        console.log('Attempting navigation to:', destination);
+        switch(destination) {
+          case 'WeatherScreen':
+            console.log('Navigating to Weather screen');
+            navigation.navigate('Weather');
+            break;
+          case 'PestDetectionScreen':
+            console.log('Navigating to PhotoDiagnosis screen');
+            navigation.navigate('PhotoDiagnosis', {});
+            break;
+          default:
+            console.log(`Unknown destination: ${destination}`);
+        }
+      } catch (error) {
+        console.error('Navigation error:', error);
+      }
+    }, 500); // Increased delay to ensure UI closes first
+  };
 
-  const formatMessageText = (text: string) => {
-    // Simple formatting for emoji and structure
+  const formatMessageText = (text: string, messageId: string) => {
+    // Simple formatting for emoji and structure with unique keys
     return text.split('\n').map((line, index) => (
-      <Text key={index} style={styles.messageText}>
+      <Text key={`${messageId}-line-${index}`} style={styles.messageText}>
         {line}
         {index < text.split('\n').length - 1 && '\n'}
       </Text>
@@ -140,7 +202,7 @@ const ChatbotUI: React.FC<ChatbotUIProps> = ({ visible, onClose, userId }) => {
           styles.messageContent,
           isUser ? styles.userMessageContent : styles.botMessageContent
         ]}>
-          {formatMessageText(message.text)}
+          {formatMessageText(message.text, message.id)}
           <Text style={[
             styles.messageTime,
             isUser ? styles.userMessageTime : styles.botMessageTime
@@ -168,48 +230,118 @@ const ChatbotUI: React.FC<ChatbotUIProps> = ({ visible, onClose, userId }) => {
     </View>
   );
 
-  const SuggestedActions = () => (
-    <View style={styles.suggestedActions}>
-      <Text style={styles.suggestedTitle}>Quick Actions:</Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.actionsScroll}>
-        <TouchableOpacity 
-          style={styles.actionChip}
-          onPress={() => setInputText('What\'s the weather forecast?')}
-        >
-          <Ionicons name="sunny" size={16} color={theme.colors.primary} />
-          <Text style={styles.actionChipText}>Weather</Text>
-        </TouchableOpacity>
-        <TouchableOpacity 
-          style={styles.actionChip}
-          onPress={() => setInputText('Check my crop health')}
-        >
-          <Ionicons name="leaf" size={16} color={theme.colors.primary} />
-          <Text style={styles.actionChipText}>Crop Health</Text>
-        </TouchableOpacity>
-        <TouchableOpacity 
-          style={styles.actionChip}
-          onPress={() => setInputText('Show market prices')}
-        >
-          <Ionicons name="trending-up" size={16} color={theme.colors.primary} />
-          <Text style={styles.actionChipText}>Prices</Text>
-        </TouchableOpacity>
-        <TouchableOpacity 
-          style={styles.actionChip}
-          onPress={() => setInputText('Help with pest control')}
-        >
-          <Ionicons name="bug" size={16} color={theme.colors.primary} />
-          <Text style={styles.actionChipText}>Pest Control</Text>
-        </TouchableOpacity>
-        <TouchableOpacity 
-          style={styles.actionChip}
-          onPress={() => setInputText('Plan irrigation schedule')}
-        >
-          <Ionicons name="water" size={16} color={theme.colors.primary} />
-          <Text style={styles.actionChipText}>Irrigation</Text>
-        </TouchableOpacity>
-      </ScrollView>
-    </View>
-  );
+  const SuggestedActions = () => {
+    const handleQuickAction = async (text: string) => {
+      if (!chatbot) {
+        console.error('Chatbot not initialized');
+        // Initialize chatbot if not already done
+        try {
+          console.log('Attempting to initialize chatbot with userId:', userId);
+          const bot = new SmartChatbot(userId);
+          setChatbot(bot);
+        } catch (error) {
+          console.error('Failed to initialize chatbot:', error);
+          return;
+        }
+      }
+      
+      console.log('Quick action selected:', text);
+      
+      // Set the input text first
+      setInputText(text);
+      
+      // Create a user message directly
+      const userMessage: ChatMessage = {
+        id: Date.now().toString() + '-' + Math.random().toString(36).substring(2, 11),
+        text: text,
+        sender: 'user',
+        timestamp: new Date(),
+        type: 'text',
+      };
+
+      // Add user message to the chat
+      setMessages(prev => [...prev, userMessage]);
+      setIsTyping(true);
+      
+      // Scroll to bottom
+      setTimeout(() => {
+        scrollViewRef.current?.scrollToEnd({ animated: true });
+      }, 100);
+      
+      try {
+        // Simulate typing delay
+        await new Promise(resolve => setTimeout(resolve, 800));
+        
+        // Process the message and get response
+        const botResponse = await chatbot!.processMessage(text);
+        console.log('Quick action response:', botResponse);
+        
+        // Update messages state with the bot response
+        setMessages(prev => [...prev, botResponse]);
+        setIsTyping(false);
+        
+        // Scroll to bottom after response
+        setTimeout(() => {
+          scrollViewRef.current?.scrollToEnd({ animated: true });
+        }, 100);
+      } catch (error) {
+        console.error('Quick action error:', error);
+        setIsTyping(false);
+        
+        const errorMessage: ChatMessage = {
+           id: Date.now().toString() + '-error-' + Math.random().toString(36).substr(2, 9),
+           text: "I apologize, but I'm having trouble processing your request right now. Please try again in a moment.",
+           sender: 'bot',
+           timestamp: new Date(),
+           type: 'text',
+         };
+        setMessages(prev => [...prev, errorMessage]);
+      }
+    };
+    
+    return (
+      <View style={styles.suggestedActions}>
+        <Text style={styles.suggestedTitle}>Quick Actions:</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.actionsScroll}>
+          <TouchableOpacity 
+            style={styles.actionChip}
+            onPress={() => handleQuickAction('What\'s the weather forecast?')}
+          >
+            <Ionicons name="sunny" size={16} color={theme.colors.primary} />
+            <Text style={styles.actionChipText}>Weather</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={styles.actionChip}
+            onPress={() => handleQuickAction('Check my crop health')}
+          >
+            <Ionicons name="leaf" size={16} color={theme.colors.primary} />
+            <Text style={styles.actionChipText}>Crop Health</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={styles.actionChip}
+            onPress={() => handleQuickAction('Show market prices')}
+          >
+            <Ionicons name="trending-up" size={16} color={theme.colors.primary} />
+            <Text style={styles.actionChipText}>Prices</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={styles.actionChip}
+            onPress={() => handleQuickAction('Help with pest control')}
+          >
+            <Ionicons name="bug" size={16} color={theme.colors.primary} />
+            <Text style={styles.actionChipText}>Pest Control</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={styles.actionChip}
+            onPress={() => handleQuickAction('Plan irrigation schedule')}
+          >
+            <Ionicons name="water" size={16} color={theme.colors.primary} />
+            <Text style={styles.actionChipText}>Irrigation</Text>
+          </TouchableOpacity>
+        </ScrollView>
+      </View>
+    );
+  };
 
   if (!visible) return null;
 

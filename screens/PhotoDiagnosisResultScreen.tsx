@@ -41,7 +41,7 @@ export default function PhotoDiagnosisResultScreen({ navigation, route }: { navi
   const PhotoSection = () => (
     <View style={styles.photoContainer}>
       <Image 
-        source={{ uri: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&h=300&fit=crop' }}
+  source={{ uri: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&h=300&fit=crop' }} // external image
         style={styles.photo}
         resizeMode="cover"
       />

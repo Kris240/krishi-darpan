@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
     ActivityIndicator,
+    Animated,
     StyleSheet,
     Text,
     TouchableOpacity,
@@ -17,6 +18,7 @@ interface WeatherCardProps {
   loading?: boolean;
   error?: string;
   style?: ViewStyle;
+  compact?: boolean; // if true, keep tighter paddings
 }
 
 export const WeatherCard: React.FC<WeatherCardProps> = ({
@@ -26,7 +28,17 @@ export const WeatherCard: React.FC<WeatherCardProps> = ({
   loading = false,
   error,
   style,
+  compact = false,
 }) => {
+  // Mount animation (fade + slight rise)
+  const opacity = useRef(new Animated.Value(0)).current;
+  const translateY = useRef(new Animated.Value(14)).current;
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(opacity, { toValue: 1, duration: 500, useNativeDriver: true }),
+      Animated.timing(translateY, { toValue: 0, duration: 500, useNativeDriver: true })
+    ]).start();
+  }, [opacity, translateY]);
   const renderContent = () => {
     if (loading) {
       return (
@@ -135,12 +147,12 @@ export const WeatherCard: React.FC<WeatherCardProps> = ({
   };
 
   return (
-    <View style={[styles.container, style]}>
-      <View style={styles.card}>
+    <Animated.View style={{ opacity, transform: [{ translateY }], ...style }}>
+      <View style={[styles.card, compact && styles.cardCompact]}>
         <Text style={styles.cardTitle}>Weather</Text>
         {renderContent()}
       </View>
-    </View>
+    </Animated.View>
   );
 };
 
@@ -160,13 +172,13 @@ function getDayName(dateString: string): string {
 
 const styles = StyleSheet.create({
   container: {
-    marginHorizontal: 16,
-    marginVertical: 8,
+    width: '100%',
+    marginVertical: 4,
   },
   card: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    padding: 16,
+    padding: 20,
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: {
@@ -176,8 +188,11 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
   },
+  cardCompact: {
+    padding: 14,
+  },
   cardTitle: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: '700',
     color: '#1F2A2E',
     marginBottom: 12,
@@ -262,7 +277,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   temperature: {
-    fontSize: 36,
+    fontSize: 42,
     fontWeight: '700',
     color: '#1F2A2E',
   },

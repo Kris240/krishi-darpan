@@ -1,12 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import {
-    Image,
-    SafeAreaView,
-    ScrollView,
-    StyleSheet,
-    TouchableOpacity,
-    View
+  Image,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  View
 } from 'react-native';
 import { ModernText } from '../components/modern/ModernComponents';
 import newTheme from '../constants/newTheme';
@@ -19,28 +19,28 @@ export default function AdvisoryScreen({ navigation }: { navigation: any }) {
       id: 1,
       title: 'Fertilizer Plan',
       subtitle: 'Stage-wise application plan.',
-      image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&h=300&fit=crop',
+  image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&h=300&fit=crop', // external image
       action: () => navigation?.navigate('Fertilizer')
     },
     {
       id: 2,
       title: 'Pest Risks',
       subtitle: 'Potential risks & management.',
-      image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&h=300&fit=crop',
+  image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&h=300&fit=crop', // external image
       action: () => {}
     },
     {
       id: 3,
       title: 'Irrigation Advice',
       subtitle: 'Optimal schedule & techniques.',
-      image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&h=300&fit=crop',
+  image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&h=300&fit=crop', // external image
       action: () => {}
     },
     {
       id: 4,
       title: 'Mandi Prices',
       subtitle: 'Latest market prices nearby.',
-      image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&h=300&fit=crop',
+  image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&h=300&fit=crop', // external image
       action: () => navigation?.navigate('Market')
     }
   ];
