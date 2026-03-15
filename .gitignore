@@ -83,3 +83,16 @@ yarn-error.*
 *.tsbuildinfo
 
 # @end expo-cli
+
+# environment files
+.env
+backend/.env
+
+# runtime uploads
+uploads/
+
+# ML model artifacts
+*.h5
+*.keras
+*.pkl
+xgb_crop_model.json
